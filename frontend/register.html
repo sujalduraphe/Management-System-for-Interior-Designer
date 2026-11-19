@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Interior Studio</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <div class="card auth-card">
+        <p class="eyebrow">Interior Designer Management System</p>
+        <h1>Create your account</h1>
+
+        <form id="register-form" class="stack">
+          <p class="alert-error" id="form-error" hidden></p>
+          <div>
+            <label class="label" for="name">Full name</label>
+            <input class="input" id="name" name="name" required />
+          </div>
+          <div>
+            <label class="label" for="email">Email</label>
+            <input class="input" type="email" id="email" name="email" autocomplete="username" required />
+          </div>
+          <div>
+            <label class="label" for="phone">Phone</label>
+            <input class="input" type="tel" id="phone" name="phone" />
+          </div>
+          <div>
+            <label class="label" for="password">Password</label>
+            <input class="input" type="password" id="password" name="password" minlength="6" autocomplete="new-password" required />
+          </div>
+          <div>
+            <label class="label" for="confirmPassword">Confirm password</label>
+            <input class="input" type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary w-full" id="submit-btn">Register</button>
+          <p class="text-center small">Already have an account? <a href="login.html" class="link">Login</a></p>
+        </form>
+      </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/pages/register.js"></script>
+  </body>
+</html>

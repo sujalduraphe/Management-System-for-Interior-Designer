@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quotation - Interior Studio</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main id="content" class="content" hidden>
+      <p class="loading" id="loading">Loading...</p>
+
+      <div id="page-body" class="stack-lg" hidden>
+        <nav class="breadcrumbs">
+          <a href="portal-quotations.html">Quotations</a><span class="sep">/</span><span class="current" id="crumb-number"></span>
+        </nav>
+
+        <div class="page-header">
+          <div>
+            <h1 id="quote-title"></h1>
+            <p class="subtitle" id="quote-subtitle"></p>
+          </div>
+          <div class="actions">
+            <span id="quote-badge"></span>
+            <button type="button" class="btn btn-secondary" id="pdf-btn">Download PDF</button>
+          </div>
+        </div>
+
+        <div id="items"></div>
+
+        <p class="card"><b>Terms:</b> <span id="quote-terms"></span></p>
+
+        <div class="card stack" id="decision-card" hidden>
+          <h2>Your decision</h2>
+          <div>
+            <label class="label" for="comment">Comments for the designer (optional)</label>
+            <textarea class="input" id="comment" rows="3"></textarea>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-primary" data-decision="accepted">Accept quotation</button>
+            <button type="button" class="btn btn-danger" data-decision="rejected">Reject</button>
+          </div>
+        </div>
+
+        <p class="card" id="your-comment" hidden></p>
+      </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/pages/portal-quotation.js"></script>
+  </body>
+</html>

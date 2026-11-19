@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My project - Interior Studio</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main id="content" class="content" hidden>
+      <p class="loading" id="loading">Loading...</p>
+
+      <div id="page-body" class="stack-lg" hidden>
+        <nav class="breadcrumbs">
+          <a href="portal.html">My projects</a><span class="sep">/</span><span class="current" id="crumb-title"></span>
+        </nav>
+
+        <div class="page-header">
+          <div>
+            <h1 id="project-title"></h1>
+            <p class="subtitle" id="project-subtitle"></p>
+          </div>
+          <div class="actions" id="project-badge"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card stack">
+            <p id="task-progress"></p>
+            <p class="small muted" id="project-info"></p>
+          </div>
+          <div class="card">
+            <h2>Milestones</h2>
+            <ul class="list" id="milestones"></ul>
+          </div>
+        </div>
+
+        <div class="card" id="gallery-card" hidden>
+          <h2>Photos</h2>
+          <div class="grid-5" id="gallery"></div>
+        </div>
+
+        <div class="card">
+          <h2>Quotations</h2>
+          <div class="stack" id="quotations"></div>
+        </div>
+
+        <div class="card" id="documents-card" hidden>
+          <h2>Documents</h2>
+          <div id="documents"></div>
+        </div>
+
+        <div class="card" id="feedback-card" hidden>
+          <h2>Your feedback</h2>
+          <div id="feedback-given" hidden>
+            <div id="feedback-stars"></div>
+            <p id="feedback-comment"></p>
+          </div>
+          <form id="feedback-form" class="stack" hidden>
+            <div>
+              <span class="label">Rating</span>
+              <div class="stars" id="rating">
+                <button type="button" data-star="1">★</button>
+                <button type="button" data-star="2">★</button>
+                <button type="button" data-star="3">★</button>
+                <button type="button" data-star="4">★</button>
+                <button type="button" data-star="5">★</button>
+              </div>
+            </div>
+            <div>
+              <label class="label" for="comment">Comments</label>
+              <textarea class="input" id="comment" name="comment" rows="3"></textarea>
+            </div>
+            <div><button type="submit" class="btn btn-primary">Submit feedback</button></div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/pages/portal-project.js"></script>
+  </body>
+</html>

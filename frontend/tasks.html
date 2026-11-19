@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tasks - Interior Studio</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main id="content" class="content" hidden>
+      <div class="page-header">
+        <h1>All tasks</h1>
+        <div class="actions"><button type="button" class="btn btn-primary" id="add-task-btn">Add task</button></div>
+      </div>
+
+      <div class="mb-3">
+        <input type="search" id="search" class="input search-box" placeholder="Search tasks..." />
+      </div>
+
+      <div id="results"><p class="loading">Loading...</p></div>
+
+      <template id="table-template">
+        <div class="card flush">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Done</th>
+                <th>Task</th>
+                <th>Project</th>
+                <th>Assigned to</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Due</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </template>
+
+      <!-- popup form for tasks (used by js/task-form.js) -->
+      <template id="task-form-template">
+        <form class="stack">
+          <p class="alert-error" data-error hidden></p>
+          <div>
+            <label class="label">Title</label>
+            <input class="input" name="title" required />
+          </div>
+          <div data-project-field>
+            <label class="label">Project</label>
+            <select class="input" name="project" required><option value="">Loading...</option></select>
+          </div>
+          <div class="grid-form">
+            <div>
+              <label class="label">Assigned to</label>
+              <select class="input" name="assignedTo"><option value="">Unassigned</option></select>
+            </div>
+            <div>
+              <label class="label">Due date</label>
+              <input class="input" type="date" name="dueDate" />
+            </div>
+            <div>
+              <label class="label">Status</label>
+              <select class="input" name="status">
+                <option value="todo">Todo</option>
+                <option value="in_progress">In progress</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+            <div>
+              <span class="label">Priority</span>
+              <div class="radio-group">
+                <label><input type="radio" name="priority" value="low" /> Low</label>
+                <label><input type="radio" name="priority" value="medium" /> Medium</label>
+                <label><input type="radio" name="priority" value="high" /> High</label>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="label">Description</label>
+            <textarea class="input" name="description" rows="3"></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-cancel>Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      </template>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/task-form.js"></script>
+    <script src="js/pages/tasks.js"></script>
+  </body>
+</html>

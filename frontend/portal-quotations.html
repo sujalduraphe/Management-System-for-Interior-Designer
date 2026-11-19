@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quotations - Interior Studio</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main id="content" class="content" hidden>
+      <div class="page-header"><h1>Quotations</h1></div>
+
+      <div id="results"><p class="loading">Loading...</p></div>
+
+      <template id="table-template">
+        <div class="card flush">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Number</th>
+                <th>Title</th>
+                <th>Project</th>
+                <th class="text-right">Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </template>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/pages/portal-quotations.js"></script>
+  </body>
+</html>

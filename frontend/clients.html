@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clients - Interior Studio</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main id="content" class="content" hidden>
+      <div class="page-header">
+        <h1>Clients</h1>
+        <div class="actions"><a href="client-form.html" class="btn btn-primary">Add client</a></div>
+      </div>
+
+      <div class="mb-3">
+        <input type="search" id="search" class="input search-box" placeholder="Search name, phone, city..." />
+      </div>
+
+      <div id="results"><p class="loading">Loading...</p></div>
+
+      <template id="table-template">
+        <div class="card flush">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>City</th>
+                <th>Added</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </template>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/pages/clients.js"></script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team &amp; logins - Interior Studio</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main id="content" class="content" hidden>
+      <div class="page-header">
+        <h1>Team &amp; logins</h1>
+        <div class="actions"><button type="button" class="btn btn-primary" id="new-user-btn">New user</button></div>
+      </div>
+
+      <div id="results"><p class="loading">Loading...</p></div>
+
+      <template id="table-template">
+        <div class="card flush">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Designation / client</th>
+                <th>Joined</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </template>
+
+      <!-- popup form for adding / editing a user -->
+      <template id="user-form-template">
+        <form class="stack">
+          <p class="alert-error" data-error hidden></p>
+          <div class="grid-form">
+            <div>
+              <label class="label">Name</label>
+              <input class="input" name="name" required />
+            </div>
+            <div>
+              <label class="label">Email</label>
+              <input class="input" type="email" name="email" required />
+            </div>
+            <div>
+              <label class="label">Phone</label>
+              <input class="input" type="tel" name="phone" />
+            </div>
+            <div>
+              <label class="label">Role</label>
+              <select class="input" name="role">
+                <option value="admin">Admin</option>
+                <option value="designer">Designer</option>
+                <option value="client">Client</option>
+              </select>
+            </div>
+            <div data-designation-field>
+              <label class="label">Designation</label>
+              <input class="input" name="designation" />
+            </div>
+            <div class="span-2" data-client-field hidden>
+              <label class="label">Client record *</label>
+              <select class="input" name="client"><option value="">Loading...</option></select>
+            </div>
+          </div>
+          <div>
+            <label class="label" data-password-label>Password</label>
+            <input class="input" type="password" name="password" minlength="6" autocomplete="new-password" />
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-cancel>Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      </template>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/pages/users.js"></script>
+  </body>
+</html>
