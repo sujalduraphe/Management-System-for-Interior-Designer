@@ -79,7 +79,7 @@ function renderShell(user, active) {
   shell.innerHTML = `
     <aside class="sidebar" id="sidebar">
       <button type="button" class="btn btn-ghost btn-sm sidebar-close" id="sidebar-close" aria-label="Close menu">×</button>
-      <a href="${Auth.homeFor(user)}" class="sidebar-brand"><strong>Interior Studio</strong><span>Management System</span></a>
+      <a href="${Auth.homeFor(user)}" class="sidebar-brand"><strong>Interior Desk</strong><span>Management System</span></a>
       <nav>${navHtml}</nav>
     </aside>
     <div class="sidebar-backdrop" id="sidebar-backdrop"></div>

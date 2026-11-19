@@ -40,11 +40,6 @@ const quotationSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
-    terms: {
-      type: String,
-      trim: true,
-      default: "50% advance, 40% on material delivery, 10% on handover.",
-    },
     clientResponse: {
       respondedAt: Date,
       comment: { type: String, trim: true },

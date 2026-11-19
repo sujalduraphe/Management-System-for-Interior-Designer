@@ -33,7 +33,7 @@ const buildDocumentPdf = (data) =>
     doc.on("error", reject);
 
     // Company header
-    doc.font("Helvetica-Bold").fontSize(18).text(process.env.COMPANY_NAME || "Interior Studio", 50, 50);
+    doc.font("Helvetica-Bold").fontSize(18).text(process.env.COMPANY_NAME || "Interior Desk", 50, 50);
     doc.font("Helvetica").fontSize(9).fillColor("#57534e");
     [process.env.COMPANY_ADDRESS, process.env.COMPANY_PHONE, process.env.COMPANY_EMAIL]
       .filter(Boolean)
@@ -100,9 +100,9 @@ const buildDocumentPdf = (data) =>
       y += bold ? 18 : 14;
     });
 
-    // Notes and terms
+    // Notes
     doc.font("Helvetica").fontSize(9);
-    [["Notes", data.notes], ["Terms & Conditions", data.terms]].forEach(([heading, text]) => {
+    [["Notes", data.notes]].forEach(([heading, text]) => {
       if (!text) return;
       doc.moveDown(1.5);
       doc.font("Helvetica-Bold").text(heading, 50);

@@ -64,7 +64,7 @@
   /* ---------- load ---------- */
   if (id) {
     $$("[data-heading]").forEach((el) => (el.textContent = "Edit quotation"));
-    document.title = "Edit quotation - Interior Studio";
+    document.title = "Edit quotation - Interior Desk";
     form.hidden = true;
     $("#loading").hidden = false;
   }
@@ -84,7 +84,6 @@
       f.discountPercent.value = q.discountPercent;
       f.taxRate.value = String(q.taxRate);
       f.notes.value = q.notes || "";
-      f.terms.value = q.terms || "";
       q.items.forEach((item) => addItemRow(item));
       $("#loading").hidden = true;
       form.hidden = false;
@@ -109,7 +108,6 @@
       discountPercent: f.discountPercent.value || 0,
       taxRate: f.taxRate.value,
       notes: f.notes.value,
-      terms: f.terms.value || undefined,
     };
     try {
       const res = id ? await api.put(`/quotations/${id}`, payload) : await api.post("/quotations", payload);

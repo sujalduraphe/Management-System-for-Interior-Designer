@@ -18,7 +18,7 @@
   }
 
   function renderHeader() {
-    document.title = `${project.title} - Interior Studio`;
+    document.title = `${project.title} - Interior Desk`;
     $("#crumb-title").textContent = project.title;
     $("#project-title").textContent = project.title;
     $("#project-badges").innerHTML = `${badge(project.status)} ${badge(project.priority)}`;
@@ -84,19 +84,6 @@
     }
   }
 
-  $("#milestones").addEventListener("change", async (e) => {
-    const box = e.target.closest("[data-milestone]");
-    if (!box) return;
-    const milestones = project.milestones.map((m) => (m._id === box.dataset.milestone ? { ...m, completed: box.checked } : m));
-    try {
-      await api.put(base, { milestones });
-      toast("Milestone updated");
-      await loadProject();
-    } catch (error) {
-      toast(error.message, "error");
-      box.checked = !box.checked;
-    }
-  });
 
   /* ---------------- tasks ---------------- */
   async function loadTasks() {

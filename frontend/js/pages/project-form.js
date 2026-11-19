@@ -105,7 +105,7 @@
   /* ---------- load dropdowns (+ project when editing) ---------- */
   if (id) {
     $$("[data-heading]").forEach((el) => (el.textContent = "Edit project"));
-    document.title = "Edit project - Interior Studio";
+    document.title = "Edit project - Interior Desk";
     form.hidden = true;
     $("#loading").hidden = false;
   }

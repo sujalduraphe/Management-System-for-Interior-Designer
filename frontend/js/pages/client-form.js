@@ -10,7 +10,7 @@
 
   if (id) {
     $$("[data-heading]").forEach((el) => (el.textContent = "Edit client"));
-    document.title = "Edit client - Interior Studio";
+    document.title = "Edit client - Interior Desk";
     form.hidden = true;
     $("#loading").hidden = false;
     try {

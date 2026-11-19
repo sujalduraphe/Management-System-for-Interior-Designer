@@ -23,20 +23,21 @@ const app = express();
 
 app.use(
   helmet({
-    // uploaded images can also be shown by a frontend on another port (e.g. VS Code Live Server)
     crossOriginResourcePolicy: { policy: "cross-origin" },
-    // keep Helmet's default CSP but don't force https, so http://localhost works
-    contentSecurityPolicy: { directives: { "upgrade-insecure-requests": null } },
-  })
+    contentSecurityPolicy: {
+      directives: { "upgrade-insecure-requests": null },
+    },
+  }),
 );
-// the frontend is served by this server (same origin), but opening the HTML files from
-// another local port (Live Server etc.) still works
 app.use(
   cors({
-    origin: [process.env.CLIENT_URL, /^http:\/\/(localhost|127\.0\.0\.1):\d+$/].filter(Boolean),
+    origin: [
+      process.env.CLIENT_URL,
+      /^http:\/\/(localhost|127\.0\.0\.1):\d+$/,
+    ].filter(Boolean),
     credentials: true,
     exposedHeaders: ["Content-Disposition"],
-  })
+  }),
 );
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
@@ -58,12 +59,15 @@ app.use("/api/portal", portalRoutes);
 app.use("/api/external", externalRoutes);
 app.use("/api", dashboardRoutes);
 
-// frontend pages: /login.html, /dashboard.html ... (also /login, /dashboard)
 app.use(express.static(FRONTEND_DIR, { extensions: ["html"] }));
 
-// unknown page -> 404 page (unknown /api and /uploads paths still get the JSON error)
 app.use((req, res, next) => {
-  if (req.method !== "GET" || req.path.startsWith("/api") || req.path.startsWith("/uploads")) return next();
+  if (
+    req.method !== "GET" ||
+    req.path.startsWith("/api") ||
+    req.path.startsWith("/uploads")
+  )
+    return next();
   res.status(404).sendFile(path.join(FRONTEND_DIR, "404.html"));
 });
 

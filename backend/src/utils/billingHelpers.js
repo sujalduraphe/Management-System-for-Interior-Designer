@@ -37,7 +37,6 @@ const quotationPdf = (quotation) =>
     items: quotation.items,
     totals: quotation,
     notes: quotation.notes,
-    terms: quotation.terms,
   });
 
 module.exports = { cleanItems, quotationPdf };

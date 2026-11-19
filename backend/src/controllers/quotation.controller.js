@@ -17,7 +17,6 @@ const QUOTATION_FIELDS = [
   "status",
   "issueDate",
   "notes",
-  "terms",
 ];
 
 const QUOTATION_POPULATE = [
@@ -113,7 +112,7 @@ const downloadQuotationPdf = async (req, res) => {
 const duplicateQuotation = async (req, res) => {
   const original = await findQuotationOr404(req.params.id, res);
   const copy = new Quotation({
-    ...pick(original.toObject(), ["project", "client", "discountPercent", "taxRate", "notes", "terms"]),
+    ...pick(original.toObject(), ["project", "client", "discountPercent", "taxRate", "notes"]),
     title: `${original.title} (Revised)`,
     items: original.items.map(({ description, room, quantity, unit, rate }) => ({
       description,

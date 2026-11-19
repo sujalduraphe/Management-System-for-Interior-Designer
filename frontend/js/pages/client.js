@@ -11,7 +11,7 @@
   const { data: client, projects, portalUsers } = res;
   const address = client.address || {};
 
-  document.title = `${client.name} - Interior Studio`;
+  document.title = `${client.name} - Interior Desk`;
   $("#crumb-name").textContent = client.name;
   $("#client-name").textContent = client.name;
   $("#client-since").textContent = `Client since ${formatDate(client.createdAt)}`;

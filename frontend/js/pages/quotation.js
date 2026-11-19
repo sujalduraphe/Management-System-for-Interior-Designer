@@ -4,7 +4,7 @@
   let quote;
 
   function render() {
-    document.title = `${quote.quoteNumber} - Interior Studio`;
+    document.title = `${quote.quoteNumber} - Interior Desk`;
     $("#crumb-number").textContent = quote.quoteNumber;
     $("#quote-title").textContent = `${quote.quoteNumber} - ${quote.title}`;
     $("#quote-subtitle").textContent = `${quote.client?.name || ""}, ${quote.project?.title || ""}`;
@@ -22,7 +22,6 @@
     $("#items").innerHTML = itemsTableHtml(quote);
     $("#quote-notes").hidden = !quote.notes;
     $("#quote-notes").innerHTML = `<b>Notes:</b> ${esc(quote.notes)}`;
-    $("#quote-terms").textContent = quote.terms || "";
   }
 
   async function load() {
@@ -36,7 +35,6 @@
   } catch (error) {
     return pageError(error.message);
   }
-  $("#convert-amount").value = quote.total;
   $("#loading").hidden = true;
   $("#page-body").hidden = false;
 
@@ -60,22 +58,6 @@
       toast(error.message, "error");
     }
     load().catch((error) => toast(error.message, "error"));
-  });
-
-  $("#convert-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const result = $("#convert-result");
-    const errorBox = $("#convert-error");
-    result.hidden = true;
-    errorBox.hidden = true;
-    try {
-      const res = await api.get("/external/currency", { amount: $("#convert-amount").value, from: "INR", to: $("#convert-to").value });
-      result.innerHTML = `${formatMoney(res.amount)} = <b>${esc(res.converted.toLocaleString("en-IN"))} ${esc(res.to)}</b> <span class="small muted">(rate ${esc(res.rate)}, ${esc(res.date)})</span>`;
-      result.hidden = false;
-    } catch (error) {
-      errorBox.textContent = error.message;
-      errorBox.hidden = false;
-    }
   });
 
   $("#delete-btn").addEventListener("click", async () => {

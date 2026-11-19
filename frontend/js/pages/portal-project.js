@@ -9,7 +9,7 @@
     const { tasks, quotations } = res;
     const designer = project.designer;
 
-    document.title = `${project.title} - Interior Studio`;
+    document.title = `${project.title} - Interior Desk`;
     $("#crumb-title").textContent = project.title;
     $("#project-title").textContent = project.title;
     $("#project-subtitle").textContent = `${labelize(project.propertyType)}, ${labelize(project.style)}, ${project.location || ""}`;

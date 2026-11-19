@@ -6,13 +6,12 @@
   async function load() {
     const res = await api.get(`/portal/quotations/${id}`);
     quote = res.data;
-    document.title = `${quote.quoteNumber} - Interior Studio`;
+    document.title = `${quote.quoteNumber} - Interior Desk`;
     $("#crumb-number").textContent = quote.quoteNumber;
     $("#quote-title").textContent = `${quote.quoteNumber} - ${quote.title}`;
     $("#quote-subtitle").textContent = quote.project?.title || "";
     $("#quote-badge").innerHTML = badge(quote.status);
     $("#items").innerHTML = itemsTableHtml(quote);
-    $("#quote-terms").textContent = quote.terms || "";
     $("#decision-card").hidden = quote.status !== "sent";
     const comment = quote.clientResponse?.comment;
     $("#your-comment").hidden = !comment;

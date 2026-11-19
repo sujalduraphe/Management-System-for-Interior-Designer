@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quotation - Interior Studio</title>
+    <title>Quotation - Interior Desk</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
@@ -48,39 +48,7 @@
 
         <div id="items"></div>
 
-        <div class="grid-2">
-          <div class="card stack">
-            <p id="quote-notes" hidden></p>
-            <p><b>Terms:</b> <span id="quote-terms"></span></p>
-          </div>
-
-          <!-- currency converter (Frankfurter API through the backend) -->
-          <div class="card">
-            <h2>Currency converter</h2>
-            <form id="convert-form" class="row-end">
-              <div>
-                <label class="label" for="convert-amount">Amount (₹)</label>
-                <input class="input" type="number" id="convert-amount" step="any" required />
-              </div>
-              <div>
-                <label class="label" for="convert-to">To</label>
-                <select class="input" id="convert-to">
-                  <option>USD</option>
-                  <option>EUR</option>
-                  <option>GBP</option>
-                  <option>AUD</option>
-                  <option>CAD</option>
-                  <option>SGD</option>
-                  <option>JPY</option>
-                  <option>CHF</option>
-                </select>
-              </div>
-              <button type="submit" class="btn btn-secondary">Convert</button>
-            </form>
-            <p class="mt-2" id="convert-result" hidden></p>
-            <p class="mt-2 text-red" id="convert-error" hidden></p>
-          </div>
-        </div>
+        <p class="card" id="quote-notes" hidden></p>
 
         <div>
           <button type="button" class="btn btn-danger" id="delete-btn">Delete quotation</button>
