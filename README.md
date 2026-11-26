@@ -1,7 +1,8 @@
 
 - **Backend:** Node.js + Express 5, MongoDB Atlas with Mongoose, JWT authentication
-- **Frontend:** plain HTML, CSS and JavaScript (no framework, no build step), talking to the REST API with `fetch()`
-- **One server:** Express serves both the API (`/api/...`) and the frontend pages
+- **Frontend:** React (Vite) using only basic React: function components, `useState`, `useEffect`, React Router and `fetch()`. Plain CSS in `src/style.css`, no UI library.
+- **Cloud storage:** Cloudinary for gallery photos and documents (falls back to `backend/uploads` when not configured)
+- **Two servers in development:** Express API on `http://localhost:5050`, React on `http://localhost:5173`
 
 
 ---
@@ -51,6 +52,7 @@ You need **Node.js 20.19 or newer** (check with `node -v`) and git.
    | `JWT_EXPIRES_IN` | How long a login lasts (default `7d`) |
    | `CLIENT_URL` | Frontend origin allowed by CORS |
    | `COMPANY_NAME`, `COMPANY_ADDRESS`, `COMPANY_PHONE`, `COMPANY_EMAIL`, `COMPANY_GST` | Studio details printed at the top of quotation PDFs |
+   | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Cloudinary account (free) for cloud file storage. Leave empty to save files in `backend/uploads` |
 
 4. **Start the server**
 
@@ -61,9 +63,15 @@ You need **Node.js 20.19 or newer** (check with `node -v`) and git.
 
    It should print `MongoDB connected` and `Server running on http://localhost:5050`.
 
-5. **Open http://localhost:5050** in the browser. The frontend needs no installation.
+5. **Start the React frontend** in a second terminal
 
-   You can also open the HTML files with VS Code Live Server while the backend is running. They call the API at `http://localhost:5050`, which is set by `BACKEND_URL` in `frontend/js/api.js`.
+   ```
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+   Open **http://localhost:5173**. The frontend calls the API at `http://localhost:5050`. To change it, create `frontend/.env` with `VITE_API_URL=http://localhost:<port>`.
 
 6. **Optional: load the sample data**
 
@@ -108,17 +116,20 @@ There are three roles. The sidebar only shows pages the logged-in user is allowe
 ### 2. Dashboard (staff)
 - Counters for total clients, total projects, active projects (design, approved or in progress), open tasks and **overdue tasks**.
 - **Tasks due this week:** up to 6 unfinished tasks due in the next 7 days or already overdue, with their project and assignee.
-- **Recent activity:** the latest 10 actions in the system, such as "Rohan created project X".
+- The backend also returns the latest 10 activity log entries; the dashboard card for them is currently hidden.
 
 ### 3. Clients
 - **List** of all clients, searchable by name, phone or city.
 - **Add / edit client:** name, email, phone, address (street, city, state, pincode) and notes.
 - **Pincode auto-fill:** typing a 6-digit Indian pincode fills in the city and state automatically, using the India Post API.
 - **Client details page:** contact details, address, notes and all of the client's projects.
+- **Export** the client list as a **CSV** or **JSON** file, created in the browser with `Blob` (no server call).
+- **Import** clients from a **CSV or JSON** file. The browser reads the file with `FileReader`, then creates each client through the API. Bad rows are reported and skipped.
 - **Delete:** a client who still has projects cannot be deleted. Delete the projects first.
 
 ### 4. Projects
-- **List** of all projects, searchable by title or location, with client, status and budget.
+- **List** of all projects, searchable by title or location, filterable by status, with client, status and budget.
+- **Export** the project list as a CSV file.
 - **Add / edit project:**
   - Title, description and client. The client field is a searchable picker.
   - Assigned designer.
@@ -132,7 +143,8 @@ There are three roles. The sidebar only shows pages the logged-in user is allowe
   - **Overview:** project details, budget, task counts (to do, in progress, done), milestones with tick boxes, and the client's feedback once given.
   - **Tasks:** this project's tasks sorted by due date. You can add, edit and tick off tasks here.
   - **Gallery & documents:**
-    - Upload photos (JPG, PNG, WEBP or GIF, up to 10 at a time) with **drag and drop**, a caption and a tag: site photo, design, render, before, after or other.
+    - Choose photos (JPG, PNG, WEBP or GIF, up to 10 at a time) with a caption and a tag: site photo, design, render, before, after or other. The browser checks type and size and shows **previews** (`FileReader`) before uploading.
+    - Files are uploaded to **Cloudinary** when it is configured, otherwise saved in `backend/uploads`. The page shows which one is in use.
     - Upload documents such as contracts, floor plans and BOQs (PDF, Word, Excel or images).
     - Each file can be up to **5 MB**. Documents can be downloaded or deleted.
   - **Quotations:** every quotation made for this project.
@@ -142,6 +154,7 @@ There are three roles. The sidebar only shows pages the logged-in user is allowe
 - **All tasks page** across every project, searchable and sorted by due date.
 - **Add / edit task** in a popup: project, title, description, assigned team member, status (to do, in progress or done), priority and due date.
 - **Quick complete:** tick the checkbox in the list to mark a task done, or untick it to reopen the task.
+- **Hide finished tasks** checkbox, and **Export CSV**.
 
 ### 6. Quotations
 - **List** of all quotations, searchable, with number, client, project, total and status.
@@ -158,6 +171,7 @@ There are three roles. The sidebar only shows pages the logged-in user is allowe
   - Shows the client's response and comment, if the client has responded.
   - **Download PDF:** a printable quotation with the studio's details, the client's address, the item table, the totals and the notes.
   - **Duplicate:** copies the quotation as a new draft with a new number.
+  - **Currency converter:** converts the total (or any amount) from INR to USD, EUR, GBP and more, using the Frankfurter API. Useful for NRI / foreign clients.
   - **Delete.**
 
 ### 7. Team & logins (admin only)
@@ -175,12 +189,13 @@ A logged-in client only ever sees **their own** data.
 - **Accept or reject:** for a quotation in "sent" status, the client chooses accept or reject and can add a comment for the designer. A quotation can only be answered once.
 
 ### 9. Activity log
-Creating, updating and deleting clients, projects, tasks, quotations and users is recorded with the user and time. The dashboard shows these entries under "Recent activity".
+Creating, updating and deleting clients, projects, tasks, quotations and users is recorded with the user and time.
 
 ### 10. General UI
 - Responsive layout with a sidebar and header.
 - Toast messages for success and errors.
-- A confirmation popup before anything is deleted.
+- A confirmation box before anything is deleted.
+- Popup forms (modal) for tasks and users.
 - Loading states.
 - A custom **404 page** for unknown URLs.
 
@@ -216,7 +231,7 @@ Creating, updating and deleting clients, projects, tasks, quotations and users i
 - **Helmet** sets secure HTTP headers, and **CORS** only allows the configured frontend origins.
 - **Whitelisted fields:** only allowed fields are copied from request bodies, so a user can't set something like their own role.
 - **Uploads** are checked by file type and size and saved under random file names.
-- **Output escaping:** the frontend escapes user text before inserting it into the page, which prevents XSS.
+- **Output escaping:** React escapes user text automatically when it renders it, which prevents XSS.
 
 ---
 
@@ -330,16 +345,21 @@ List endpoints accept `?search=`, `?sort=` (default newest first) and filters su
 | Method | Route | Description |
 |---|---|---|
 | GET | `/api/external/pincode/:pincode` | City and state for an Indian pincode |
-| GET | `/api/health` | Health check, returns `{ status: "ok" }` |
+| GET | `/api/external/currency?amount=&from=INR&to=USD` | Currency conversion |
+| GET | `/api/health` | Health check, returns `{ status: "ok", storage: "cloudinary" \| "local" }` |
 | GET | `/uploads/...` | Serves uploaded images |
 
 Errors come back as JSON `{ "message": "..." }` with the right status code: 400 for bad input, 401 when not logged in, 403 for the wrong role, 404 when not found, 409 for a conflict, and 502 when the external API fails.
 
 ---
 
-## External API
+## External APIs
 
-- **India Post Pincode API** (`api.postalpincode.in`) fills in the city and state on the client form from a 6-digit pincode. The call goes through our backend (`/api/external/pincode/:pincode`) with an 8-second timeout.
+1. **India Post Pincode API** (`api.postalpincode.in`) fills in the city and state on the client form from a 6-digit pincode. The call goes through our backend (`/api/external/pincode/:pincode`) with an 8-second timeout.
+2. **Frankfurter API** (`api.frankfurter.dev`, European Central Bank rates) converts quotation amounts from INR to other currencies (`/api/external/currency`).
+3. **Cloudinary API** stores gallery photos and documents in the cloud: upload, view, download and delete. Images are stored as `image`, PDFs / Word / Excel as `raw` files.
+
+If an external service is down or slow, the backend answers with status **502** and a clear message instead of crashing.
 
 ---
 
@@ -351,7 +371,7 @@ backend/
   scripts/seed.js           wipes the database and loads sample data
   uploads/                  uploaded images and documents
   src/
-    app.js                  Express setup, middleware, routes, serves the frontend
+    app.js                  Express setup, middleware, routes
     config/db.js            MongoDB connection
     controllers/            request handlers (auth, client, project, task, quotation,
                             user, dashboard, portal, external)
@@ -361,20 +381,18 @@ backend/
     services/               PDF generation (pdfkit), activity logging
     utils/                  token, quotation numbers, query helpers, CRUD factory,
                             file and billing helpers
-frontend/                   plain HTML pages, served by Express
-  index.html  login.html  register.html  404.html
-  dashboard.html
-  clients.html  client.html  client-form.html
-  projects.html  project.html  project-form.html     (project.html has the tabs)
-  tasks.html
-  quotations.html  quotation.html  quotation-form.html
-  users.html  profile.html
-  portal.html  portal-project.html  portal-quotations.html  portal-quotation.html
-  css/style.css             all styles
-  js/api.js                 fetch + JWT, formatting, toast, modal, shared widgets
-  js/layout.js              login check, role check, sidebar and header
-  js/task-form.js           add / edit task popup
-  js/pages/*.js             one script per page
+frontend/                   React app (Vite)
+  index.html                the single HTML page React renders into
+  vite.config.js
+  src/
+    main.jsx                starts React + React Router
+    App.jsx                 all routes (URL -> page)
+    api.js                  fetch + JWT, login storage, formatting, toast messages
+    fileUtils.js            CSV / JSON export (Blob), import + image preview (FileReader)
+    style.css               all styles
+    components/             Layout (sidebar menu + login check), Modal, Badge, Stars,
+                            ItemsTable, TaskForm
+    pages/                  one component per page (Clients, ProjectDetail, ...)
 ```
 
 ---
@@ -383,7 +401,9 @@ frontend/                   plain HTML pages, served by Express
 
 - **`MongoDB connection failed` / timeout:** in MongoDB Atlas, go to Network Access and add the PC's IP address, or `0.0.0.0/0` to allow any IP. Some college Wi-Fi networks block MongoDB; a mobile hotspot usually works.
 - **`npm install` errors or `Unsupported engine`:** Node.js is too old. Install the current LTS from nodejs.org.
-- **`EADDRINUSE` on port 5050:** another program is using the port. Change `PORT` in `backend/.env` and open `http://localhost:<port>`. If you use Live Server, also change `BACKEND_URL` in `frontend/js/api.js`.
+- **`EADDRINUSE` on port 5050:** another program is using the port. Change `PORT` in `backend/.env` and set `VITE_API_URL=http://localhost:<port>` in `frontend/.env`, then restart `npm run dev`.
+- **Uploads say "stored in the server's uploads folder":** Cloudinary is not set up. Add the three `CLOUDINARY_*` values to `backend/.env` and restart the backend.
+- **"Cloud upload failed: Invalid api_key / Must supply api_key":** a `CLOUDINARY_*` value is wrong or has spaces around it.
 - **Login says "Network error":** the backend isn't running.
 - **Upload rejected:** the file is over 5 MB or not an allowed type.
 - **"Too many attempts":** the login rate limit was hit. Wait 15 minutes or restart the server.

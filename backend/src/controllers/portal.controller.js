@@ -77,7 +77,7 @@ const downloadProjectDocument = async (req, res) => {
     res.status(404);
     throw new Error("Document not found");
   }
-  sendDownload(res, "documents", file);
+  await sendDownload(res, "documents", file);
 };
 
 // POST /api/portal/projects/:id/feedback  { rating 1-5, comment }
