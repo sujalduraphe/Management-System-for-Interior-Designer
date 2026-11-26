@@ -15,7 +15,7 @@ const fetchJson = async (url, res, options = {}) => {
   return response.json();
 };
 
-// GET /api/external/pincode/:pincode  -> India Post API, used to auto-fill city/state on address forms
+// GET /api/external/pincode/:pincode
 const lookupPincode = async (req, res) => {
   const { pincode } = req.params;
   if (!/^\d{6}$/.test(pincode)) {
@@ -39,4 +39,23 @@ const lookupPincode = async (req, res) => {
   });
 };
 
-module.exports = { lookupPincode };
+// GET /api/external/currency
+const convertCurrency = async (req, res) => {
+  const amount = Number(req.query.amount || 1);
+  const from = (req.query.from || "INR").toUpperCase();
+  const to = (req.query.to || "USD").toUpperCase();
+  if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(to) || Number.isNaN(amount)) {
+    res.status(400);
+    throw new Error("Use a numeric amount and 3-letter currency codes");
+  }
+
+  const data = await fetchJson(`https://api.frankfurter.dev/v1/latest?base=${from}&symbols=${to}`, res);
+  const rate = data.rates?.[to];
+  if (!rate) {
+    res.status(404);
+    throw new Error(`No rate available for ${from} to ${to}`);
+  }
+  res.json({ from, to, amount, rate, converted: Math.round(amount * rate * 100) / 100, date: data.date });
+};
+
+module.exports = { lookupPincode, convertCurrency };

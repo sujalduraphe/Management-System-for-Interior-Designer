@@ -39,7 +39,7 @@ const readBody = (req) => {
   return body;
 };
 
-// GET /api/quotations?project=&search=&page=&limit=
+// GET /api/quotations
 const getQuotations = async (req, res) => {
   const filter = {
     ...searchFilter(req.query.search, ["title", "quoteNumber"]),
@@ -56,7 +56,7 @@ const getQuotationById = async (req, res) => {
   res.json({ data: quotation });
 };
 
-// POST /api/quotations  (client defaults to the project's client)
+// POST /api/quotations
 const createQuotation = async (req, res) => {
   const body = readBody(req);
   if (!body.project) {

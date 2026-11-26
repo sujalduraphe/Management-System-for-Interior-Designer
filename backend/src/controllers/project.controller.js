@@ -4,7 +4,7 @@ const Client = require("../models/client.model");
 const Task = require("../models/task.model");
 const Quotation = require("../models/quotation.model");
 const { pick, findAll, searchFilter, ensureRefExists } = require("../utils/queryHelpers");
-const { toFileInfo, removeFile, sendDownload } = require("../utils/fileHelpers");
+const { saveFile, removeFile, sendDownload } = require("../utils/fileHelpers");
 const { logActivity } = require("../services/activity.service");
 
 const PROJECT_FIELDS = [
@@ -39,7 +39,6 @@ const findProjectOr404 = async (id, res) => {
   return project;
 };
 
-// task counts shown on the project overview
 const buildProjectSummary = async (project) => {
   const projectId = new mongoose.Types.ObjectId(project._id);
   const taskStats = await Task.aggregate([{ $match: { project: projectId } }, { $group: { _id: "$status", count: { $sum: 1 } } }]);
@@ -52,14 +51,15 @@ const buildProjectSummary = async (project) => {
   return { tasks };
 };
 
-// GET /api/projects?search=&page=&limit=
+// GET /api/projects
 const getProjects = async (req, res) => {
   const filter = searchFilter(req.query.search, ["title", "location", "description"]);
+  if (req.query.status) filter.status = req.query.status;
   const result = await findAll(Project, filter, req.query, PROJECT_POPULATE);
   res.json(result);
 };
 
-// GET /api/projects/:id  (includes task, budget and billing summary)
+// GET /api/projects/:id
 const getProjectById = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
   await project.populate(PROJECT_POPULATE);
@@ -92,7 +92,6 @@ const updateProject = async (req, res) => {
   const body = pick(req.body, PROJECT_FIELDS);
   await ensureRefExists(Client, body.client, res, "client");
 
-  // save() instead of findByIdAndUpdate so the endDate >= startDate check sees both dates
   project.set(body);
   await project.save();
   await project.populate(PROJECT_POPULATE);
@@ -100,7 +99,7 @@ const updateProject = async (req, res) => {
   res.json({ message: "Project updated successfully", data: project });
 };
 
-// DELETE /api/projects/:id  (removes its tasks and quotations too)
+// DELETE /api/projects/:id
 const deleteProject = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
 
@@ -110,8 +109,8 @@ const deleteProject = async (req, res) => {
   ]);
 
   await Promise.all([
-    ...project.gallery.map((image) => removeFile("gallery", image.filename)),
-    ...project.documents.map((file) => removeFile("documents", file.filename)),
+    ...project.gallery.map((image) => removeFile("gallery", image)),
+    ...project.documents.map((file) => removeFile("documents", file)),
   ]);
 
   await project.deleteOne();
@@ -119,12 +118,13 @@ const deleteProject = async (req, res) => {
   res.json({ message: "Project and its related records deleted successfully" });
 };
 
-// POST /api/projects/:id/gallery  (multipart field "images", up to 10; optional body: tag, caption)
+// POST /api/projects/:id/gallery
 const addGalleryImages = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
-  req.files.forEach((file) => {
-    project.gallery.push({ ...toFileInfo(file), tag: req.body.tag, caption: req.body.caption });
-  });
+  for (const file of req.files) {
+    const stored = await saveFile("gallery", file);
+    project.gallery.push({ ...stored, tag: req.body.tag, caption: req.body.caption });
+  }
   await project.save();
   res.status(201).json({ message: `${req.files.length} image(s) uploaded`, data: project.gallery });
 };
@@ -137,16 +137,17 @@ const deleteGalleryImage = async (req, res) => {
     res.status(404);
     throw new Error("Image not found");
   }
-  await removeFile("gallery", image.filename);
+  await removeFile("gallery", image);
   image.deleteOne();
   await project.save();
   res.json({ message: "Image deleted", data: project.gallery });
 };
 
-// POST /api/projects/:id/documents  (multipart field "document"; contracts, floor plans, BOQs...)
+// POST /api/projects/:id/documents
 const addDocument = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
-  project.documents.push({ ...toFileInfo(req.file), caption: req.body.caption });
+  const stored = await saveFile("documents", req.file);
+  project.documents.push({ ...stored, caption: req.body.caption });
   await project.save();
   res.status(201).json({ message: "Document uploaded", data: project.documents });
 };
@@ -159,7 +160,7 @@ const downloadDocument = async (req, res) => {
     res.status(404);
     throw new Error("Document not found");
   }
-  sendDownload(res, "documents", file);
+  await sendDownload(res, "documents", file);
 };
 
 // DELETE /api/projects/:id/documents/:docId
@@ -170,7 +171,7 @@ const deleteDocument = async (req, res) => {
     res.status(404);
     throw new Error("Document not found");
   }
-  await removeFile("documents", file.filename);
+  await removeFile("documents", file);
   file.deleteOne();
   await project.save();
   res.json({ message: "Document deleted", data: project.documents });

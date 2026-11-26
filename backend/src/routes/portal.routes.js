@@ -2,6 +2,7 @@ const express = require("express");
 const portal = require("../controllers/portal.controller");
 const { protect, authorizeRoles } = require("../middleware/auth.middleware");
 
+// Portal routes
 const router = express.Router();
 
 router.use(protect, authorizeRoles("client"));
@@ -15,7 +16,5 @@ router.get("/quotations", portal.getQuotations);
 router.get("/quotations/:id", portal.getQuotation);
 router.put("/quotations/:id/respond", portal.respondToQuotation);
 router.get("/quotations/:id/pdf", portal.downloadQuotationPdf);
-
-
 
 module.exports = router;

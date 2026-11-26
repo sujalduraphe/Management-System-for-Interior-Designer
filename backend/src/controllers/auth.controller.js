@@ -27,7 +27,6 @@ const registerUser = async (req, res) => {
     throw new Error("User with this email already exists");
   }
 
-  // role is not taken from the body so nobody can self-register as admin
   const user = await User.create({ name, email, password, phone });
 
   res.status(201).json({
@@ -59,7 +58,7 @@ const loginUser = async (req, res) => {
   });
 };
 
-// GET /api/auth/me (protected)
+// GET /api/auth/me
 const getCurrentUser = async (req, res) => {
   res.json({ user: toUserResponse(req.user) });
 };

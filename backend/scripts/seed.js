@@ -1,4 +1,3 @@
-// npm run seed  (clears the collections first)
 require("dotenv").config({ quiet: true });
 const mongoose = require("mongoose");
 
@@ -23,12 +22,10 @@ const seed = async () => {
   console.log(`Connected to ${mongoose.connection.name}. Clearing old data...`);
   await Promise.all([User, Client, Project, Task, Quotation, ActivityLog, Counter].map((Model) => Model.deleteMany({})));
 
-  // Users: 1 admin, 1 designer (the client portal login is added after the clients)
   const admin = await User.create({ name: "Ananya Kapoor", email: "admin@studio.com", password: "admin123", role: "admin", designation: "Principal Designer", phone: "9820012345" });
   const rohan = await User.create({ name: "Rohan Desai", email: "rohan@studio.com", password: "designer123", role: "designer", designation: "Interior Designer", phone: "9820067890" });
   const by = { createdBy: admin._id };
 
-  // Clients
   const [mehta, shah, iyer] = await Client.create([
     {
       name: "Rajesh Mehta",
@@ -58,7 +55,6 @@ const seed = async () => {
 
   await User.create({ name: "Rajesh Mehta", email: "mehta@client.com", password: "client123", role: "client", client: mehta._id, phone: mehta.phone });
 
-  // Projects
   const mehtaHome = await Project.create({
     title: "Mehta 3BHK, Thane",
     description: "Full interiors for a 3BHK: living, dining, kitchen and three bedrooms.",
@@ -127,14 +123,12 @@ const seed = async () => {
     ...by,
   });
 
-  // Tasks
   await Task.create([
     { project: mehtaHome._id, title: "Finalise kitchen laminate colour with client", assignedTo: rohan._id, status: "in_progress", priority: "high", dueDate: daysFromNow(2), ...by },
     { project: shahHome._id, title: "Prepare 3D views of the TV wall", assignedTo: admin._id, status: "todo", priority: "medium", dueDate: daysFromNow(4), ...by },
     { project: clinic._id, title: "Final site inspection", assignedTo: rohan._id, status: "done", priority: "medium", dueDate: daysFromNow(-26), ...by },
   ]);
 
-  // Quotations (one at a time so the numbers come out in order)
   const createQuote = async (data) => {
     const quotation = new Quotation({ ...data, ...by });
     quotation.quoteNumber = await generateNumber("QT");

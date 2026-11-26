@@ -1,4 +1,3 @@
-const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -14,10 +13,7 @@ const dashboardRoutes = require("./routes/dashboard.routes");
 const portalRoutes = require("./routes/portal.routes");
 const externalRoutes = require("./routes/external.routes");
 const { notFound, errorHandler } = require("./middleware/error.middleware");
-const { UPLOAD_ROOT } = require("./utils/fileHelpers");
-
-// the plain HTML/CSS/JS frontend
-const FRONTEND_DIR = path.join(__dirname, "..", "..", "frontend");
+const { UPLOAD_ROOT, isCloudinaryReady } = require("./utils/fileHelpers");
 
 const app = express();
 
@@ -46,9 +42,10 @@ if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
 app.use("/uploads", express.static(UPLOAD_ROOT));
 
 app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok" });
+  res.json({ status: "ok", storage: isCloudinaryReady() ? "cloudinary" : "local" });
 });
 
+// Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/clients", clientRoutes);
 app.use("/api/projects", projectRoutes);
@@ -59,18 +56,7 @@ app.use("/api/portal", portalRoutes);
 app.use("/api/external", externalRoutes);
 app.use("/api", dashboardRoutes);
 
-app.use(express.static(FRONTEND_DIR, { extensions: ["html"] }));
-
-app.use((req, res, next) => {
-  if (
-    req.method !== "GET" ||
-    req.path.startsWith("/api") ||
-    req.path.startsWith("/uploads")
-  )
-    return next();
-  res.status(404).sendFile(path.join(FRONTEND_DIR, "404.html"));
-});
-
+// Error handling
 app.use(notFound);
 app.use(errorHandler);
 

@@ -1,6 +1,5 @@
 const PDFDocument = require("pdfkit");
 
-// default pdfkit fonts don't have the ₹ symbol
 const money = (value) =>
   `Rs. ${Number(value || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
@@ -32,7 +31,6 @@ const buildDocumentPdf = (data) =>
     doc.on("end", () => resolve(Buffer.concat(chunks)));
     doc.on("error", reject);
 
-    // Company header
     doc.font("Helvetica-Bold").fontSize(18).text(process.env.COMPANY_NAME || "Interior Desk", 50, 50);
     doc.font("Helvetica").fontSize(9).fillColor("#57534e");
     [process.env.COMPANY_ADDRESS, process.env.COMPANY_PHONE, process.env.COMPANY_EMAIL]
@@ -49,7 +47,6 @@ const buildDocumentPdf = (data) =>
       metaY += 14;
     });
 
-    // Bill to block
     let y = Math.max(doc.y, metaY) + 20;
     doc.font("Helvetica-Bold").fontSize(10).text(data.party.heading, 50, y);
     doc.font("Helvetica").fontSize(10).text(data.party.name, 50, y + 14);
@@ -57,7 +54,6 @@ const buildDocumentPdf = (data) =>
     data.party.lines.filter(Boolean).forEach((line) => doc.text(line));
     doc.fillColor("#1f2937");
 
-    // Items table
     y = drawTableHeader(doc, doc.y + 20);
     data.items.forEach((item, index) => {
       const description = item.room ? `${item.description} (${item.room})` : item.description;
@@ -80,7 +76,6 @@ const buildDocumentPdf = (data) =>
       doc.moveTo(50, y - 4).lineTo(545, y - 4).strokeColor("#e7e5e4").stroke();
     });
 
-    // Totals
     if (y > 650) {
       doc.addPage();
       y = 50;
@@ -100,7 +95,6 @@ const buildDocumentPdf = (data) =>
       y += bold ? 18 : 14;
     });
 
-    // Notes
     doc.font("Helvetica").fontSize(9);
     [["Notes", data.notes]].forEach(([heading, text]) => {
       if (!text) return;

@@ -14,6 +14,7 @@ const {
 const { protect, authorizeRoles } = require("../middleware/auth.middleware");
 const { uploadGallery, uploadDocument, requireFile } = require("../middleware/upload.middleware");
 
+// Project routes
 const router = express.Router();
 
 router.use(protect, authorizeRoles("admin", "designer"));

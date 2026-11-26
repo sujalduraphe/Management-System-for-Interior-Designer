@@ -1,7 +1,6 @@
 const { pick, findAll, searchFilter, ensureRefExists } = require("./queryHelpers");
 const { logActivity } = require("../services/activity.service");
 
-// generic getAll / getById / create / update / remove for the simpler modules
 const createCrudController = ({
   Model,
   entity,
@@ -26,7 +25,6 @@ const createCrudController = ({
 
   const checkRefs = async (body, res) => {
     for (const ref of refs) {
-      // empty select sends ""
       if (body[ref.field] === "") body[ref.field] = undefined;
       await ensureRefExists(ref.Model, body[ref.field], res, ref.label);
     }
