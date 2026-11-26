@@ -9,7 +9,7 @@ const TASK_POPULATE = [
   { path: "assignedTo", select: "name email" },
 ];
 
-// GET /api/tasks?project=&search=&page=&limit=
+// GET /api/tasks
 const getTasks = async (req, res) => {
   const filter = {
     ...searchFilter(req.query.search, ["title", "description"]),

@@ -1,4 +1,3 @@
-// 1-5 star rating. Read-only unless onChange is given.
 export default function Stars({ value, onChange }) {
   return (
     <div className="stars">

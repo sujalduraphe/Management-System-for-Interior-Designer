@@ -1,7 +1,6 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/user.model");
 
-// Checks the "Authorization: Bearer <token>" header and attaches the user to req.user
 const protect = async (req, res, next) => {
   const authHeader = req.headers.authorization;
 
@@ -34,7 +33,6 @@ const protect = async (req, res, next) => {
   next();
 };
 
-// Use after protect: authorizeRoles("admin", "designer")
 const authorizeRoles = (...roles) => {
   return (req, res, next) => {
     if (!roles.includes(req.user.role)) {

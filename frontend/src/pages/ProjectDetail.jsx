@@ -14,8 +14,6 @@ const TABS = [
   { key: "billing", label: "Quotations" },
 ];
 
-// Project page with 4 tabs. The open tab is kept in the URL (?tab=tasks)
-// so Dashboard -> Projects -> Project -> Tab is the 3rd/4th navigation level.
 export default function ProjectDetail() {
   const { id } = useParams();
   const navigate = useNavigate();

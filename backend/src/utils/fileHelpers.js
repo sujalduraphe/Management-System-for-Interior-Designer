@@ -3,13 +3,6 @@ const path = require("path");
 const crypto = require("crypto");
 const cloudinary = require("cloudinary").v2;
 
-/* =========================================================
-   File storage for gallery photos and project documents.
-   - If CLOUDINARY_* is set in .env  -> files go to Cloudinary (cloud)
-   - otherwise                        -> files go to backend/uploads (local disk)
-   Multer keeps the uploaded file in memory (file.buffer), and saveFile() decides where it goes.
-   ========================================================= */
-
 const UPLOAD_ROOT = path.join(__dirname, "..", "..", "uploads");
 
 const isCloudinaryReady = () =>
@@ -28,15 +21,12 @@ const getFilePath = (folder, filename) => path.join(UPLOAD_ROOT, folder, path.ba
 const randomName = (originalName) =>
   `${Date.now()}-${crypto.randomBytes(6).toString("hex")}${path.extname(originalName).toLowerCase()}`;
 
-// Uploads a buffer to Cloudinary. Images use resource_type "image"; PDFs / Word / Excel use "raw"
-// (raw files keep their extension and can be downloaded on a free account).
 const uploadToCloudinary = (file, folder) =>
   new Promise((resolve, reject) => {
     const isImage = file.mimetype.startsWith("image/");
     const options = {
       folder: `interior-desk/${folder}`,
       resource_type: isImage ? "image" : "raw",
-      // raw files need the extension in the public_id, images get it from Cloudinary
       public_id: isImage ? undefined : randomName(file.originalname),
     };
     const stream = cloudinary.uploader.upload_stream(options, (error, result) => {
@@ -46,7 +36,7 @@ const uploadToCloudinary = (file, folder) =>
     stream.end(file.buffer);
   });
 
-// Saves one multer file and returns what we store in MongoDB
+// Save to Cloudinary, or to backend/uploads if Cloudinary is not set
 const saveFile = async (folder, file) => {
   const info = { originalName: file.originalname, mimetype: file.mimetype, size: file.size };
 
@@ -68,7 +58,6 @@ const saveFile = async (folder, file) => {
   return { ...info, filename, storage: "local" };
 };
 
-// Deletes a stored file. Errors are only logged: a missing file must not block deleting the record.
 const removeFile = async (folder, fileInfo) => {
   if (!fileInfo) return;
   try {
@@ -82,7 +71,6 @@ const removeFile = async (folder, fileInfo) => {
   }
 };
 
-// Sends a stored file to the browser as a download (works for both cloud and local files)
 const sendDownload = async (res, folder, fileInfo) => {
   const downloadName = fileInfo.originalName || fileInfo.filename;
 

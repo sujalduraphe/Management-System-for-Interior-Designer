@@ -18,7 +18,6 @@ const EMPTY_FORM = {
   description: "",
 };
 
-// used for both /projects/new and /projects/:id/edit
 export default function ProjectForm() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
@@ -35,7 +34,6 @@ export default function ProjectForm() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // load the dropdown lists, and the project when editing
   useEffect(() => {
     async function load() {
       try {
@@ -75,7 +73,6 @@ export default function ProjectForm() {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
-  /* ----- searchable client dropdown ----- */
   const selectedClient = clients.find((c) => c._id === form.client);
   const matchingClients = clients.filter((c) => c.name.toLowerCase().includes(clientSearch.toLowerCase()));
 
@@ -85,7 +82,6 @@ export default function ProjectForm() {
     setClientSearch("");
   }
 
-  /* ----- rooms (tag input) ----- */
   function addRoom() {
     const room = roomInput.trim();
     if (room && !rooms.includes(room)) setRooms([...rooms, room]);
@@ -99,7 +95,6 @@ export default function ProjectForm() {
     }
   }
 
-  /* ----- milestones (list of rows) ----- */
   function addMilestone() {
     setMilestones([...milestones, { title: "", dueDate: "", completed: false }]);
   }
@@ -114,7 +109,6 @@ export default function ProjectForm() {
     setMilestones(milestones.filter((m, i) => i !== index));
   }
 
-  /* ----- save ----- */
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
@@ -165,7 +159,6 @@ export default function ProjectForm() {
 
             <div>
               <label className="label">Client *</label>
-              {/* searchable dropdown: type to filter, click a name to pick */}
               <div className="search-select">
                 <input
                   className="input"
@@ -295,7 +288,7 @@ export default function ProjectForm() {
             <button type="button" className="btn btn-secondary btn-sm mt-2" onClick={addMilestone}>+ Add milestone</button>
           </div>
 
-          {perSqft > 0 && <p className="small muted">≈ {formatMoney(perSqft)} per sq ft</p>}
+          {perSqft > 0 && <p className="small muted">About {formatMoney(perSqft)} per sq ft</p>}
 
           <div className="row">
             <button type="submit" className="btn btn-primary" disabled={!form.client}>Save project</button>

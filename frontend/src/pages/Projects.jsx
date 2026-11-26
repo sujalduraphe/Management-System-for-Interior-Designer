@@ -10,7 +10,6 @@ export default function Projects() {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
 
-  // reload when the search text (after a short pause) or the status filter changes
   useEffect(() => {
     const timer = setTimeout(() => {
       api("/projects" + query({ search, status }))
@@ -20,7 +19,6 @@ export default function Projects() {
     return () => clearTimeout(timer);
   }, [search, status]);
 
-  // local file handling: download the list as a CSV file
   function handleExport() {
     const rows = projects.map((p) => ({
       title: p.title,

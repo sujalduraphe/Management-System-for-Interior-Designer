@@ -3,11 +3,10 @@ import { api, formatDate, isOverdue, labelize, query, TASK_STATUSES, toast } fro
 import Badge from "../components/Badge";
 import TaskForm from "../components/TaskForm";
 
-// "Tasks" tab of the project page
 export default function ProjectTasks({ projectId, onChange }) {
   const [tasks, setTasks] = useState(null);
   const [error, setError] = useState("");
-  const [editing, setEditing] = useState(null); // null = closed, {} = new task, task = edit
+  const [editing, setEditing] = useState(null);
 
   function loadTasks() {
     api("/tasks" + query({ project: projectId, sort: "dueDate" }))
@@ -19,7 +18,7 @@ export default function ProjectTasks({ projectId, onChange }) {
 
   function refresh() {
     loadTasks();
-    onChange(); // updates the "tasks done" count on the overview
+    onChange();
   }
 
   async function changeStatus(task, status) {

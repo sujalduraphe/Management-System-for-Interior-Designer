@@ -8,6 +8,7 @@ const {
 } = require("../controllers/task.controller");
 const { protect, authorizeRoles } = require("../middleware/auth.middleware");
 
+// Task routes
 const router = express.Router();
 
 router.use(protect, authorizeRoles("admin", "designer"));

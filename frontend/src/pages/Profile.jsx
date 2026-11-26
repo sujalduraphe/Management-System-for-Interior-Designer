@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { api, getUser, saveUser, toast } from "../api";
 
-// shared by staff and the client portal
 export default function Profile() {
   const user = getUser();
   const [details, setDetails] = useState({ name: user.name, phone: user.phone || "", designation: user.designation || "" });

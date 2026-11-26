@@ -35,7 +35,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      {/* Studio staff pages (admin + designer). Layout = sidebar menu + login check */}
+      {/* Staff pages */}
       <Route element={<Layout roles={STAFF} />}>
         <Route path="/dashboard" element={<Dashboard />} />
 
@@ -67,7 +67,6 @@ export default function App() {
         <Route path="/portal/quotations/:id" element={<PortalQuotation />} />
       </Route>
 
-      {/* Profile is shared by everyone */}
       <Route element={<Layout />}>
         <Route path="/profile" element={<Profile />} />
       </Route>

@@ -9,9 +9,9 @@ const {
 } = require("../controllers/auth.controller");
 const { protect } = require("../middleware/auth.middleware");
 
+// Auth routes
 const router = express.Router();
 
-// Slows down password guessing: 20 attempts per 15 minutes per IP
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 20,

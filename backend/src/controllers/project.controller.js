@@ -39,7 +39,6 @@ const findProjectOr404 = async (id, res) => {
   return project;
 };
 
-// task counts shown on the project overview
 const buildProjectSummary = async (project) => {
   const projectId = new mongoose.Types.ObjectId(project._id);
   const taskStats = await Task.aggregate([{ $match: { project: projectId } }, { $group: { _id: "$status", count: { $sum: 1 } } }]);
@@ -52,15 +51,15 @@ const buildProjectSummary = async (project) => {
   return { tasks };
 };
 
-// GET /api/projects?search=&status=&sort=
+// GET /api/projects
 const getProjects = async (req, res) => {
   const filter = searchFilter(req.query.search, ["title", "location", "description"]);
-  if (req.query.status) filter.status = req.query.status; // status dropdown on the projects page
+  if (req.query.status) filter.status = req.query.status;
   const result = await findAll(Project, filter, req.query, PROJECT_POPULATE);
   res.json(result);
 };
 
-// GET /api/projects/:id  (includes task, budget and billing summary)
+// GET /api/projects/:id
 const getProjectById = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
   await project.populate(PROJECT_POPULATE);
@@ -93,7 +92,6 @@ const updateProject = async (req, res) => {
   const body = pick(req.body, PROJECT_FIELDS);
   await ensureRefExists(Client, body.client, res, "client");
 
-  // save() instead of findByIdAndUpdate so the endDate >= startDate check sees both dates
   project.set(body);
   await project.save();
   await project.populate(PROJECT_POPULATE);
@@ -101,7 +99,7 @@ const updateProject = async (req, res) => {
   res.json({ message: "Project updated successfully", data: project });
 };
 
-// DELETE /api/projects/:id  (removes its tasks and quotations too)
+// DELETE /api/projects/:id
 const deleteProject = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
 
@@ -120,11 +118,11 @@ const deleteProject = async (req, res) => {
   res.json({ message: "Project and its related records deleted successfully" });
 };
 
-// POST /api/projects/:id/gallery  (multipart field "images", up to 10; optional body: tag, caption)
+// POST /api/projects/:id/gallery
 const addGalleryImages = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
   for (const file of req.files) {
-    const stored = await saveFile("gallery", file); // Cloudinary or local disk
+    const stored = await saveFile("gallery", file);
     project.gallery.push({ ...stored, tag: req.body.tag, caption: req.body.caption });
   }
   await project.save();
@@ -145,10 +143,10 @@ const deleteGalleryImage = async (req, res) => {
   res.json({ message: "Image deleted", data: project.gallery });
 };
 
-// POST /api/projects/:id/documents  (multipart field "document"; contracts, floor plans, BOQs...)
+// POST /api/projects/:id/documents
 const addDocument = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
-  const stored = await saveFile("documents", req.file); // Cloudinary or local disk
+  const stored = await saveFile("documents", req.file);
   project.documents.push({ ...stored, caption: req.body.caption });
   await project.save();
   res.status(201).json({ message: "Document uploaded", data: project.documents });

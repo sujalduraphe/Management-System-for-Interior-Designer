@@ -10,7 +10,6 @@ export default function QuotationDetail() {
   const [quote, setQuote] = useState(null);
   const [error, setError] = useState("");
 
-  // currency converter (Frankfurter API through our backend)
   const [amount, setAmount] = useState("");
   const [currency, setCurrency] = useState("USD");
   const [converted, setConverted] = useState(null);

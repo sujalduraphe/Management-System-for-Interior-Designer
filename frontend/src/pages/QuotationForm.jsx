@@ -4,7 +4,6 @@ import { api, formatMoney, labelize, query, QUOTATION_STATUSES, toast, toDateInp
 
 const EMPTY_ITEM = { description: "", room: "", quantity: 1, unit: "piece", rate: 0 };
 
-// used for both /quotations/new and /quotations/:id/edit
 export default function QuotationForm() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
@@ -54,7 +53,6 @@ export default function QuotationForm() {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
-  /* ----- line items ----- */
   function changeItem(index, field, value) {
     const copy = [...items];
     copy[index] = { ...copy[index], [field]: value };
@@ -65,7 +63,6 @@ export default function QuotationForm() {
     setItems(items.filter((item, i) => i !== index));
   }
 
-  // same maths as the backend (lineItem.schema.js)
   const subtotal = items.reduce((sum, item) => sum + (Number(item.quantity) || 0) * (Number(item.rate) || 0), 0);
   const discount = (subtotal * (Number(form.discountPercent) || 0)) / 100;
   const tax = ((subtotal - discount) * (Number(form.taxRate) || 0)) / 100;
@@ -126,6 +123,15 @@ export default function QuotationForm() {
 
           <div className="card flush">
             <table className="table items-editor">
+              <colgroup>
+                <col />
+                <col style={{ width: 150 }} />
+                <col style={{ width: 90 }} />
+                <col style={{ width: 120 }} />
+                <col style={{ width: 130 }} />
+                <col style={{ width: 120 }} />
+                <col style={{ width: 50 }} />
+              </colgroup>
               <thead>
                 <tr><th>Description *</th><th>Room</th><th>Qty</th><th>Unit</th><th>Rate (₹)</th><th className="text-right">Amount</th><th></th></tr>
               </thead>

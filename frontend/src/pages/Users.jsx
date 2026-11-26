@@ -4,14 +4,13 @@ import { api, formatDate, getUser, query, toast } from "../api";
 import Badge from "../components/Badge";
 import Modal from "../components/Modal";
 
-// Team & logins (admin only)
 export default function Users() {
   const me = getUser();
   const [searchParams] = useSearchParams();
-  const newClient = searchParams.get("newClient"); // coming from a client page
+  const newClient = searchParams.get("newClient");
   const [users, setUsers] = useState(null);
   const [error, setError] = useState("");
-  const [editing, setEditing] = useState(newClient ? {} : null); // null = closed, {} = new, user = edit
+  const [editing, setEditing] = useState(newClient ? {} : null);
 
   function loadUsers() {
     api("/users" + query({ sort: "name" }))
@@ -85,7 +84,6 @@ export default function Users() {
   );
 }
 
-// popup form for adding / editing a login
 function UserForm({ user, defaultClient, onClose, onSaved }) {
   const [form, setForm] = useState({
     name: user ? user.name : "",

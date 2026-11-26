@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { api, formatDate } from "../api";
 import Badge from "../components/Badge";
 
-// client portal home
 export default function Portal() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");

@@ -7,7 +7,6 @@ const COLORS = {
   red: ["cancelled", "rejected", "overdue", "high"],
 };
 
-// coloured label for a status / priority, e.g. <Badge value="in_progress" />
 export default function Badge({ value }) {
   let color = "";
   Object.keys(COLORS).forEach((key) => {

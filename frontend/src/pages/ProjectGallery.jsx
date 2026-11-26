@@ -2,25 +2,21 @@ import { useEffect, useState } from "react";
 import { api, downloadFile, formatDate, GALLERY_TAGS, imageUrl, labelize, toast } from "../api";
 import { readFileAsDataURL } from "../fileUtils";
 
-const MAX_SIZE = 5 * 1024 * 1024; // 5 MB, same limit as the backend
+const MAX_SIZE = 5 * 1024 * 1024;
 
-// "Gallery & files" tab: photos + documents.
-// Files are uploaded to Cloudinary (cloud) when it is set up in backend/.env,
-// otherwise they are saved in backend/uploads on the server.
 export default function ProjectGallery({ project, onChange }) {
   const base = "/projects/" + project._id;
   const [tag, setTag] = useState("site_photo");
   const [caption, setCaption] = useState("");
-  const [selected, setSelected] = useState([]); // [{ file, preview }]
+  const [selected, setSelected] = useState([]);
   const [uploading, setUploading] = useState(false);
   const [storage, setStorage] = useState("");
 
-  // ask the backend where files go (shown as a small hint)
   useEffect(() => {
     api("/health").then((res) => setStorage(res.storage)).catch(() => setStorage(""));
   }, []);
 
-  /* ----- choose images: check them and show previews with FileReader ----- */
+  // Photos
   async function handleChooseImages(e) {
     const files = Array.from(e.target.files);
     e.target.value = "";
@@ -67,7 +63,7 @@ export default function ProjectGallery({ project, onChange }) {
     }
   }
 
-  /* ----- documents ----- */
+  // Documents
   async function handleUploadDocument(e) {
     const file = e.target.files[0];
     e.target.value = "";

@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { api, formatDate, formatMoney, query } from "../api";
 import Badge from "../components/Badge";
 
-// "Quotations" tab of the project page
 export default function ProjectQuotations({ projectId }) {
   const [quotes, setQuotes] = useState(null);
   const [error, setError] = useState("");

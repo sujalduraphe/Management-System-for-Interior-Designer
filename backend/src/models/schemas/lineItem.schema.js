@@ -2,7 +2,6 @@ const mongoose = require("mongoose");
 
 const UNITS = ["piece", "set", "sqft", "sqm", "rft", "litre", "kg", "roll", "box", "lumpsum"];
 
-// one row of a quotation
 const lineItemSchema = new mongoose.Schema(
   {
     description: {
@@ -39,7 +38,6 @@ const lineItemSchema = new mongoose.Schema(
 
 const round = (value) => Math.round(value * 100) / 100;
 
-// recalculates line amounts and totals before saving
 const applyTotals = (doc) => {
   doc.items.forEach((item) => {
     item.amount = round(item.quantity * item.rate);
@@ -51,12 +49,11 @@ const applyTotals = (doc) => {
   doc.total = round(taxable + doc.taxAmount);
 };
 
-// totals fields
 const totalsFields = {
   subtotal: { type: Number, default: 0 },
   discountPercent: { type: Number, min: 0, max: [100, "Discount cannot exceed 100%"], default: 0 },
   discountAmount: { type: Number, default: 0 },
-  taxRate: { type: Number, min: 0, default: 18 }, // GST %
+  taxRate: { type: Number, min: 0, default: 18 },
   taxAmount: { type: Number, default: 0 },
   total: { type: Number, default: 0 },
 };

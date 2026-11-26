@@ -1,6 +1,6 @@
 const multer = require("multer");
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const DOCUMENT_TYPES = [
@@ -12,9 +12,6 @@ const DOCUMENT_TYPES = [
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 ];
 
-// allowed = "images" or "documents"
-// memoryStorage: the file stays in memory (file.buffer) and fileHelpers.saveFile() puts it
-// in Cloudinary or in backend/uploads
 const createUploader = (allowed = "images") => {
   const allowedTypes = allowed === "images" ? IMAGE_TYPES : DOCUMENT_TYPES;
 

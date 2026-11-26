@@ -9,7 +9,6 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // already logged in -> go home
   if (getToken() && getUser()) return <Navigate to={homeFor(getUser())} />;
 
   async function handleSubmit(e) {

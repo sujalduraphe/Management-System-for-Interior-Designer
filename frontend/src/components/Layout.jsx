@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { api, getToken, homeFor, logout, saveUser } from "../api";
 
-// Sidebar menu for studio staff (admin + designer)
 const STAFF_MENU = [
   { heading: "", links: [{ to: "/dashboard", label: "Dashboard" }] },
   {
@@ -17,7 +16,6 @@ const STAFF_MENU = [
   { heading: "Admin", links: [{ to: "/users", label: "Team & logins", adminOnly: true }] },
 ];
 
-// Sidebar menu for client logins
 const PORTAL_MENU = [
   {
     heading: "My home",
@@ -28,8 +26,6 @@ const PORTAL_MENU = [
   },
 ];
 
-// Wraps every logged-in page: checks the login, shows the sidebar + top bar,
-// and renders the current page in <Outlet />.
 export default function Layout({ roles }) {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
@@ -41,12 +37,11 @@ export default function Layout({ roles }) {
       navigate("/login");
       return;
     }
-    // ask the backend who is logged in (also checks the token is still valid)
     api("/auth/me")
       .then((res) => {
         saveUser(res.user);
         if (roles && !roles.includes(res.user.role)) {
-          navigate(homeFor(res.user)); // e.g. a client opening a staff page
+          navigate(homeFor(res.user));
         } else {
           setUser(res.user);
         }

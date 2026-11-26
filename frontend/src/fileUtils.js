@@ -1,18 +1,11 @@
-/* =========================================================
-   Local file handling in the browser (no server involved):
-   - export data to CSV / JSON files   (Blob + download link)
-   - import clients from CSV / JSON    (FileReader)
-   - preview images before uploading   (FileReader -> data URL)
-   ========================================================= */
 import { saveBlob } from "./api";
 
-// one CSV cell: wrap in quotes and double any quotes inside
 function csvCell(value) {
   const text = value === undefined || value === null ? "" : String(value);
   return '"' + text.replace(/"/g, '""') + '"';
 }
 
-// rows: array of objects, columns: [{ key: "name", label: "Name" }]
+// Export to CSV
 export function exportCSV(rows, columns, filename) {
   const header = columns.map((c) => csvCell(c.label)).join(",");
   const lines = rows.map((row) => columns.map((c) => csvCell(row[c.key])).join(","));
@@ -20,12 +13,13 @@ export function exportCSV(rows, columns, filename) {
   saveBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), filename);
 }
 
+// Export to JSON
 export function exportJSON(data, filename) {
   const json = JSON.stringify(data, null, 2);
   saveBlob(new Blob([json], { type: "application/json" }), filename);
 }
 
-// reads a file chosen with <input type="file"> as text
+// Read a local file
 export function readFileAsText(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -35,7 +29,6 @@ export function readFileAsText(file) {
   });
 }
 
-// reads an image as a data URL so it can be shown in <img src> before uploading
 export function readFileAsDataURL(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -45,7 +38,6 @@ export function readFileAsDataURL(file) {
   });
 }
 
-// splits one CSV line, keeping commas that are inside quotes
 function splitCsvLine(line) {
   const cells = [];
   let current = "";
@@ -68,7 +60,6 @@ function splitCsvLine(line) {
   return cells.map((c) => c.trim());
 }
 
-// CSV text -> array of objects. The first line is the header.
 export function parseCSV(text) {
   const lines = text.replace(/\r/g, "").split("\n").filter((line) => line.trim() !== "");
   if (lines.length < 2) throw new Error("The CSV file has no data rows");
@@ -81,7 +72,7 @@ export function parseCSV(text) {
   });
 }
 
-// CSV or JSON file -> array of client objects for POST /api/clients
+// Import clients from CSV or JSON
 export async function readClientsFile(file) {
   const text = await readFileAsText(file);
   let rows;
@@ -98,7 +89,6 @@ export async function readClientsFile(file) {
     throw new Error("Please choose a .csv or .json file");
   }
 
-  // accepts both our own export format and simple files with name/phone/email/city columns
   return rows.map((row) => ({
     name: row.name || row.Name || "",
     phone: row.phone || row.Phone || "",

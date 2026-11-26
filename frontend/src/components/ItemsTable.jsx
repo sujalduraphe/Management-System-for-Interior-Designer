@@ -1,6 +1,5 @@
 import { formatMoney, labelize } from "../api";
 
-// read-only table of quotation line items with totals (staff page + client portal)
 export default function ItemsTable({ quote }) {
   return (
     <div className="card flush">

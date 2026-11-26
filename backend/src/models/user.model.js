@@ -37,7 +37,6 @@ const userSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
-    // For role "client": which Client record this login belongs to (client portal)
     client: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Client",
@@ -54,6 +53,5 @@ userSchema.pre("save", async function () {
 userSchema.methods.comparePassword = function (enteredPassword) {
   return bcrypt.compare(enteredPassword, this.password);
 };
-
 
 module.exports = mongoose.model("User", userSchema);

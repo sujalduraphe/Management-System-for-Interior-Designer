@@ -1,15 +1,8 @@
-/* =========================================================
-   Shared helpers used by every page:
-   - talking to the Express backend with fetch (+ JWT token)
-   - saving the login in localStorage
-   - formatting money / dates, constants, toast messages
-   ========================================================= */
 
-// Backend address. Change VITE_API_URL in frontend/.env if you change PORT in backend/.env
 export const BACKEND_URL = import.meta.env.VITE_API_URL || "http://localhost:5050";
 const API_URL = BACKEND_URL + "/api";
 
-/* ---------------- login session ---------------- */
+// Login session
 export function getToken() {
   return localStorage.getItem("token");
 }
@@ -36,15 +29,11 @@ export function logout() {
   localStorage.removeItem("user");
 }
 
-// client logins go to the portal, staff go to the dashboard
 export function homeFor(user) {
   return user && user.role === "client" ? "/portal" : "/dashboard";
 }
 
-/* ---------------- calling the backend ---------------- */
-// api("/clients")                          -> GET
-// api("/clients", "POST", { name: "A" })   -> POST with JSON
-// api("/projects/1/gallery", "POST", formData) -> file upload
+// API request
 export async function api(path, method = "GET", body) {
   const headers = {};
   const token = getToken();
@@ -63,8 +52,6 @@ export async function api(path, method = "GET", body) {
     throw new Error("Network error - the backend is not running or cannot be reached");
   }
 
-  // token expired or invalid -> back to the login page.
-  // Not for login / register / change-password: there 401 means a wrong password, so the form shows it.
   const passwordForms = ["/auth/login", "/auth/register", "/auth/change-password"];
   if (response.status === 401 && !passwordForms.includes(path)) {
     logout();
@@ -78,7 +65,6 @@ export async function api(path, method = "GET", body) {
       const data = await response.json();
       if (data.message) message = data.message;
     } catch {
-      // the error was not JSON
     }
     throw new Error(message);
   }
@@ -86,7 +72,6 @@ export async function api(path, method = "GET", body) {
   return response.json();
 }
 
-// builds "?search=abc&sort=name", skipping empty values
 export function query(params) {
   const search = new URLSearchParams();
   Object.keys(params).forEach((key) => {
@@ -96,7 +81,6 @@ export function query(params) {
   return text ? "?" + text : "";
 }
 
-// PDFs and documents need the token, so they are fetched as a Blob and then saved
 export async function downloadFile(path, filename) {
   try {
     const response = await fetch(API_URL + path, { headers: { Authorization: "Bearer " + getToken() } });
@@ -105,7 +89,6 @@ export async function downloadFile(path, filename) {
       try {
         message = (await response.json()).message || message;
       } catch {
-        // not JSON
       }
       throw new Error(message);
     }
@@ -116,7 +99,6 @@ export async function downloadFile(path, filename) {
   }
 }
 
-// saves a Blob to the user's computer (used for PDFs and the CSV / JSON exports)
 export function saveBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -128,13 +110,12 @@ export function saveBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-// gallery images: Cloudinary URL if uploaded to the cloud, otherwise the local /uploads file
 export function imageUrl(image) {
   if (image.url) return image.url;
   return BACKEND_URL + "/uploads/gallery/" + encodeURIComponent(image.filename);
 }
 
-/* ---------------- constants (same as the backend) ---------------- */
+// Constants
 export const PROJECT_STATUSES = ["enquiry", "design", "approved", "in_progress", "on_hold", "completed", "cancelled"];
 export const PROPERTY_TYPES = ["apartment", "villa", "bungalow", "office", "retail", "restaurant", "hotel", "other"];
 export const DESIGN_STYLES = ["modern", "contemporary", "minimalist", "traditional", "industrial", "scandinavian", "bohemian", "luxury", "other"];
@@ -146,7 +127,7 @@ export const GALLERY_TAGS = ["site_photo", "design", "render", "before", "after"
 export const ROOM_SUGGESTIONS = ["Living room", "Dining", "Kitchen", "Master bedroom", "Kids bedroom", "Guest bedroom", "Bathroom", "Balcony", "Study", "Pooja room", "Foyer"];
 export const CURRENCIES = ["USD", "EUR", "GBP", "AUD", "CAD", "SGD", "JPY", "CHF"];
 
-/* ---------------- formatting ---------------- */
+// Formatting
 export function formatMoney(value) {
   return "₹" + Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
@@ -161,14 +142,12 @@ export function formatDateTime(value) {
   return new Date(value).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 }
 
-// "in_progress" -> "In progress"
 export function labelize(value) {
   if (!value) return "-";
   const text = String(value).replace(/_/g, " ");
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-// value for <input type="date"> (yyyy-mm-dd in local time)
 export function toDateInput(value) {
   if (!value) return "";
   const date = new Date(value);
@@ -181,8 +160,7 @@ export function isOverdue(task) {
   return task.dueDate && new Date(task.dueDate) < new Date() && task.status !== "done";
 }
 
-/* ---------------- toast messages ---------------- */
-// A small popup in the corner. Plain JavaScript so any page can call toast("Saved").
+// Toast message
 export function toast(message, type = "success") {
   let box = document.getElementById("toasts");
   if (!box) {

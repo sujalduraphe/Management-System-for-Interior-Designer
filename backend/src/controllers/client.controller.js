@@ -6,7 +6,7 @@ const { logActivity } = require("../services/activity.service");
 
 const CLIENT_FIELDS = ["name", "email", "phone", "address", "notes"];
 
-// GET /api/clients?search=&page=&limit=
+// GET /api/clients
 const getClients = async (req, res) => {
   const filter = searchFilter(req.query.search, ["name", "email", "phone", "address.city"]);
   const result = await findAll(Client, filter, req.query);
@@ -65,7 +65,6 @@ const deleteClient = async (req, res) => {
     throw new Error(`Cannot delete client with ${projectCount} project(s). Delete the projects first.`);
   }
 
-  // the client's portal login is useless without the client
   await User.deleteMany({ client: client._id });
   await client.deleteOne();
   logActivity(req, "deleted", "Client", client, client.name);

@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { api, query, toast, toDateInput } from "../api";
 import Modal from "./Modal";
 
-// Add / edit task popup, used on the Tasks page and on the project's Tasks tab.
-// projectId is given on the project page, so the project dropdown is hidden there.
 export default function TaskForm({ task, projectId, onClose, onSaved }) {
   const [form, setForm] = useState({
     title: task ? task.title : "",
@@ -25,7 +23,6 @@ export default function TaskForm({ task, projectId, onClose, onSaved }) {
     }
   }, []);
 
-  // one handler for every input: uses the input's name attribute
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
@@ -33,7 +30,7 @@ export default function TaskForm({ task, projectId, onClose, onSaved }) {
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
-    const empty = task ? null : undefined; // on edit, null clears a field
+    const empty = task ? null : undefined;
     const payload = {
       ...form,
       project: projectId || form.project,

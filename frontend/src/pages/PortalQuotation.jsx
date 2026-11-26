@@ -4,7 +4,6 @@ import { api, downloadFile, toast } from "../api";
 import Badge from "../components/Badge";
 import ItemsTable from "../components/ItemsTable";
 
-// client portal: one quotation, with accept / reject
 export default function PortalQuotation() {
   const { id } = useParams();
   const [quote, setQuote] = useState(null);

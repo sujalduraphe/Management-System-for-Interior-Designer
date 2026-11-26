@@ -4,7 +4,6 @@ import { api, downloadFile, formatDate, formatMoney, imageUrl, labelize, toast }
 import Badge from "../components/Badge";
 import Stars from "../components/Stars";
 
-// client portal: one project
 export default function PortalProject() {
   const { id } = useParams();
   const [data, setData] = useState(null);
@@ -115,7 +114,6 @@ export default function PortalProject() {
         </div>
       )}
 
-      {/* feedback only after the project is completed */}
       {done && (
         <div className="card">
           <h2>Your feedback</h2>

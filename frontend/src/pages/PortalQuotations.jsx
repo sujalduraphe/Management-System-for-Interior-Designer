@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { api, formatMoney } from "../api";
 import Badge from "../components/Badge";
 
-// client portal: list of my quotations
 export default function PortalQuotations() {
   const [quotes, setQuotes] = useState(null);
   const [error, setError] = useState("");

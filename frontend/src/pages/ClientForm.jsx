@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, toast } from "../api";
 
-// used for both "New client" (/clients/new) and "Edit client" (/clients/:id/edit)
 export default function ClientForm() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -11,7 +10,6 @@ export default function ClientForm() {
   const [error, setError] = useState("");
   const [pincodeHint, setPincodeHint] = useState("");
 
-  // editing: load the client into the form
   useEffect(() => {
     if (!id) return;
     api("/clients/" + id)
@@ -37,7 +35,6 @@ export default function ClientForm() {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
-  // External API: India Post pincode lookup (through our backend) fills city + state
   async function handlePincode(e) {
     const pincode = e.target.value;
     setForm({ ...form, pincode });

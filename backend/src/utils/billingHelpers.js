@@ -2,7 +2,6 @@ const { buildDocumentPdf, formatDate } = require("../services/pdf.service");
 
 const ITEM_FIELDS = ["description", "room", "quantity", "unit", "rate"];
 
-// Keeps only known fields on each line item sent from the frontend
 const cleanItems = (items) => {
   if (!Array.isArray(items)) return items;
   return items.map((item) => {
@@ -24,7 +23,6 @@ const addressLines = (party) => {
   ];
 };
 
-// Expects quotation.client and quotation.project to be populated
 const quotationPdf = (quotation) =>
   buildDocumentPdf({
     title: "QUOTATION",

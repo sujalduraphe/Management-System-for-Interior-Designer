@@ -10,7 +10,7 @@ export default function Tasks() {
   const [search, setSearch] = useState("");
   const [hideDone, setHideDone] = useState(false);
   const [error, setError] = useState("");
-  const [editing, setEditing] = useState(null); // null = closed, {} = new task, task = edit
+  const [editing, setEditing] = useState(null);
 
   function loadTasks() {
     api("/tasks" + query({ search, sort: "dueDate" }))
@@ -32,7 +32,6 @@ export default function Tasks() {
     }
   }
 
-  // local file handling: download the list as a CSV file
   function handleExport() {
     const rows = tasks.map((t) => ({
       title: t.title,

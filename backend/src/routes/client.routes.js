@@ -8,6 +8,7 @@ const {
 } = require("../controllers/client.controller");
 const { protect, authorizeRoles } = require("../middleware/auth.middleware");
 
+// Client routes
 const router = express.Router();
 
 router.use(protect, authorizeRoles("admin", "designer"));

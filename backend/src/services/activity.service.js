@@ -1,6 +1,5 @@
 const ActivityLog = require("../models/activityLog.model");
 
-// activity log shown on the dashboard
 const logActivity = async (req, action, entity, doc, label) => {
   try {
     await ActivityLog.create({

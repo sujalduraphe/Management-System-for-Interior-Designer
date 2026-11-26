@@ -25,13 +25,12 @@ export default function Clients() {
       .catch((err) => setError(err.message));
   }
 
-  // wait 400 ms after the user stops typing, then search
   useEffect(() => {
     const timer = setTimeout(loadClients, 400);
     return () => clearTimeout(timer);
   }, [search]);
 
-  /* ----- local file handling: export ----- */
+  // Export
   function handleExportCSV() {
     const rows = clients.map((c) => ({ ...c, city: c.address?.city, state: c.address?.state, pincode: c.address?.pincode }));
     exportCSV(rows, CSV_COLUMNS, "clients.csv");
@@ -42,17 +41,16 @@ export default function Clients() {
     exportJSON(rows, "clients.json");
   }
 
-  /* ----- local file handling: import (FileReader) ----- */
+  // Import
   async function handleImport(e) {
     const file = e.target.files[0];
-    e.target.value = ""; // so the same file can be chosen again
+    e.target.value = "";
     if (!file) return;
     setImporting(true);
     try {
       const rows = await readClientsFile(file);
       let added = 0;
       const failed = [];
-      // one POST per client, so one bad row does not stop the others
       for (const row of rows) {
         try {
           await api("/clients", "POST", row);

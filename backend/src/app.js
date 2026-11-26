@@ -25,7 +25,6 @@ app.use(
     },
   }),
 );
-// the React frontend runs on a different port (Vite, 5173), so CORS must allow it
 app.use(
   cors({
     origin: [
@@ -43,10 +42,10 @@ if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
 app.use("/uploads", express.static(UPLOAD_ROOT));
 
 app.get("/api/health", (_req, res) => {
-  // storage tells the frontend where uploaded files go
   res.json({ status: "ok", storage: isCloudinaryReady() ? "cloudinary" : "local" });
 });
 
+// Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/clients", clientRoutes);
 app.use("/api/projects", projectRoutes);
@@ -57,6 +56,7 @@ app.use("/api/portal", portalRoutes);
 app.use("/api/external", externalRoutes);
 app.use("/api", dashboardRoutes);
 
+// Error handling
 app.use(notFound);
 app.use(errorHandler);
 

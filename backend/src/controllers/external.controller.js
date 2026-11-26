@@ -15,7 +15,7 @@ const fetchJson = async (url, res, options = {}) => {
   return response.json();
 };
 
-// GET /api/external/pincode/:pincode  -> India Post API, used to auto-fill city/state on address forms
+// GET /api/external/pincode/:pincode
 const lookupPincode = async (req, res) => {
   const { pincode } = req.params;
   if (!/^\d{6}$/.test(pincode)) {
@@ -39,7 +39,7 @@ const lookupPincode = async (req, res) => {
   });
 };
 
-// GET /api/external/currency?amount=500000&from=INR&to=USD  -> Frankfurter (ECB rates), for NRI / foreign clients
+// GET /api/external/currency
 const convertCurrency = async (req, res) => {
   const amount = Number(req.query.amount || 1);
   const from = (req.query.from || "INR").toUpperCase();

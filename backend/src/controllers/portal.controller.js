@@ -19,7 +19,6 @@ const clientIdOf = (req, res) => {
   return req.user.client;
 };
 
-// Finds a record that belongs to the logged-in client, or 404
 const findOwned = async (Model, id, req, res, label) => {
   const doc = await Model.findOne({ _id: id, client: clientIdOf(req, res) });
   if (!doc) {
@@ -45,7 +44,7 @@ const getOverview = async (req, res) => {
   });
 };
 
-// GET /api/portal/projects/:id  -> project, task counts and quotations
+// GET /api/portal/projects/:id
 const getProject = async (req, res) => {
   const clientId = clientIdOf(req, res);
   const project = await Project.findOne({ _id: req.params.id, client: clientId })
@@ -80,7 +79,7 @@ const downloadProjectDocument = async (req, res) => {
   await sendDownload(res, "documents", file);
 };
 
-// POST /api/portal/projects/:id/feedback  { rating 1-5, comment }
+// POST /api/portal/projects/:id/feedback
 const submitFeedback = async (req, res) => {
   const project = await findOwned(Project, req.params.id, req, res, "Project");
   if (project.status !== "completed") {
@@ -112,7 +111,7 @@ const getQuotation = async (req, res) => {
   res.json({ data: quotation });
 };
 
-// PUT /api/portal/quotations/:id/respond  { decision: "accepted" | "rejected", comment }
+// PUT /api/portal/quotations/:id/respond
 const respondToQuotation = async (req, res) => {
   const { decision, comment } = req.body;
   if (!["accepted", "rejected"].includes(decision)) {
