@@ -1,10 +1,10 @@
 import { labelize } from "../api";
 
 const COLORS = {
-  green: ["completed", "done", "accepted", "low"],
-  blue: ["in_progress", "sent", "approved", "design"],
+  green: ["completed", "done", "accepted", "low", "created", "added"],
+  blue: ["in_progress", "sent", "approved", "design", "updated"],
   amber: ["on_hold", "medium", "enquiry", "todo"],
-  red: ["cancelled", "rejected", "overdue", "high"],
+  red: ["cancelled", "rejected", "overdue", "high", "deleted", "removed"],
 };
 
 export default function Badge({ value }) {

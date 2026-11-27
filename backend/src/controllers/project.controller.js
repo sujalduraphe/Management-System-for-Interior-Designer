@@ -3,6 +3,7 @@ const Project = require("../models/project.model");
 const Client = require("../models/client.model");
 const Task = require("../models/task.model");
 const Quotation = require("../models/quotation.model");
+const Expense = require("../models/expense.model");
 const { pick, findAll, searchFilter, ensureRefExists } = require("../utils/queryHelpers");
 const { saveFile, removeFile, sendDownload } = require("../utils/fileHelpers");
 const { logActivity } = require("../services/activity.service");
@@ -48,7 +49,20 @@ const buildProjectSummary = async (project) => {
     tasks[stat._id] = stat.count;
   });
 
-  return { tasks };
+  const [expenseStats] = await Expense.aggregate([
+    { $match: { project: projectId } },
+    {
+      $group: {
+        _id: null,
+        total: { $sum: "$amount" },
+        paid: { $sum: { $cond: ["$paid", "$amount", 0] } },
+        count: { $sum: 1 },
+      },
+    },
+  ]);
+  const expenses = { total: expenseStats?.total || 0, paid: expenseStats?.paid || 0, count: expenseStats?.count || 0 };
+
+  return { tasks, expenses };
 };
 
 // GET /api/projects
@@ -106,6 +120,7 @@ const deleteProject = async (req, res) => {
   await Promise.all([
     Task.deleteMany({ project: project._id }),
     Quotation.deleteMany({ project: project._id }),
+    Expense.deleteMany({ project: project._id }),
   ]);
 
   await Promise.all([

@@ -16,6 +16,7 @@ import Quotations from "./pages/Quotations";
 import QuotationDetail from "./pages/QuotationDetail";
 import QuotationForm from "./pages/QuotationForm";
 import Users from "./pages/Users";
+import Activity from "./pages/Activity";
 import Profile from "./pages/Profile";
 import Portal from "./pages/Portal";
 import PortalProject from "./pages/PortalProject";
@@ -57,6 +58,7 @@ export default function App() {
         <Route path="/quotations/:id/edit" element={<QuotationForm />} />
 
         <Route path="/users" element={<Users />} />
+        <Route path="/activity" element={<Activity />} />
       </Route>
 
       {/* Client portal pages */}

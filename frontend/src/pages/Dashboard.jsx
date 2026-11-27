@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, formatDate } from "../api";
+import DashboardCharts from "../components/DashboardCharts";
 
 export default function Dashboard() {
   const [data, setData] = useState(null);
@@ -44,7 +45,9 @@ export default function Dashboard() {
           </div>
         </section>
 
-        <section className="grid-2">
+        {data.charts && <DashboardCharts charts={data.charts} />}
+
+        <section>
           <div className="card">
             <h2 className="mb-3">Tasks due this week</h2>
             <ul className="list">

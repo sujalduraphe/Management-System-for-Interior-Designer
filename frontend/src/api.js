@@ -125,11 +125,14 @@ export const UNITS = ["piece", "set", "sqft", "sqm", "rft", "litre", "kg", "roll
 export const QUOTATION_STATUSES = ["draft", "sent", "accepted", "rejected"];
 export const GALLERY_TAGS = ["site_photo", "design", "render", "before", "after", "other"];
 export const ROOM_SUGGESTIONS = ["Living room", "Dining", "Kitchen", "Master bedroom", "Kids bedroom", "Guest bedroom", "Bathroom", "Balcony", "Study", "Pooja room", "Foyer"];
+export const EXPENSE_CATEGORIES = ["material", "furniture", "labour", "transport", "services", "other"];
 export const CURRENCIES = ["USD", "EUR", "GBP", "AUD", "CAD", "SGD", "JPY", "CHF"];
 
 // Formatting
 export function formatMoney(value) {
-  return "₹" + Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  const amount = Number(value || 0);
+  const text = "₹" + Math.abs(amount).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  return amount < 0 ? "-" + text : text;
 }
 
 export function formatDate(value) {

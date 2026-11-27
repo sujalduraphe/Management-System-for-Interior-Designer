@@ -13,7 +13,13 @@ const STAFF_MENU = [
     ],
   },
   { heading: "Finance", links: [{ to: "/quotations", label: "Quotations" }] },
-  { heading: "Admin", links: [{ to: "/users", label: "Team & logins", adminOnly: true }] },
+  {
+    heading: "Admin",
+    links: [
+      { to: "/activity", label: "Activity log" },
+      { to: "/users", label: "Team & logins", adminOnly: true },
+    ],
+  },
 ];
 
 const PORTAL_MENU = [

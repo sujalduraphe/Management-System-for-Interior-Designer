@@ -6,10 +6,13 @@ import Stars from "../components/Stars";
 import ProjectTasks from "./ProjectTasks";
 import ProjectGallery from "./ProjectGallery";
 import ProjectQuotations from "./ProjectQuotations";
+import ProjectExpenses from "./ProjectExpenses";
+import BudgetBar from "../components/BudgetBar";
 
 const TABS = [
   { key: "overview", label: "Overview" },
   { key: "tasks", label: "Tasks" },
+  { key: "expenses", label: "Expenses" },
   { key: "gallery", label: "Gallery & files" },
   { key: "billing", label: "Quotations" },
 ];
@@ -96,15 +99,25 @@ export default function ProjectDetail() {
 
       {tab === "overview" && (
         <section className="stack-lg">
-          <div className="grid-2">
+          <div className="grid-3">
             <div className="card stat">
               <p className="stat-label">Budget</p>
               <p className="stat-value">{formatMoney(project.budget)}</p>
             </div>
             <div className="card stat">
+              <p className="stat-label">Spent</p>
+              <p className="stat-value">{formatMoney(summary.expenses.total)}</p>
+              <p className="stat-hint">{summary.expenses.count} expense(s)</p>
+            </div>
+            <div className="card stat">
               <p className="stat-label">Tasks done</p>
               <p className="stat-value">{t.done} of {t.todo + t.in_progress + t.done}</p>
             </div>
+          </div>
+
+          <div className="card">
+            <h2>Budget usage</h2>
+            <BudgetBar budget={project.budget} spent={summary.expenses.total} />
           </div>
 
           <div className="card">
@@ -145,6 +158,7 @@ export default function ProjectDetail() {
       )}
 
       {tab === "tasks" && <ProjectTasks projectId={id} onChange={loadProject} />}
+      {tab === "expenses" && <ProjectExpenses project={project} onChange={loadProject} />}
       {tab === "gallery" && <ProjectGallery project={project} onChange={loadProject} />}
       {tab === "billing" && <ProjectQuotations projectId={id} />}
     </>

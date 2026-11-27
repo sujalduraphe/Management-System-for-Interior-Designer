@@ -174,7 +174,8 @@ textarea.input { resize: vertical; }
 .hint { margin-top: 6px; font-size: 12px; color: var(--gray-500); }
 .radio-group { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 4px; }
 .radio-group label, .check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
-.radio-group input, .check input { width: 16px; height: 16px; accent-color: var(--brand-600); }
+.radio-group input, .check input { width: 16px; height: 16px; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--brand-600); }
 .search-box { width: 100%; max-width: 340px; }
 .input.w-28 { width: 112px; }
 .input.w-auto { width: auto; }
@@ -322,3 +323,13 @@ details.accordion .accordion-body { padding: 16px 20px; border-top: 1px solid va
 .project-card:hover { border-color: var(--brand-300); box-shadow: 0 6px 16px rgba(28, 25, 23, .08); }
 .project-card:hover .project-card-title { color: var(--brand-600); }
 .project-card-title { font-weight: 600; font-size: 15px; color: var(--gray-900); }
+
+/* Expenses and charts */
+.progress { height: 10px; margin-top: 8px; background: var(--gray-200); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--brand-600); border-radius: 999px; transition: width .3s; }
+.progress.warn .progress-fill { background: var(--amber-500); }
+.progress.over .progress-fill { background: var(--red-600); }
+.category-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 4px 10px; font-size: 12px; background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 999px; color: var(--gray-700); }
+.chart { margin-top: 8px; }
+.chart .recharts-default-tooltip { border-radius: 6px; border-color: var(--gray-200) !important; }

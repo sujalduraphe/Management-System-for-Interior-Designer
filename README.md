@@ -10,17 +10,19 @@ Web Technology project, MCA.
 - Backend: Node.js, Express
 - Database: MongoDB Atlas (Mongoose)
 - File storage: Cloudinary
-- Other: JWT authentication, pdfkit for quotation PDFs
+- Other: JWT authentication, pdfkit for quotation PDFs, Recharts for charts
 
 ## Features
 
 - Login and registration with three roles: admin, designer, client
-- Dashboard with project and task counts and tasks due this week
+- Dashboard with counts, charts (quotation value by month, projects by status, budget vs spent) and tasks due this week
 - Clients: add, edit, delete, search, export to CSV / JSON, import from CSV / JSON
 - Projects: rooms, milestones, budget, status filter, export to CSV
 - Project page with tabs: overview, tasks, gallery and documents, quotations
 - Photo and document upload to Cloudinary, with download and delete
 - Tasks: add, edit, mark done, search, export to CSV
+- Project expenses: category, vendor, paid status, budget usage bar, export to CSV
+- Activity log of every add, edit and delete
 - Quotations: line items, discount, GST, PDF download, duplicate, currency conversion
 - Team and logins (admin only)
 - Client portal: projects, documents, quotation approval, feedback
@@ -120,11 +122,13 @@ frontend/
 | `/api/clients` | Clients CRUD |
 | `/api/projects` | Projects CRUD, gallery, documents |
 | `/api/tasks` | Tasks CRUD |
+| `/api/expenses` | Expenses CRUD |
 | `/api/quotations` | Quotations CRUD, PDF, duplicate |
 | `/api/users` | User accounts (admin) |
 | `/api/portal` | Client portal |
 | `/api/external` | Pincode lookup, currency conversion |
-| `/api/dashboard` | Dashboard counts |
+| `/api/dashboard` | Dashboard counts and chart data |
+| `/api/activity` | Activity log |
 
 ## Troubleshooting
 

@@ -1,6 +1,7 @@
 const Task = require("../models/task.model");
 const Project = require("../models/project.model");
 const { pick, findAll, searchFilter, ensureRefExists } = require("../utils/queryHelpers");
+const { logActivity } = require("../services/activity.service");
 
 const TASK_FIELDS = ["project", "title", "description", "assignedTo", "status", "priority", "dueDate"];
 
@@ -40,6 +41,7 @@ const createTask = async (req, res) => {
 
   const task = await Task.create({ ...body, createdBy: req.user._id });
   await task.populate(TASK_POPULATE);
+  logActivity(req, "created", "Task", task, task.title);
   res.status(201).json({ message: "Task created successfully", data: task });
 };
 
@@ -56,6 +58,7 @@ const updateTask = async (req, res) => {
     res.status(404);
     throw new Error("Task not found");
   }
+  logActivity(req, "updated", "Task", task, task.title);
   res.json({ message: "Task updated successfully", data: task });
 };
 
@@ -66,6 +69,7 @@ const deleteTask = async (req, res) => {
     res.status(404);
     throw new Error("Task not found");
   }
+  logActivity(req, "deleted", "Task", task, task.title);
   res.json({ message: "Task deleted successfully" });
 };
 

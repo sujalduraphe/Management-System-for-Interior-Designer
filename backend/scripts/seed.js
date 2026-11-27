@@ -7,6 +7,7 @@ const Project = require("../src/models/project.model");
 const Task = require("../src/models/task.model");
 const Quotation = require("../src/models/quotation.model");
 const ActivityLog = require("../src/models/activityLog.model");
+const Expense = require("../src/models/expense.model");
 const Counter = require("../src/models/counter.model");
 const generateNumber = require("../src/utils/generateNumber");
 
@@ -20,7 +21,7 @@ const daysFromNow = (days) => {
 const seed = async () => {
   await mongoose.connect(process.env.MONGO_URI);
   console.log(`Connected to ${mongoose.connection.name}. Clearing old data...`);
-  await Promise.all([User, Client, Project, Task, Quotation, ActivityLog, Counter].map((Model) => Model.deleteMany({})));
+  await Promise.all([User, Client, Project, Task, Quotation, ActivityLog, Counter, Expense].map((Model) => Model.deleteMany({})));
 
   const admin = await User.create({ name: "Ananya Kapoor", email: "admin@studio.com", password: "admin123", role: "admin", designation: "Principal Designer", phone: "9820012345" });
   const rohan = await User.create({ name: "Rohan Desai", email: "rohan@studio.com", password: "designer123", role: "designer", designation: "Interior Designer", phone: "9820067890" });
@@ -127,6 +128,16 @@ const seed = async () => {
     { project: mehtaHome._id, title: "Finalise kitchen laminate colour with client", assignedTo: rohan._id, status: "in_progress", priority: "high", dueDate: daysFromNow(2), ...by },
     { project: shahHome._id, title: "Prepare 3D views of the TV wall", assignedTo: admin._id, status: "todo", priority: "medium", dueDate: daysFromNow(4), ...by },
     { project: clinic._id, title: "Final site inspection", assignedTo: rohan._id, status: "done", priority: "medium", dueDate: daysFromNow(-26), ...by },
+  ]);
+
+  await Expense.create([
+    { project: mehtaHome._id, title: "BWP plywood 18mm", category: "material", vendor: "Greenply Traders", amount: 96000, date: daysFromNow(-18), paid: true, ...by },
+    { project: mehtaHome._id, title: "Kitchen hardware and hinges", category: "material", vendor: "Hettich Dealer, Andheri", amount: 42000, date: daysFromNow(-14), paid: true, ...by },
+    { project: mehtaHome._id, title: "Carpenter team, week 1-2", category: "labour", vendor: "Ramesh Carpentry", amount: 65000, date: daysFromNow(-7), paid: false, ...by },
+    { project: mehtaHome._id, title: "Material transport", category: "transport", vendor: "City Tempo Services", amount: 6500, date: daysFromNow(-16), paid: true, ...by },
+    { project: shahHome._id, title: "Italian marble advance", category: "material", vendor: "Marble Gallery, Kishangarh", amount: 120000, date: daysFromNow(-2), paid: true, ...by },
+    { project: clinic._id, title: "Reception counter top", category: "furniture", vendor: "Corian Studio", amount: 61000, date: daysFromNow(-80), paid: true, ...by },
+    { project: clinic._id, title: "Vinyl flooring installation", category: "labour", vendor: "FloorPro", amount: 38000, date: daysFromNow(-70), paid: true, ...by },
   ]);
 
   const createQuote = async (data) => {

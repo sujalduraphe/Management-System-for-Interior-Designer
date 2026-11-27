@@ -12,6 +12,7 @@ const userRoutes = require("./routes/user.routes");
 const dashboardRoutes = require("./routes/dashboard.routes");
 const portalRoutes = require("./routes/portal.routes");
 const externalRoutes = require("./routes/external.routes");
+const expenseRoutes = require("./routes/expense.routes");
 const { notFound, errorHandler } = require("./middleware/error.middleware");
 const { UPLOAD_ROOT, isCloudinaryReady } = require("./utils/fileHelpers");
 
@@ -50,6 +51,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/clients", clientRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/tasks", taskRoutes);
+app.use("/api/expenses", expenseRoutes);
 app.use("/api/quotations", quotationRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/portal", portalRoutes);
