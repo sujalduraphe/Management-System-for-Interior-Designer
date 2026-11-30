@@ -1,9 +1,9 @@
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { formatMoney, labelize } from "../api";
 
-const BRAND = "#0f766e";
-const BRAND_LIGHT = "#99d5cf";
-const GRAY = "#d6d3d1";
+const BRAND = "#b45a3c";
+const MUTED = "#dccbbd";
+const GRID = "#ece5dd";
 
 // ₹4500000 -> ₹45L
 function shortMoney(value) {
@@ -21,28 +21,11 @@ export default function DashboardCharts({ charts }) {
     <>
       <section className="grid-2">
         <div className="card">
-          <h2>Quotation value, last 6 months</h2>
-          <div className="chart">
-            <ResponsiveContainer width="100%" height={240}>
-              <BarChart data={charts.quotationsByMonth}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e7e5e4" />
-                <XAxis dataKey="month" tickLine={false} axisLine={false} fontSize={12} />
-                <YAxis tickFormatter={shortMoney} tickLine={false} axisLine={false} fontSize={12} width={56} />
-                <Tooltip formatter={(value) => formatMoney(value)} />
-                <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="quoted" name="Quoted" fill={BRAND_LIGHT} radius={[4, 4, 0, 0]} />
-                <Bar dataKey="accepted" name="Accepted" fill={BRAND} radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        <div className="card">
           <h2>Projects by status</h2>
           <div className="chart">
-            <ResponsiveContainer width="100%" height={240}>
+            <ResponsiveContainer width="100%" height={260}>
               <BarChart data={statusData} layout="vertical" margin={{ left: 16 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e7e5e4" />
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke={GRID} />
                 <XAxis type="number" allowDecimals={false} tickLine={false} axisLine={false} fontSize={12} />
                 <YAxis type="category" dataKey="label" tickLine={false} axisLine={false} fontSize={12} width={90} />
                 <Tooltip />
@@ -51,26 +34,27 @@ export default function DashboardCharts({ charts }) {
             </ResponsiveContainer>
           </div>
         </div>
-      </section>
 
-      {charts.budgetVsSpent.length > 0 && (
-        <section className="card">
+        <div className="card">
           <h2>Budget vs spent, active projects</h2>
-          <div className="chart">
-            <ResponsiveContainer width="100%" height={60 + charts.budgetVsSpent.length * 48}>
-              <BarChart data={charts.budgetVsSpent} layout="vertical" margin={{ left: 16 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e7e5e4" />
-                <XAxis type="number" tickFormatter={shortMoney} tickLine={false} axisLine={false} fontSize={12} />
-                <YAxis type="category" dataKey="project" tickLine={false} axisLine={false} fontSize={12} width={200} />
-                <Tooltip formatter={(value) => formatMoney(value)} />
-                <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="budget" name="Budget" fill={GRAY} radius={[0, 4, 4, 0]} barSize={14} />
-                <Bar dataKey="spent" name="Spent" fill={BRAND} radius={[0, 4, 4, 0]} barSize={14} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </section>
-      )}
+          {charts.budgetVsSpent.length === 0 && <p className="muted mt-1">No active projects.</p>}
+          {charts.budgetVsSpent.length > 0 && (
+            <div className="chart">
+              <ResponsiveContainer width="100%" height={260}>
+                <BarChart data={charts.budgetVsSpent} layout="vertical" margin={{ left: 16 }}>
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke={GRID} />
+                  <XAxis type="number" tickFormatter={shortMoney} tickLine={false} axisLine={false} fontSize={12} />
+                  <YAxis type="category" dataKey="project" tickLine={false} axisLine={false} fontSize={12} width={130} />
+                  <Tooltip formatter={(value) => formatMoney(value)} />
+                  <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} formatter={(value) => <span className="muted">{value}</span>} />
+                  <Bar dataKey="budget" name="Budget" fill={MUTED} radius={[0, 4, 4, 0]} barSize={12} />
+                  <Bar dataKey="spent" name="Spent" fill={BRAND} radius={[0, 4, 4, 0]} barSize={12} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </div>
+      </section>
     </>
   );
 }

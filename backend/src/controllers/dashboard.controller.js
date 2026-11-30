@@ -2,43 +2,15 @@ const Client = require("../models/client.model");
 const Project = require("../models/project.model");
 const Task = require("../models/task.model");
 const ActivityLog = require("../models/activityLog.model");
-const Quotation = require("../models/quotation.model");
 const Expense = require("../models/expense.model");
 
 const ACTIVE_STATUSES = ["design", "approved", "in_progress"];
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const getChartData = async () => {
-  const sixMonthsAgo = new Date();
-  sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 5, 1);
-  sixMonthsAgo.setHours(0, 0, 0, 0);
-
-  const [statusCounts, monthlyQuotes, activeProjects] = await Promise.all([
+  const [statusCounts, activeProjects] = await Promise.all([
     Project.aggregate([{ $group: { _id: "$status", count: { $sum: 1 } } }]),
-    Quotation.aggregate([
-      { $match: { status: { $ne: "draft" }, issueDate: { $gte: sixMonthsAgo } } },
-      {
-        $group: {
-          _id: { year: { $year: "$issueDate" }, month: { $month: "$issueDate" } },
-          quoted: { $sum: "$total" },
-          accepted: { $sum: { $cond: [{ $eq: ["$status", "accepted"] }, "$total", 0] } },
-        },
-      },
-    ]),
     Project.find({ status: { $in: ACTIVE_STATUSES } }).sort("-createdAt").limit(6).select("title budget"),
   ]);
-
-  const quotationsByMonth = [];
-  for (let i = 0; i < 6; i++) {
-    const date = new Date(sixMonthsAgo);
-    date.setMonth(sixMonthsAgo.getMonth() + i);
-    const found = monthlyQuotes.find((m) => m._id.year === date.getFullYear() && m._id.month === date.getMonth() + 1);
-    quotationsByMonth.push({
-      month: MONTHS[date.getMonth()],
-      quoted: found ? Math.round(found.quoted) : 0,
-      accepted: found ? Math.round(found.accepted) : 0,
-    });
-  }
 
   const spentByProject = await Expense.aggregate([
     { $match: { project: { $in: activeProjects.map((p) => p._id) } } },
@@ -52,7 +24,7 @@ const getChartData = async () => {
 
   const projectsByStatus = statusCounts.map((s) => ({ status: s._id, count: s.count }));
 
-  return { projectsByStatus, quotationsByMonth, budgetVsSpent };
+  return { projectsByStatus, budgetVsSpent };
 };
 
 // GET /api/dashboard
