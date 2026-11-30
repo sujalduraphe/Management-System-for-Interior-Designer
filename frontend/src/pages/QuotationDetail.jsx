@@ -28,16 +28,6 @@ export default function QuotationDetail() {
     loadQuote();
   }
 
-  async function handleDuplicate() {
-    try {
-      const res = await api("/quotations/" + id + "/duplicate", "POST");
-      toast(res.message);
-      navigate("/quotations/" + res.data._id);
-    } catch (err) {
-      toast(err.message, "error");
-    }
-  }
-
   async function handleDelete() {
     if (!window.confirm("Delete this quotation? This cannot be undone.")) return;
     try {
@@ -64,7 +54,6 @@ export default function QuotationDetail() {
           <Badge value={quote.status} />
           <button type="button" className="btn btn-secondary" onClick={() => downloadFile("/quotations/" + id + "/pdf", quote.title + ".pdf")}>Download PDF</button>
           <Link to={"/quotations/" + id + "/edit"} className="btn btn-secondary">Edit</Link>
-          <button type="button" className="btn btn-secondary" onClick={handleDuplicate}>Duplicate</button>
         </div>
       </div>
 

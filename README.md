@@ -23,7 +23,7 @@ Web Technology project, MCA.
 - Tasks: add, edit, mark done, search
 - Project expenses: category, vendor, paid status, budget usage bar
 - Activity log of every add, edit and delete
-- Quotations: line items, discount, GST, PDF download, duplicate
+- Quotations: line items, discount, GST, PDF download
 - Project overview: site weather forecast and a saved colour palette
 - Team: add, edit and delete user logins
 
@@ -122,7 +122,7 @@ frontend/
 | `/api/projects` | Projects CRUD, gallery, documents |
 | `/api/tasks` | Tasks CRUD |
 | `/api/expenses` | Expenses CRUD |
-| `/api/quotations` | Quotations CRUD, PDF, duplicate |
+| `/api/quotations` | Quotations CRUD, PDF |
 | `/api/users` | User accounts |
 | `/api/external` | Site weather, colour palette |
 | `/api/dashboard` | Dashboard counts and chart data |

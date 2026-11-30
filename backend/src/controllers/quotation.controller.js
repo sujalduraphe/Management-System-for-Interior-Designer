@@ -106,25 +106,6 @@ const downloadQuotationPdf = async (req, res) => {
   sendPdf(res, await quotationPdf(quotation), `${quotation.title.replace(/[^\w\- ]+/g, "")}.pdf`);
 };
 
-// POST /api/quotations/:id/duplicate
-const duplicateQuotation = async (req, res) => {
-  const original = await findQuotationOr404(req.params.id, res);
-  const copy = new Quotation({
-    ...pick(original.toObject(), ["project", "client", "discountPercent", "taxRate", "notes"]),
-    title: `${original.title} (Revised)`,
-    items: original.items.map(({ description, room, quantity, unit, rate }) => ({
-      description,
-      room,
-      quantity,
-      unit,
-      rate,
-    })),
-    createdBy: req.user._id,
-  });
-  await copy.save();
-  res.status(201).json({ message: `Created "${copy.title}"`, data: copy });
-};
-
 module.exports = {
   getQuotations,
   getQuotationById,
@@ -132,6 +113,5 @@ module.exports = {
   updateQuotation,
   deleteQuotation,
   downloadQuotationPdf,
-  duplicateQuotation,
   QUOTATION_POPULATE,
 };
