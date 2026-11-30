@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { api, formatDate, formatMoney, labelize, toast } from "../api";
 import Badge from "../components/Badge";
-import Stars from "../components/Stars";
 import ProjectTasks from "./ProjectTasks";
 import ProjectGallery from "./ProjectGallery";
 import ProjectQuotations from "./ProjectQuotations";
@@ -141,13 +140,6 @@ export default function ProjectDetail() {
             </div>
           </details>
 
-          {project.feedback?.rating && (
-            <div className="card">
-              <h2>Client feedback</h2>
-              <Stars value={project.feedback.rating} />
-              <p className="muted">{project.feedback.comment}</p>
-            </div>
-          )}
         </section>
       )}
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { api, getToken, getUser, homeFor, saveLogin } from "../api";
+import { api, getToken, getUser, saveLogin } from "../api";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -9,7 +9,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  if (getToken() && getUser()) return <Navigate to={homeFor(getUser())} />;
+  if (getToken() && getUser()) return <Navigate to="/dashboard" />;
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -18,7 +18,7 @@ export default function Login() {
     try {
       const res = await api("/auth/login", "POST", { email, password });
       saveLogin(res.token, res.user);
-      navigate(homeFor(res.user));
+      navigate("/dashboard");
     } catch (err) {
       setError(err.message);
       setLoading(false);

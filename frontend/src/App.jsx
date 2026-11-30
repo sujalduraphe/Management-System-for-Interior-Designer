@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import { getToken, getUser, homeFor } from "./api";
+import { getToken, getUser } from "./api";
 import Layout from "./components/Layout";
 
 import Login from "./pages/Login";
@@ -18,17 +18,11 @@ import QuotationForm from "./pages/QuotationForm";
 import Users from "./pages/Users";
 import Activity from "./pages/Activity";
 import Profile from "./pages/Profile";
-import Portal from "./pages/Portal";
-import PortalProject from "./pages/PortalProject";
-import PortalQuotations from "./pages/PortalQuotations";
-import PortalQuotation from "./pages/PortalQuotation";
 import NotFound from "./pages/NotFound";
-
-const STAFF = ["admin", "designer"];
 
 export default function App() {
   const user = getUser();
-  const home = getToken() && user ? homeFor(user) : "/login";
+  const home = getToken() && user ? "/dashboard" : "/login";
 
   return (
     <Routes>
@@ -36,8 +30,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      {/* Staff pages */}
-      <Route element={<Layout roles={STAFF} />}>
+      <Route element={<Layout />}>
         <Route path="/dashboard" element={<Dashboard />} />
 
         <Route path="/clients" element={<Clients />} />
@@ -59,17 +52,6 @@ export default function App() {
 
         <Route path="/users" element={<Users />} />
         <Route path="/activity" element={<Activity />} />
-      </Route>
-
-      {/* Client portal pages */}
-      <Route element={<Layout roles={["client"]} />}>
-        <Route path="/portal" element={<Portal />} />
-        <Route path="/portal/projects/:id" element={<PortalProject />} />
-        <Route path="/portal/quotations" element={<PortalQuotations />} />
-        <Route path="/portal/quotations/:id" element={<PortalQuotation />} />
-      </Route>
-
-      <Route element={<Layout />}>
         <Route path="/profile" element={<Profile />} />
       </Route>
 

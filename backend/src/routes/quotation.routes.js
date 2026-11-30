@@ -8,12 +8,12 @@ const {
   downloadQuotationPdf,
   duplicateQuotation,
 } = require("../controllers/quotation.controller");
-const { protect, authorizeRoles } = require("../middleware/auth.middleware");
+const { protect } = require("../middleware/auth.middleware");
 
 // Quotation routes
 const router = express.Router();
 
-router.use(protect, authorizeRoles("admin", "designer"));
+router.use(protect);
 
 router.route("/").get(getQuotations).post(createQuotation);
 router.route("/:id").get(getQuotationById).put(updateQuotation).delete(deleteQuotation);

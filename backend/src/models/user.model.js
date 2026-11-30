@@ -28,18 +28,9 @@ const userSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
-    role: {
-      type: String,
-      enum: ["admin", "designer", "client"],
-      default: "designer",
-    },
     designation: {
       type: String,
       trim: true,
-    },
-    client: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Client",
     },
   },
   { timestamps: true }

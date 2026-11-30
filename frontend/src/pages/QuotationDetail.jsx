@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { api, CURRENCIES, downloadFile, formatDate, formatDateTime, formatMoney, query, QUOTATION_STATUSES, labelize, toast } from "../api";
+import { api, CURRENCIES, downloadFile, formatDate, formatMoney, query, QUOTATION_STATUSES, labelize, toast } from "../api";
 import Badge from "../components/Badge";
 import ItemsTable from "../components/ItemsTable";
 
@@ -72,8 +72,6 @@ export default function QuotationDetail() {
   if (error) return <p className="alert-error">{error}</p>;
   if (!quote) return <p className="loading">Loading...</p>;
 
-  const response = quote.clientResponse;
-
   return (
     <div className="stack-lg">
       <nav className="breadcrumbs">
@@ -106,11 +104,6 @@ export default function QuotationDetail() {
         </div>
       </div>
 
-      {response?.respondedAt && (
-        <div className="card">
-          <b>Client response</b> ({formatDateTime(response.respondedAt)}): {response.comment || "No comment"}
-        </div>
-      )}
 
       <ItemsTable quote={quote} />
 

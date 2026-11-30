@@ -29,7 +29,6 @@ export default function ClientDetail() {
 
   const client = data.data;
   const projects = data.projects;
-  const portalUsers = data.portalUsers;
   const a = client.address || {};
   const address = [a.street, a.city, a.state, a.pincode].filter(Boolean).join(", ");
 
@@ -75,16 +74,6 @@ export default function ClientDetail() {
             </tbody>
           </table>
         </div>
-      </div>
-
-      <div className="card">
-        <h2>Client portal login</h2>
-        {portalUsers.map((u) => <p key={u._id}>{u.name} ({u.email})</p>)}
-        {portalUsers.length === 0 && (
-          <p className="muted">
-            No portal login yet. An admin can create one from <Link to={"/users?newClient=" + id} className="link">Team &amp; logins</Link>.
-          </p>
-        )}
       </div>
     </div>
   );

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { api, getToken, homeFor, logout, saveUser } from "../api";
+import { api, getToken, logout, saveUser } from "../api";
 
-const STAFF_MENU = [
+const MENU = [
   { heading: "", links: [{ to: "/dashboard", label: "Dashboard" }] },
   {
     heading: "Studio",
@@ -17,22 +17,12 @@ const STAFF_MENU = [
     heading: "Admin",
     links: [
       { to: "/activity", label: "Activity log" },
-      { to: "/users", label: "Team & logins", adminOnly: true },
+      { to: "/users", label: "Team" },
     ],
   },
 ];
 
-const PORTAL_MENU = [
-  {
-    heading: "My home",
-    links: [
-      { to: "/portal", label: "My projects" },
-      { to: "/portal/quotations", label: "Quotations" },
-    ],
-  },
-];
-
-export default function Layout({ roles }) {
+export default function Layout() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
@@ -46,11 +36,7 @@ export default function Layout({ roles }) {
     api("/auth/me")
       .then((res) => {
         saveUser(res.user);
-        if (roles && !roles.includes(res.user.role)) {
-          navigate(homeFor(res.user));
-        } else {
-          setUser(res.user);
-        }
+        setUser(res.user);
       })
       .catch((err) => setError(err.message));
   }, []);
@@ -70,28 +56,23 @@ export default function Layout({ roles }) {
   }
   if (!user) return <p className="loading content">Loading...</p>;
 
-  const menu = user.role === "client" ? PORTAL_MENU : STAFF_MENU;
-
   return (
     <div className="shell">
       <aside className={menuOpen ? "sidebar open" : "sidebar"}>
         <button type="button" className="btn btn-ghost btn-sm sidebar-close" onClick={() => setMenuOpen(false)}>×</button>
-        <Link to={homeFor(user)} className="sidebar-brand">
+        <Link to="/dashboard" className="sidebar-brand">
           <strong>Interior Desk</strong>
           <span>Management System</span>
         </Link>
         <nav>
-          {menu.map((group) => {
-            const links = group.links.filter((link) => !link.adminOnly || user.role === "admin");
-            if (links.length === 0) return null;
+          {MENU.map((group) => {
             return (
               <div className="nav-group" key={group.heading || "main"}>
                 {group.heading && <p className="eyebrow">{group.heading}</p>}
-                {links.map((link) => (
+                {group.links.map((link) => (
                   <NavLink
                     key={link.to}
                     to={link.to}
-                    end={link.to === "/portal"}
                     onClick={() => setMenuOpen(false)}
                     className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
                   >

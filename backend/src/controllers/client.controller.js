@@ -1,6 +1,5 @@
 const Client = require("../models/client.model");
 const Project = require("../models/project.model");
-const User = require("../models/user.model");
 const { pick, findAll, searchFilter } = require("../utils/queryHelpers");
 const { logActivity } = require("../services/activity.service");
 
@@ -21,11 +20,8 @@ const getClientById = async (req, res) => {
     throw new Error("Client not found");
   }
 
-  const [projects, portalUsers] = await Promise.all([
-    Project.find({ client: client._id }).select("title status budget startDate endDate"),
-    User.find({ client: client._id }).select("name email"),
-  ]);
-  res.json({ data: client, projects, portalUsers });
+  const projects = await Project.find({ client: client._id }).select("title status budget startDate endDate");
+  res.json({ data: client, projects });
 };
 
 // POST /api/clients
@@ -65,7 +61,6 @@ const deleteClient = async (req, res) => {
     throw new Error(`Cannot delete client with ${projectCount} project(s). Delete the projects first.`);
   }
 
-  await User.deleteMany({ client: client._id });
   await client.deleteOne();
   logActivity(req, "deleted", "Client", client, client.name);
   res.json({ message: "Client deleted successfully" });

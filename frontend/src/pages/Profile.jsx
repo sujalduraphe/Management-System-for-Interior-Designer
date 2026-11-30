@@ -8,8 +8,7 @@ export default function Profile() {
 
   async function saveDetails(e) {
     e.preventDefault();
-    const body = { name: details.name, phone: details.phone };
-    if (user.role !== "client") body.designation = details.designation;
+    const body = { name: details.name, phone: details.phone, designation: details.designation };
     try {
       const res = await api("/auth/profile", "PUT", body);
       saveUser(res.user);
@@ -35,7 +34,7 @@ export default function Profile() {
       <div className="page-header">
         <div>
           <h1>My profile</h1>
-          <p className="subtitle">{user.email}, {user.role}</p>
+          <p className="subtitle">{user.email}</p>
         </div>
       </div>
 
@@ -50,12 +49,10 @@ export default function Profile() {
             <label className="label">Phone</label>
             <input className="input" type="tel" value={details.phone} onChange={(e) => setDetails({ ...details, phone: e.target.value })} />
           </div>
-          {user.role !== "client" && (
-            <div>
-              <label className="label">Designation</label>
-              <input className="input" value={details.designation} onChange={(e) => setDetails({ ...details, designation: e.target.value })} />
-            </div>
-          )}
+          <div>
+            <label className="label">Designation</label>
+            <input className="input" value={details.designation} onChange={(e) => setDetails({ ...details, designation: e.target.value })} />
+          </div>
         </div>
         <div><button type="submit" className="btn btn-primary">Save</button></div>
       </form>

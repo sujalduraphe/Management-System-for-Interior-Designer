@@ -1,6 +1,6 @@
 # Interior Desk
 
-Management system for an interior design studio. Staff manage clients, projects, tasks and quotations. Clients log in to a portal to follow their projects and accept or reject quotations.
+Management system for an interior design studio. The studio team manages clients, projects, tasks, expenses and quotations.
 
 Web Technology project, MCA.
 
@@ -14,7 +14,7 @@ Web Technology project, MCA.
 
 ## Features
 
-- Login and registration with three roles: admin, designer, client
+- Login and registration
 - Dashboard with counts, charts (quotation value by month, projects by status, budget vs spent) and tasks due this week
 - Clients: add, edit, delete, search
 - Projects: rooms, milestones, budget, status filter
@@ -24,8 +24,7 @@ Web Technology project, MCA.
 - Project expenses: category, vendor, paid status, budget usage bar
 - Activity log of every add, edit and delete
 - Quotations: line items, discount, GST, PDF download, duplicate, currency conversion
-- Team and logins (admin only)
-- Client portal: projects, documents, quotation approval, feedback
+- Team: add, edit and delete user logins
 
 ## External APIs
 
@@ -79,11 +78,10 @@ npm run seed
 
 This deletes all existing data and loads sample records.
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@studio.com | admin123 |
-| Designer | rohan@studio.com | designer123 |
-| Client | mehta@client.com | client123 |
+| Email | Password |
+|---|---|
+| admin@studio.com | admin123 |
+| rohan@studio.com | designer123 |
 
 ## Folder structure
 
@@ -124,8 +122,7 @@ frontend/
 | `/api/tasks` | Tasks CRUD |
 | `/api/expenses` | Expenses CRUD |
 | `/api/quotations` | Quotations CRUD, PDF, duplicate |
-| `/api/users` | User accounts (admin) |
-| `/api/portal` | Client portal |
+| `/api/users` | User accounts |
 | `/api/external` | Pincode lookup, currency conversion |
 | `/api/dashboard` | Dashboard counts and chart data |
 | `/api/activity` | Activity log |

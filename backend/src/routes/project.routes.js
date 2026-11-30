@@ -11,13 +11,13 @@ const {
   downloadDocument,
   deleteDocument,
 } = require("../controllers/project.controller");
-const { protect, authorizeRoles } = require("../middleware/auth.middleware");
+const { protect } = require("../middleware/auth.middleware");
 const { uploadGallery, uploadDocument, requireFile } = require("../middleware/upload.middleware");
 
 // Project routes
 const router = express.Router();
 
-router.use(protect, authorizeRoles("admin", "designer"));
+router.use(protect);
 
 router.route("/").get(getProjects).post(createProject);
 router.route("/:id").get(getProjectById).put(updateProject).delete(deleteProject);

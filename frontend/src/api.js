@@ -29,10 +29,6 @@ export function logout() {
   localStorage.removeItem("user");
 }
 
-export function homeFor(user) {
-  return user && user.role === "client" ? "/portal" : "/dashboard";
-}
-
 // API request
 export async function api(path, method = "GET", body) {
   const headers = {};

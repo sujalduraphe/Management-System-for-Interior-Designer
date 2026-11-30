@@ -10,7 +10,6 @@ const taskRoutes = require("./routes/task.routes");
 const quotationRoutes = require("./routes/quotation.routes");
 const userRoutes = require("./routes/user.routes");
 const dashboardRoutes = require("./routes/dashboard.routes");
-const portalRoutes = require("./routes/portal.routes");
 const externalRoutes = require("./routes/external.routes");
 const expenseRoutes = require("./routes/expense.routes");
 const { notFound, errorHandler } = require("./middleware/error.middleware");
@@ -54,7 +53,6 @@ app.use("/api/tasks", taskRoutes);
 app.use("/api/expenses", expenseRoutes);
 app.use("/api/quotations", quotationRoutes);
 app.use("/api/users", userRoutes);
-app.use("/api/portal", portalRoutes);
 app.use("/api/external", externalRoutes);
 app.use("/api", dashboardRoutes);
 

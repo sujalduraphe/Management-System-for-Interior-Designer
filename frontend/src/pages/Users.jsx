@@ -1,16 +1,12 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
 import { api, formatDate, getUser, query, toast } from "../api";
-import Badge from "../components/Badge";
 import Modal from "../components/Modal";
 
 export default function Users() {
   const me = getUser();
-  const [searchParams] = useSearchParams();
-  const newClient = searchParams.get("newClient");
   const [users, setUsers] = useState(null);
   const [error, setError] = useState("");
-  const [editing, setEditing] = useState(newClient ? {} : null);
+  const [editing, setEditing] = useState(null);
 
   function loadUsers() {
     api("/users" + query({ sort: "name" }))
@@ -18,9 +14,7 @@ export default function Users() {
       .catch((err) => setError(err.message));
   }
 
-  useEffect(() => {
-    if (me.role === "admin") loadUsers();
-  }, []);
+  useEffect(loadUsers, []);
 
   async function handleDelete(user) {
     if (!window.confirm("Delete the login for " + user.name + "?")) return;
@@ -33,12 +27,10 @@ export default function Users() {
     }
   }
 
-  if (me.role !== "admin") return <p className="alert-error">Only admins can manage users.</p>;
-
   return (
     <>
       <div className="page-header">
-        <h1>Team &amp; logins</h1>
+        <h1>Team</h1>
         <div className="actions"><button type="button" className="btn btn-primary" onClick={() => setEditing({})}>New user</button></div>
       </div>
 
@@ -49,15 +41,15 @@ export default function Users() {
         <div className="card flush">
           <table className="table">
             <thead>
-              <tr><th>Name</th><th>Email</th><th>Role</th><th>Designation / client</th><th>Joined</th><th></th></tr>
+              <tr><th>Name</th><th>Email</th><th>Phone</th><th>Designation</th><th>Joined</th><th></th></tr>
             </thead>
             <tbody>
               {users.map((u) => (
                 <tr key={u._id}>
                   <td>{u.name}</td>
                   <td>{u.email}</td>
-                  <td><Badge value={u.role} /></td>
-                  <td>{u.role === "client" ? u.client?.name : u.designation || "-"}</td>
+                  <td>{u.phone || "-"}</td>
+                  <td>{u.designation || "-"}</td>
                   <td>{formatDate(u.createdAt)}</td>
                   <td className="actions-cell">
                     <button type="button" className="btn btn-secondary btn-sm" onClick={() => setEditing(u)}>Edit</button>
@@ -73,33 +65,21 @@ export default function Users() {
       )}
 
       {editing && (
-        <UserForm
-          user={editing._id ? editing : null}
-          defaultClient={editing._id ? "" : newClient || ""}
-          onClose={() => setEditing(null)}
-          onSaved={loadUsers}
-        />
+        <UserForm user={editing._id ? editing : null} onClose={() => setEditing(null)} onSaved={loadUsers} />
       )}
     </>
   );
 }
 
-function UserForm({ user, defaultClient, onClose, onSaved }) {
+function UserForm({ user, onClose, onSaved }) {
   const [form, setForm] = useState({
     name: user ? user.name : "",
     email: user ? user.email : "",
     phone: user ? user.phone || "" : "",
-    role: user ? user.role : defaultClient ? "client" : "designer",
     designation: user ? user.designation || "" : "",
-    client: user && user.client ? user.client._id : defaultClient,
     password: "",
   });
-  const [clients, setClients] = useState([]);
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    api("/clients" + query({ sort: "name" })).then((res) => setClients(res.data)).catch((err) => setError(err.message));
-  }, []);
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -120,8 +100,6 @@ function UserForm({ user, defaultClient, onClose, onSaved }) {
     }
   }
 
-  const isClient = form.role === "client";
-
   return (
     <Modal title={user ? "Edit user" : "New user"} onClose={onClose}>
       <form className="stack" onSubmit={handleSubmit}>
@@ -140,28 +118,9 @@ function UserForm({ user, defaultClient, onClose, onSaved }) {
             <input className="input" type="tel" name="phone" value={form.phone} onChange={handleChange} />
           </div>
           <div>
-            <label className="label">Role</label>
-            <select className="input" name="role" value={form.role} onChange={handleChange}>
-              <option value="admin">Admin</option>
-              <option value="designer">Designer</option>
-              <option value="client">Client</option>
-            </select>
+            <label className="label">Designation</label>
+            <input className="input" name="designation" value={form.designation} onChange={handleChange} />
           </div>
-          {!isClient && (
-            <div>
-              <label className="label">Designation</label>
-              <input className="input" name="designation" value={form.designation} onChange={handleChange} />
-            </div>
-          )}
-          {isClient && (
-            <div className="span-2">
-              <label className="label">Client record *</label>
-              <select className="input" name="client" value={form.client} onChange={handleChange} required>
-                <option value="">Select client</option>
-                {clients.map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}
-              </select>
-            </div>
-          )}
         </div>
         <div>
           <label className="label">{user ? "New password (leave blank to keep)" : "Password"}</label>

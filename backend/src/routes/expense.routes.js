@@ -6,12 +6,12 @@ const {
   updateExpense,
   deleteExpense,
 } = require("../controllers/expense.controller");
-const { protect, authorizeRoles } = require("../middleware/auth.middleware");
+const { protect } = require("../middleware/auth.middleware");
 
 // Expense routes
 const router = express.Router();
 
-router.use(protect, authorizeRoles("admin", "designer"));
+router.use(protect);
 
 router.route("/").get(getExpenses).post(createExpense);
 router.route("/:id").get(getExpenseById).put(updateExpense).delete(deleteExpense);

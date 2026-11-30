@@ -23,8 +23,8 @@ const seed = async () => {
   console.log(`Connected to ${mongoose.connection.name}. Clearing old data...`);
   await Promise.all([User, Client, Project, Task, Quotation, ActivityLog, Counter, Expense].map((Model) => Model.deleteMany({})));
 
-  const admin = await User.create({ name: "Ananya Kapoor", email: "admin@studio.com", password: "admin123", role: "admin", designation: "Principal Designer", phone: "9820012345" });
-  const rohan = await User.create({ name: "Rohan Desai", email: "rohan@studio.com", password: "designer123", role: "designer", designation: "Interior Designer", phone: "9820067890" });
+  const admin = await User.create({ name: "Ananya Kapoor", email: "admin@studio.com", password: "admin123", designation: "Principal Designer", phone: "9820012345" });
+  const rohan = await User.create({ name: "Rohan Desai", email: "rohan@studio.com", password: "designer123", designation: "Interior Designer", phone: "9820067890" });
   const by = { createdBy: admin._id };
 
   const [mehta, shah, iyer] = await Client.create([
@@ -54,7 +54,6 @@ const seed = async () => {
     },
   ]);
 
-  await User.create({ name: "Rajesh Mehta", email: "mehta@client.com", password: "client123", role: "client", client: mehta._id, phone: mehta.phone });
 
   const mehtaHome = await Project.create({
     title: "Mehta 3BHK, Thane",
@@ -197,9 +196,8 @@ const seed = async () => {
   console.log(`
 Sample data created.
 
-  Admin     admin@studio.com  / admin123
-  Designer  rohan@studio.com  / designer123
-  Client    mehta@client.com  / client123
+  admin@studio.com / admin123
+  rohan@studio.com / designer123
 `);
   await mongoose.disconnect();
 };
