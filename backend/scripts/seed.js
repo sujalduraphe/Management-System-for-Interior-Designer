@@ -121,7 +121,7 @@ const seed = async () => {
 
   await Task.create([
     { project: mehtaHome._id, title: "Finalise kitchen laminate colour with client", status: "in_progress", priority: "high", dueDate: daysFromNow(2), ...by },
-    { project: shahHome._id, title: "Prepare 3D views of the TV wall", status: "todo", priority: "medium", dueDate: daysFromNow(4), ...by },
+    { project: shahHome._id, title: "Prepare 3D views of the TV wall", status: "not_started", priority: "medium", dueDate: daysFromNow(4), ...by },
     { project: clinic._id, title: "Final site inspection", status: "done", priority: "medium", dueDate: daysFromNow(-26), ...by },
   ]);
 

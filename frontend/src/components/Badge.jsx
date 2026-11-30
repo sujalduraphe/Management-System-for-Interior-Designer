@@ -3,7 +3,7 @@ import { labelize } from "../api";
 const COLORS = {
   green: ["completed", "done", "accepted", "low", "created", "added"],
   blue: ["in_progress", "sent", "approved", "design", "updated"],
-  amber: ["on_hold", "medium", "enquiry", "todo"],
+  amber: ["on_hold", "medium", "enquiry", "not_started"],
   red: ["cancelled", "rejected", "overdue", "high", "deleted", "removed"],
 };
 

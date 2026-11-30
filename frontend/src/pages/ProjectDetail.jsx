@@ -104,7 +104,7 @@ export default function ProjectDetail() {
             </div>
             <div className="card stat">
               <p className="stat-label">Tasks done</p>
-              <p className="stat-value">{t.done} of {t.todo + t.in_progress + t.done}</p>
+              <p className="stat-value">{t.done} of {t.not_started + t.in_progress + t.done}</p>
             </div>
           </div>
 

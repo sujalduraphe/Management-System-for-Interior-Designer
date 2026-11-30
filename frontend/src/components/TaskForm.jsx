@@ -6,7 +6,7 @@ export default function TaskForm({ task, projectId, onClose, onSaved }) {
   const [form, setForm] = useState({
     title: task ? task.title : "",
     project: task && task.project ? task.project._id || task.project : "",
-    status: task ? task.status : "todo",
+    status: task ? task.status : "not_started",
     priority: task ? task.priority : "medium",
     dueDate: task ? toDateInput(task.dueDate) : "",
     description: task ? task.description || "" : "",
@@ -69,7 +69,7 @@ export default function TaskForm({ task, projectId, onClose, onSaved }) {
           <div>
             <label className="label">Status</label>
             <select className="input" name="status" value={form.status} onChange={handleChange}>
-              <option value="todo">Todo</option>
+              <option value="not_started">Not started</option>
               <option value="in_progress">In progress</option>
               <option value="done">Done</option>
             </select>

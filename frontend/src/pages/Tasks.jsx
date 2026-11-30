@@ -7,7 +7,6 @@ import TaskForm from "../components/TaskForm";
 export default function Tasks() {
   const [tasks, setTasks] = useState(null);
   const [search, setSearch] = useState("");
-  const [hideDone, setHideDone] = useState(false);
   const [error, setError] = useState("");
   const [editing, setEditing] = useState(null);
 
@@ -24,14 +23,12 @@ export default function Tasks() {
 
   async function toggleDone(task) {
     try {
-      await api("/tasks/" + task._id, "PUT", { status: task.status === "done" ? "todo" : "done" });
+      await api("/tasks/" + task._id, "PUT", { status: task.status === "done" ? "not_started" : "done" });
       loadTasks();
     } catch (err) {
       toast(err.message, "error");
     }
   }
-
-  const shown = tasks ? tasks.filter((t) => !hideDone || t.status !== "done") : [];
 
   return (
     <>
@@ -42,25 +39,22 @@ export default function Tasks() {
         </div>
       </div>
 
-      <div className="row mb-3">
+      <div className="mb-3">
         <input type="search" className="input search-box" placeholder="Search tasks..." value={search} onChange={(e) => setSearch(e.target.value)} />
-        <label className="check">
-          <input type="checkbox" checked={hideDone} onChange={(e) => setHideDone(e.target.checked)} /> Hide finished tasks
-        </label>
       </div>
 
       {error && <p className="alert-error">{error}</p>}
       {!tasks && !error && <p className="loading">Loading...</p>}
-      {tasks && shown.length === 0 && <div className="empty"><p>No tasks found.</p></div>}
+      {tasks && tasks.length === 0 && <div className="empty"><p>No tasks found.</p></div>}
 
-      {tasks && shown.length > 0 && (
+      {tasks && tasks.length > 0 && (
         <div className="card flush">
           <table className="table">
             <thead>
               <tr><th>Done</th><th>Task</th><th>Project</th><th>Priority</th><th>Status</th><th>Due</th><th></th></tr>
             </thead>
             <tbody>
-              {shown.map((task) => (
+              {tasks.map((task) => (
                 <tr key={task._id}>
                   <td><input type="checkbox" checked={task.status === "done"} onChange={() => toggleDone(task)} /></td>
                   <td>{task.title}</td>

@@ -44,7 +44,7 @@ const buildProjectSummary = async (project) => {
   const projectId = new mongoose.Types.ObjectId(project._id);
   const taskStats = await Task.aggregate([{ $match: { project: projectId } }, { $group: { _id: "$status", count: { $sum: 1 } } }]);
 
-  const tasks = { todo: 0, in_progress: 0, done: 0 };
+  const tasks = { not_started: 0, in_progress: 0, done: 0 };
   taskStats.forEach((stat) => {
     tasks[stat._id] = stat.count;
   });
