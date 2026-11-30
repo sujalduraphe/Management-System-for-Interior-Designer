@@ -1,9 +1,9 @@
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { formatMoney, labelize } from "../api";
 
-const BRAND = "#b45a3c";
-const MUTED = "#dccbbd";
-const GRID = "#ece5dd";
+const BRAND = "#0f766e";
+const MUTED = "#d6d3d1";
+const GRID = "#e7e5e4";
 
 // ₹4500000 -> ₹45L
 function shortMoney(value) {
