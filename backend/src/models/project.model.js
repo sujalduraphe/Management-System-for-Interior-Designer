@@ -88,11 +88,6 @@ const projectSchema = new mongoose.Schema(
     milestones: [milestoneSchema],
     gallery: [fileSchema],
     documents: [fileSchema],
-    feedback: {
-      rating: { type: Number, min: 1, max: 5 },
-      comment: { type: String, trim: true },
-      submittedAt: Date,
-    },
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

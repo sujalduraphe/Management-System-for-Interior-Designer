@@ -40,10 +40,6 @@ const quotationSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
-    clientResponse: {
-      respondedAt: Date,
-      comment: { type: String, trim: true },
-    },
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

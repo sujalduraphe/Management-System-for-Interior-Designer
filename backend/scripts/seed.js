@@ -30,7 +30,7 @@ const seed = async () => {
   const [mehta, shah, iyer] = await Client.create([
     {
       name: "Rajesh Mehta",
-      email: "mehta@client.com",
+      email: "rajesh.mehta@gmail.com",
       phone: "9867012345",
       address: { street: "Flat 1202, Lodha Splendora, Ghodbunder Road", city: "Thane", state: "Maharashtra", pincode: "400615" },
       ...by,
@@ -116,7 +116,6 @@ const seed = async () => {
       { title: "Furniture and fittings", dueDate: daysFromNow(-45), completed: true },
       { title: "Handover", dueDate: daysFromNow(-25), completed: true },
     ],
-    feedback: { rating: 5, comment: "Work was finished on time and the reception looks great.", submittedAt: daysFromNow(-20) },
     ...by,
   });
 
