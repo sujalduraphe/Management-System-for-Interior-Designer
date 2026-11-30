@@ -27,7 +27,7 @@ const errorHandler = (err, req, res, next) => {
     message = err.code === "LIMIT_FILE_SIZE" ? "File is too large (max 5 MB)" : err.message;
   }
 
-  if (statusCode >= 500) console.error(err);
+  if (statusCode >= 500) console.error(`${req.method} ${req.originalUrl} failed:`, err);
 
   res.status(statusCode).json({
     message,

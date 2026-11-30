@@ -30,7 +30,10 @@ const uploadToCloudinary = (file, folder) =>
       public_id: isImage ? undefined : randomName(file.originalname),
     };
     const stream = cloudinary.uploader.upload_stream(options, (error, result) => {
-      if (error) return reject(new Error(`Cloud upload failed: ${error.message}`));
+      if (error) {
+        console.error("Cloudinary upload error:", error);
+        return reject(new Error(`Cloud upload failed: ${error.message}`));
+      }
       resolve(result);
     });
     stream.end(file.buffer);
@@ -39,6 +42,7 @@ const uploadToCloudinary = (file, folder) =>
 // Save to Cloudinary, or to backend/uploads if Cloudinary is not set
 const saveFile = async (folder, file) => {
   const info = { originalName: file.originalname, mimetype: file.mimetype, size: file.size };
+  console.log(`Upload: ${file.originalname} (${file.mimetype}, ${file.size} bytes) -> ${isCloudinaryReady() ? "cloudinary" : "local"}`);
 
   if (isCloudinaryReady()) {
     const result = await uploadToCloudinary(file, folder);
