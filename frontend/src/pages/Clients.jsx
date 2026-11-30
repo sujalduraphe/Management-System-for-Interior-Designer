@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, formatDate, query, toast } from "../api";
-import { exportJSON, readClientsFile } from "../fileUtils";
+import { api, formatDate, query } from "../api";
 
 export default function Clients() {
   const [clients, setClients] = useState(null);
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
-  const [importing, setImporting] = useState(false);
 
   function loadClients() {
     api("/clients" + query({ search }))
@@ -20,50 +18,11 @@ export default function Clients() {
     return () => clearTimeout(timer);
   }, [search]);
 
-  // Export
-  function handleExportJSON() {
-    const rows = clients.map((c) => ({ name: c.name, phone: c.phone, email: c.email, address: c.address, notes: c.notes }));
-    exportJSON(rows, "clients.json");
-  }
-
-  // Import
-  async function handleImport(e) {
-    const file = e.target.files[0];
-    e.target.value = "";
-    if (!file) return;
-    setImporting(true);
-    try {
-      const rows = await readClientsFile(file);
-      let added = 0;
-      const failed = [];
-      for (const row of rows) {
-        try {
-          await api("/clients", "POST", row);
-          added++;
-        } catch (err) {
-          failed.push((row.name || "(no name)") + ": " + err.message);
-        }
-      }
-      toast(added + " client(s) imported" + (failed.length ? ", " + failed.length + " failed" : ""), failed.length ? "error" : "success");
-      if (failed.length) setError("Some rows were not imported - " + failed.join(" | "));
-      loadClients();
-    } catch (err) {
-      toast(err.message, "error");
-    } finally {
-      setImporting(false);
-    }
-  }
-
   return (
     <>
       <div className="page-header">
         <h1>Clients</h1>
         <div className="actions">
-          <button type="button" className="btn btn-secondary" onClick={handleExportJSON} disabled={!clients || clients.length === 0}>Export JSON</button>
-          <label className="btn btn-secondary">
-            {importing ? "Importing..." : "Import JSON"}
-            <input type="file" accept=".json" hidden onChange={handleImport} disabled={importing} />
-          </label>
           <Link to="/clients/new" className="btn btn-primary">Add client</Link>
         </div>
       </div>

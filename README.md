@@ -16,7 +16,7 @@ Web Technology project, MCA.
 
 - Login and registration with three roles: admin, designer, client
 - Dashboard with counts, charts (quotation value by month, projects by status, budget vs spent) and tasks due this week
-- Clients: add, edit, delete, search, export to JSON, import from JSON
+- Clients: add, edit, delete, search
 - Projects: rooms, milestones, budget, status filter
 - Project page with tabs: overview, tasks, gallery and documents, quotations
 - Photo and document upload to Cloudinary, with download and delete
