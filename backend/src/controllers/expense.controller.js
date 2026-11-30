@@ -8,7 +8,7 @@ const expenses = createCrudController({
   fields: ["project", "title", "category", "vendor", "amount", "date", "paid", "notes"],
   populate: [{ path: "project", select: "title budget" }],
   searchFields: ["title", "vendor"],
-  filterFields: ["project", "category", "paid"],
+  filterFields: ["project", "paid"],
   refs: [{ field: "project", Model: Project, label: "project" }],
 });
 

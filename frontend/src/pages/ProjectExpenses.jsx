@@ -5,17 +5,16 @@ import ExpenseForm from "../components/ExpenseForm";
 
 export default function ProjectExpenses({ project, onChange }) {
   const [expenses, setExpenses] = useState(null);
-  const [category, setCategory] = useState("");
   const [error, setError] = useState("");
   const [editing, setEditing] = useState(null);
 
   function loadExpenses() {
-    api("/expenses" + query({ project: project._id, category, sort: "-date" }))
+    api("/expenses" + query({ project: project._id, sort: "-date" }))
       .then((res) => setExpenses(res.data))
       .catch((err) => setError(err.message));
   }
 
-  useEffect(loadExpenses, [project._id, category]);
+  useEffect(loadExpenses, [project._id]);
 
   function refresh() {
     loadExpenses();
@@ -53,42 +52,34 @@ export default function ProjectExpenses({ project, onChange }) {
 
   return (
     <section className="stack-lg">
-      {!category && (
-        <div className="card">
-          <h2>Budget usage</h2>
-          <BudgetBar budget={project.budget} spent={total} />
-          <div className="grid-3 mt-3">
-            <div>
-              <p className="small muted">Total spent</p>
-              <p className="bold">{formatMoney(total)}</p>
-            </div>
-            <div>
-              <p className="small muted">Unpaid to vendors</p>
-              <p className={unpaid > 0 ? "bold text-red" : "bold"}>{formatMoney(unpaid)}</p>
-            </div>
-            <div>
-              <p className="small muted">Remaining budget</p>
-              <p className={project.budget - total < 0 ? "bold text-red" : "bold"}>{formatMoney(project.budget - total)}</p>
-            </div>
+      <div className="card">
+        <h2>Budget usage</h2>
+        <BudgetBar budget={project.budget} spent={total} />
+        <div className="grid-3 mt-3">
+          <div>
+            <p className="small muted">Total spent</p>
+            <p className="bold">{formatMoney(total)}</p>
           </div>
-          {byCategory.length > 0 && (
-            <div className="category-chips mt-3">
-              {byCategory.map((c) => (
-                <span className="chip" key={c.category}>{labelize(c.category)}: {formatMoney(c.amount)}</span>
-              ))}
-            </div>
-          )}
+          <div>
+            <p className="small muted">Unpaid to vendors</p>
+            <p className={unpaid > 0 ? "bold text-red" : "bold"}>{formatMoney(unpaid)}</p>
+          </div>
+          <div>
+            <p className="small muted">Remaining budget</p>
+            <p className={project.budget - total < 0 ? "bold text-red" : "bold"}>{formatMoney(project.budget - total)}</p>
+          </div>
         </div>
-      )}
+        {byCategory.length > 0 && (
+          <div className="category-chips mt-3">
+            {byCategory.map((c) => (
+              <span className="chip" key={c.category}>{labelize(c.category)}: {formatMoney(c.amount)}</span>
+            ))}
+          </div>
+        )}
+      </div>
 
-      <div className="row-between">
-        <select className="input w-auto" value={category} onChange={(e) => setCategory(e.target.value)}>
-          <option value="">All categories</option>
-          {EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{labelize(c)}</option>)}
-        </select>
-        <div className="row">
-          <button type="button" className="btn btn-primary" onClick={() => setEditing({})}>Add expense</button>
-        </div>
+      <div className="row justify-end">
+        <button type="button" className="btn btn-primary" onClick={() => setEditing({})}>Add expense</button>
       </div>
 
       {error && <p className="alert-error">{error}</p>}

@@ -4,7 +4,6 @@ import { api, formatDate, formatMoney, labelize, toast } from "../api";
 import Badge from "../components/Badge";
 import ProjectTasks from "./ProjectTasks";
 import ProjectGallery from "./ProjectGallery";
-import ProjectQuotations from "./ProjectQuotations";
 import ProjectExpenses from "./ProjectExpenses";
 import BudgetBar from "../components/BudgetBar";
 import SiteWeather from "../components/SiteWeather";
@@ -15,7 +14,6 @@ const TABS = [
   { key: "tasks", label: "Tasks" },
   { key: "expenses", label: "Expenses" },
   { key: "gallery", label: "Gallery & files" },
-  { key: "billing", label: "Quotations" },
 ];
 
 export default function ProjectDetail() {
@@ -152,7 +150,6 @@ export default function ProjectDetail() {
       {tab === "tasks" && <ProjectTasks projectId={id} onChange={loadProject} />}
       {tab === "expenses" && <ProjectExpenses project={project} onChange={loadProject} />}
       {tab === "gallery" && <ProjectGallery project={project} onChange={loadProject} />}
-      {tab === "billing" && <ProjectQuotations projectId={id} />}
     </>
   );
 }
