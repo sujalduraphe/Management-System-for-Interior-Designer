@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, formatDate, formatMoney, labelize, PROJECT_STATUSES, query } from "../api";
-import { exportCSV } from "../fileUtils";
 import Badge from "../components/Badge";
 
 export default function Projects() {
@@ -19,27 +18,11 @@ export default function Projects() {
     return () => clearTimeout(timer);
   }, [search, status]);
 
-  function handleExport() {
-    const rows = projects.map((p) => ({
-      title: p.title,
-      client: p.client?.name,
-      location: p.location,
-      type: p.propertyType,
-      status: p.status,
-      priority: p.priority,
-      budget: p.budget,
-      deadline: p.endDate ? p.endDate.slice(0, 10) : "",
-    }));
-    const columns = ["title", "client", "location", "type", "status", "priority", "budget", "deadline"].map((k) => ({ key: k, label: k }));
-    exportCSV(rows, columns, "projects.csv");
-  }
-
   return (
     <>
       <div className="page-header">
         <h1>Projects</h1>
         <div className="actions">
-          <button type="button" className="btn btn-secondary" onClick={handleExport} disabled={!projects || projects.length === 0}>Export CSV</button>
           <Link to="/projects/new" className="btn btn-primary">New project</Link>
         </div>
       </div>

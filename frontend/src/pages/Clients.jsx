@@ -1,17 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, formatDate, query, toast } from "../api";
-import { exportCSV, exportJSON, readClientsFile } from "../fileUtils";
-
-const CSV_COLUMNS = [
-  { key: "name", label: "name" },
-  { key: "phone", label: "phone" },
-  { key: "email", label: "email" },
-  { key: "city", label: "city" },
-  { key: "state", label: "state" },
-  { key: "pincode", label: "pincode" },
-  { key: "notes", label: "notes" },
-];
+import { exportJSON, readClientsFile } from "../fileUtils";
 
 export default function Clients() {
   const [clients, setClients] = useState(null);
@@ -31,11 +21,6 @@ export default function Clients() {
   }, [search]);
 
   // Export
-  function handleExportCSV() {
-    const rows = clients.map((c) => ({ ...c, city: c.address?.city, state: c.address?.state, pincode: c.address?.pincode }));
-    exportCSV(rows, CSV_COLUMNS, "clients.csv");
-  }
-
   function handleExportJSON() {
     const rows = clients.map((c) => ({ name: c.name, phone: c.phone, email: c.email, address: c.address, notes: c.notes }));
     exportJSON(rows, "clients.json");
@@ -74,11 +59,10 @@ export default function Clients() {
       <div className="page-header">
         <h1>Clients</h1>
         <div className="actions">
-          <button type="button" className="btn btn-secondary" onClick={handleExportCSV} disabled={!clients || clients.length === 0}>Export CSV</button>
           <button type="button" className="btn btn-secondary" onClick={handleExportJSON} disabled={!clients || clients.length === 0}>Export JSON</button>
           <label className="btn btn-secondary">
-            {importing ? "Importing..." : "Import CSV / JSON"}
-            <input type="file" accept=".csv,.json" hidden onChange={handleImport} disabled={importing} />
+            {importing ? "Importing..." : "Import JSON"}
+            <input type="file" accept=".json" hidden onChange={handleImport} disabled={importing} />
           </label>
           <Link to="/clients/new" className="btn btn-primary">Add client</Link>
         </div>

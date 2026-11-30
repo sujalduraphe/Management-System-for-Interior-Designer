@@ -16,12 +16,12 @@ Web Technology project, MCA.
 
 - Login and registration with three roles: admin, designer, client
 - Dashboard with counts, charts (quotation value by month, projects by status, budget vs spent) and tasks due this week
-- Clients: add, edit, delete, search, export to CSV / JSON, import from CSV / JSON
-- Projects: rooms, milestones, budget, status filter, export to CSV
+- Clients: add, edit, delete, search, export to JSON, import from JSON
+- Projects: rooms, milestones, budget, status filter
 - Project page with tabs: overview, tasks, gallery and documents, quotations
 - Photo and document upload to Cloudinary, with download and delete
-- Tasks: add, edit, mark done, search, export to CSV
-- Project expenses: category, vendor, paid status, budget usage bar, export to CSV
+- Tasks: add, edit, mark done, search
+- Project expenses: category, vendor, paid status, budget usage bar
 - Activity log of every add, edit and delete
 - Quotations: line items, discount, GST, PDF download, duplicate, currency conversion
 - Team and logins (admin only)

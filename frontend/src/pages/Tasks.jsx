@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, formatDate, isOverdue, query, toast } from "../api";
-import { exportCSV } from "../fileUtils";
 import Badge from "../components/Badge";
 import TaskForm from "../components/TaskForm";
 
@@ -32,19 +31,6 @@ export default function Tasks() {
     }
   }
 
-  function handleExport() {
-    const rows = tasks.map((t) => ({
-      title: t.title,
-      project: t.project?.title,
-      assignedTo: t.assignedTo?.name,
-      priority: t.priority,
-      status: t.status,
-      due: t.dueDate ? t.dueDate.slice(0, 10) : "",
-    }));
-    const columns = ["title", "project", "assignedTo", "priority", "status", "due"].map((k) => ({ key: k, label: k }));
-    exportCSV(rows, columns, "tasks.csv");
-  }
-
   const shown = tasks ? tasks.filter((t) => !hideDone || t.status !== "done") : [];
 
   return (
@@ -52,7 +38,6 @@ export default function Tasks() {
       <div className="page-header">
         <h1>All tasks</h1>
         <div className="actions">
-          <button type="button" className="btn btn-secondary" onClick={handleExport} disabled={!tasks || tasks.length === 0}>Export CSV</button>
           <button type="button" className="btn btn-primary" onClick={() => setEditing({})}>Add task</button>
         </div>
       </div>

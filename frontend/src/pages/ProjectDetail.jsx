@@ -56,12 +56,6 @@ export default function ProjectDetail() {
 
   return (
     <>
-      <nav className="breadcrumbs">
-        <Link to="/dashboard">Dashboard</Link><span className="sep">/</span>
-        <Link to="/projects">Projects</Link><span className="sep">/</span>
-        <span className="current">{project.title}</span>
-      </nav>
-
       <div className="card project-head">
         <div className="min-w-0">
           <div className="row">

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { api, EXPENSE_CATEGORIES, formatDate, formatMoney, labelize, query, toast } from "../api";
-import { exportCSV } from "../fileUtils";
 import BudgetBar from "../components/BudgetBar";
 import ExpenseForm from "../components/ExpenseForm";
 
@@ -41,20 +40,6 @@ export default function ProjectExpenses({ project, onChange }) {
     } catch (err) {
       toast(err.message, "error");
     }
-  }
-
-  // Export
-  function handleExport() {
-    const rows = expenses.map((e) => ({
-      date: e.date ? e.date.slice(0, 10) : "",
-      item: e.title,
-      category: e.category,
-      vendor: e.vendor,
-      amount: e.amount,
-      paid: e.paid ? "yes" : "no",
-    }));
-    const columns = ["date", "item", "category", "vendor", "amount", "paid"].map((k) => ({ key: k, label: k }));
-    exportCSV(rows, columns, project.title + " - expenses.csv");
   }
 
   const list = expenses || [];
@@ -102,7 +87,6 @@ export default function ProjectExpenses({ project, onChange }) {
           {EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{labelize(c)}</option>)}
         </select>
         <div className="row">
-          <button type="button" className="btn btn-secondary" onClick={handleExport} disabled={list.length === 0}>Export CSV</button>
           <button type="button" className="btn btn-primary" onClick={() => setEditing({})}>Add expense</button>
         </div>
       </div>
