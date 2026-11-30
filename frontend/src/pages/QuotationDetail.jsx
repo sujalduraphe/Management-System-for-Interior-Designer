@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { api, CURRENCIES, downloadFile, formatDate, formatMoney, query, QUOTATION_STATUSES, labelize, toast } from "../api";
+import { api, downloadFile, formatDate, QUOTATION_STATUSES, labelize, toast } from "../api";
 import Badge from "../components/Badge";
 import ItemsTable from "../components/ItemsTable";
 
@@ -10,17 +10,9 @@ export default function QuotationDetail() {
   const [quote, setQuote] = useState(null);
   const [error, setError] = useState("");
 
-  const [amount, setAmount] = useState("");
-  const [currency, setCurrency] = useState("USD");
-  const [converted, setConverted] = useState(null);
-  const [convertError, setConvertError] = useState("");
-
   function loadQuote() {
     api("/quotations/" + id)
-      .then((res) => {
-        setQuote(res.data);
-        setAmount(res.data.total);
-      })
+      .then((res) => setQuote(res.data))
       .catch((err) => setError(err.message));
   }
 
@@ -54,18 +46,6 @@ export default function QuotationDetail() {
       navigate("/quotations");
     } catch (err) {
       toast(err.message, "error");
-    }
-  }
-
-  async function handleConvert(e) {
-    e.preventDefault();
-    setConverted(null);
-    setConvertError("");
-    try {
-      const res = await api("/external/currency" + query({ amount, from: "INR", to: currency }));
-      setConverted(res);
-    } catch (err) {
-      setConvertError(err.message);
     }
   }
 
@@ -104,34 +84,8 @@ export default function QuotationDetail() {
 
       <ItemsTable quote={quote} />
 
-      <div className="grid-2">
-        <div className="card">
-          {quote.notes ? <p><b>Notes:</b> {quote.notes}</p> : <p className="muted">No notes.</p>}
-        </div>
-
-        <div className="card">
-          <h2>Currency converter</h2>
-          <form className="row-end" onSubmit={handleConvert}>
-            <div>
-              <label className="label">Amount (₹)</label>
-              <input className="input" type="number" step="any" value={amount} onChange={(e) => setAmount(e.target.value)} required />
-            </div>
-            <div>
-              <label className="label">To</label>
-              <select className="input" value={currency} onChange={(e) => setCurrency(e.target.value)}>
-                {CURRENCIES.map((c) => <option key={c}>{c}</option>)}
-              </select>
-            </div>
-            <button type="submit" className="btn btn-secondary">Convert</button>
-          </form>
-          {converted && (
-            <p className="mt-2">
-              {formatMoney(converted.amount)} = <b>{converted.converted.toLocaleString("en-IN")} {converted.to}</b>{" "}
-              <span className="small muted">(rate {converted.rate}, {converted.date})</span>
-            </p>
-          )}
-          {convertError && <p className="alert-error mt-2">{convertError}</p>}
-        </div>
+      <div className="card">
+        {quote.notes ? <p><b>Notes:</b> {quote.notes}</p> : <p className="muted">No notes.</p>}
       </div>
 
       <div>

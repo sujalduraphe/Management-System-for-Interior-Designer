@@ -15,47 +15,82 @@ const fetchJson = async (url, res, options = {}) => {
   return response.json();
 };
 
-// GET /api/external/pincode/:pincode
-const lookupPincode = async (req, res) => {
-  const { pincode } = req.params;
-  if (!/^\d{6}$/.test(pincode)) {
+const WEATHER_CODES = [
+  [0, "Clear sky"],
+  [3, "Partly cloudy"],
+  [48, "Fog"],
+  [57, "Drizzle"],
+  [67, "Rain"],
+  [77, "Snow"],
+  [82, "Rain showers"],
+  [86, "Snow showers"],
+  [99, "Thunderstorm"],
+];
+
+const describeWeather = (code) => (WEATHER_CODES.find(([max]) => code <= max) || [0, "Unknown"])[1];
+
+// GET /api/external/weather
+const getSiteWeather = async (req, res) => {
+  const location = (req.query.location || "").trim();
+  if (!location) {
     res.status(400);
-    throw new Error("Pincode must be 6 digits");
+    throw new Error("Project has no location");
   }
 
-  const [result] = await fetchJson(`https://api.postalpincode.in/pincode/${pincode}`, res);
-  if (result?.Status !== "Success" || !result.PostOffice?.length) {
+  const parts = location.split(",").map((p) => p.trim()).filter(Boolean);
+  const candidates = [...new Set([location, ...parts.reverse()])];
+  let place = null;
+  for (const name of candidates) {
+    const geo = await fetchJson(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1`, res);
+    if (geo.results?.length) {
+      place = geo.results[0];
+      break;
+    }
+  }
+  if (!place) {
     res.status(404);
-    throw new Error("No location found for this pincode");
+    throw new Error(`Could not find "${location}" on the map`);
   }
 
-  const first = result.PostOffice[0];
-  res.json({
-    pincode,
-    city: first.District,
-    state: first.State,
-    country: first.Country,
-    areas: result.PostOffice.map((office) => office.Name),
-  });
+  const daily = "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max";
+  const data = await fetchJson(
+    `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&daily=${daily}&timezone=auto&forecast_days=7`,
+    res
+  );
+
+  const days = data.daily.time.map((date, i) => ({
+    date,
+    weather: describeWeather(data.daily.weather_code[i]),
+    max: Math.round(data.daily.temperature_2m_max[i]),
+    min: Math.round(data.daily.temperature_2m_min[i]),
+    rainChance: data.daily.precipitation_probability_max[i] ?? 0,
+  }));
+
+  res.json({ place: [place.name, place.admin1].filter(Boolean).join(", "), days });
 };
 
-// GET /api/external/currency
-const convertCurrency = async (req, res) => {
-  const amount = Number(req.query.amount || 1);
-  const from = (req.query.from || "INR").toUpperCase();
-  const to = (req.query.to || "USD").toUpperCase();
-  if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(to) || Number.isNaN(amount)) {
+const PALETTE_MODES = ["monochrome", "analogic", "complement", "analogic-complement", "triad", "quad"];
+
+// GET /api/external/palette
+const getColorPalette = async (req, res) => {
+  const hex = String(req.query.hex || "").replace("#", "");
+  const mode = req.query.mode || "analogic";
+  if (!/^[0-9a-fA-F]{6}$/.test(hex)) {
     res.status(400);
-    throw new Error("Use a numeric amount and 3-letter currency codes");
+    throw new Error("Pick a valid colour");
+  }
+  if (!PALETTE_MODES.includes(mode)) {
+    res.status(400);
+    throw new Error("Unknown palette type");
   }
 
-  const data = await fetchJson(`https://api.frankfurter.dev/v1/latest?base=${from}&symbols=${to}`, res);
-  const rate = data.rates?.[to];
-  if (!rate) {
-    res.status(404);
-    throw new Error(`No rate available for ${from} to ${to}`);
+  const data = await fetchJson(`https://www.thecolorapi.com/scheme?hex=${hex}&mode=${mode}&count=5&format=json`, res);
+  if (!Array.isArray(data.colors) || data.colors.length === 0) {
+    res.status(502);
+    throw new Error("Colour service returned no colours");
   }
-  res.json({ from, to, amount, rate, converted: Math.round(amount * rate * 100) / 100, date: data.date });
+
+  res.json({ colors: data.colors.map((c) => ({ hex: c.hex.value, name: c.name.value })) });
 };
 
-module.exports = { lookupPincode, convertCurrency };
+module.exports = { getSiteWeather, getColorPalette };

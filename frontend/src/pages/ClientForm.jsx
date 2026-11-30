@@ -8,7 +8,6 @@ export default function ClientForm() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", street: "", pincode: "", city: "", state: "" });
   const [loading, setLoading] = useState(Boolean(id));
   const [error, setError] = useState("");
-  const [pincodeHint, setPincodeHint] = useState("");
 
   useEffect(() => {
     if (!id) return;
@@ -32,21 +31,6 @@ export default function ClientForm() {
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
-  }
-
-  async function handlePincode(e) {
-    const pincode = e.target.value;
-    setForm({ ...form, pincode });
-    setPincodeHint("");
-    if (!/^\d{6}$/.test(pincode)) return;
-    setPincodeHint("Looking up pincode...");
-    try {
-      const res = await api("/external/pincode/" + pincode);
-      setForm((old) => ({ ...old, city: res.city, state: res.state }));
-      setPincodeHint("Found: " + res.areas.slice(0, 3).join(", "));
-    } catch {
-      setPincodeHint("Pincode not found - please fill city and state manually");
-    }
   }
 
   async function handleSubmit(e) {
@@ -103,8 +87,7 @@ export default function ClientForm() {
             </div>
             <div>
               <label className="label">Pincode</label>
-              <input className="input" name="pincode" inputMode="numeric" maxLength="6" value={form.pincode} onChange={handlePincode} />
-              {pincodeHint && <p className="hint">{pincodeHint}</p>}
+              <input className="input" name="pincode" inputMode="numeric" maxLength="6" value={form.pincode} onChange={handleChange} />
             </div>
             <div>
               <label className="label">City</label>

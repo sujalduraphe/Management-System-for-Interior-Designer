@@ -86,6 +86,13 @@ const projectSchema = new mongoose.Schema(
       },
     },
     milestones: [milestoneSchema],
+    palette: [
+      {
+        hex: { type: String, trim: true },
+        name: { type: String, trim: true },
+        _id: false,
+      },
+    ],
     gallery: [fileSchema],
     documents: [fileSchema],
     createdBy: {

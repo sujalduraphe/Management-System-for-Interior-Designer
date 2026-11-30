@@ -1,5 +1,5 @@
 const express = require("express");
-const { lookupPincode, convertCurrency } = require("../controllers/external.controller");
+const { getSiteWeather, getColorPalette } = require("../controllers/external.controller");
 const { protect } = require("../middleware/auth.middleware");
 
 // External routes
@@ -7,7 +7,7 @@ const router = express.Router();
 
 router.use(protect);
 
-router.get("/pincode/:pincode", lookupPincode);
-router.get("/currency", convertCurrency);
+router.get("/weather", getSiteWeather);
+router.get("/palette", getColorPalette);
 
 module.exports = router;
