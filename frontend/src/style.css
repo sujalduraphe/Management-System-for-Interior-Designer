@@ -311,16 +311,3 @@ details.accordion .accordion-body { padding: 16px 20px; border-top: 1px solid va
 .chip { padding: 4px 10px; font-size: 12px; background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 999px; color: var(--gray-700); }
 .chart { margin-top: 8px; }
 .chart .recharts-default-tooltip { border-radius: 6px; border-color: var(--gray-200) !important; }
-
-/* Weather and palette */
-.weather-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
-.weather-day { padding: 10px 8px; text-align: center; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 6px; }
-.weather-day.wet { background: #eff6ff; border-color: #bfdbfe; }
-.weather-day > p + p { margin-top: 2px; }
-.color-input { width: 56px; height: 38px; padding: 2px; border: 1px solid var(--gray-300); border-radius: 6px; background: #fff; cursor: pointer; }
-.palette { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.swatch-color { height: 72px; border-radius: 6px; border: 1px solid var(--gray-200); margin-bottom: 6px; }
-@media (max-width: 767px) {
-  .weather-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .palette { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}

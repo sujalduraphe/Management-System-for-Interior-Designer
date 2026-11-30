@@ -24,7 +24,6 @@ const PROJECT_FIELDS = [
   "startDate",
   "endDate",
   "milestones",
-  "palette",
 ];
 
 const PROJECT_POPULATE = [

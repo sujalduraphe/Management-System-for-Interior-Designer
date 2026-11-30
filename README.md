@@ -17,22 +17,19 @@ Web Technology project, MCA.
 - Login and registration
 - Dashboard with counts, charts (quotation value by month, projects by status, budget vs spent) and tasks due this week
 - Clients: add, edit, delete, search
-- Projects: rooms, milestones, budget, status filter
-- Project page with tabs: overview, tasks, gallery and documents, quotations
+- Projects: rooms, milestones, budget
+- Project page with tabs: overview, tasks, expenses, gallery and documents
 - Photo and document upload to Cloudinary, with download and delete
 - Tasks: add, edit, mark done, search
-- Project expenses: category, vendor, paid status, budget usage bar
+- Project expenses: category, vendor, paid status, budget usage
 - Activity log of every add, edit and delete
 - Quotations: line items, discount, GST, PDF download
-- Project overview: site weather forecast and a saved colour palette
 - Team: add, edit and delete user logins
 
 ## External APIs
 
 | API | Use |
 |---|---|
-| Open-Meteo API | 7-day weather forecast for the project site |
-| The Color API | Generates a colour palette for a project from a base colour |
 | Cloudinary API | Stores project photos and documents |
 
 ## Setup
@@ -124,7 +121,6 @@ frontend/
 | `/api/expenses` | Expenses CRUD |
 | `/api/quotations` | Quotations CRUD, PDF |
 | `/api/users` | User accounts |
-| `/api/external` | Site weather, colour palette |
 | `/api/dashboard` | Dashboard counts and chart data |
 | `/api/activity` | Activity log |
 

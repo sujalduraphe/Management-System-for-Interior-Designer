@@ -6,8 +6,6 @@ import ProjectTasks from "./ProjectTasks";
 import ProjectGallery from "./ProjectGallery";
 import ProjectExpenses from "./ProjectExpenses";
 import BudgetBar from "../components/BudgetBar";
-import SiteWeather from "../components/SiteWeather";
-import ColorPalette from "../components/ColorPalette";
 
 const TABS = [
   { key: "overview", label: "Overview" },
@@ -112,10 +110,6 @@ export default function ProjectDetail() {
             <h2>Budget usage</h2>
             <BudgetBar budget={project.budget} spent={summary.expenses.total} />
           </div>
-
-          <SiteWeather location={project.location} />
-
-          <ColorPalette project={project} onSaved={loadProject} />
 
           <div className="card">
             <h2>Milestones</h2>
