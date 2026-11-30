@@ -3,23 +3,13 @@ import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { api, getToken, logout, saveUser } from "../api";
 
 const MENU = [
-  { heading: "", links: [{ to: "/dashboard", label: "Dashboard" }] },
-  {
-    heading: "Studio",
-    links: [
-      { to: "/clients", label: "Clients" },
-      { to: "/projects", label: "Projects" },
-      { to: "/tasks", label: "Tasks" },
-    ],
-  },
-  { heading: "Finance", links: [{ to: "/quotations", label: "Quotations" }] },
-  {
-    heading: "Admin",
-    links: [
-      { to: "/activity", label: "Activity log" },
-      { to: "/users", label: "Team" },
-    ],
-  },
+  { to: "/dashboard", label: "Dashboard" },
+  { to: "/clients", label: "Clients" },
+  { to: "/projects", label: "Projects" },
+  { to: "/tasks", label: "Tasks" },
+  { to: "/quotations", label: "Quotations" },
+  { to: "/activity", label: "Activity log" },
+  { to: "/users", label: "Team" },
 ];
 
 export default function Layout() {
@@ -65,23 +55,16 @@ export default function Layout() {
           <span>Management System</span>
         </Link>
         <nav>
-          {MENU.map((group) => {
-            return (
-              <div className="nav-group" key={group.heading || "main"}>
-                {group.heading && <p className="eyebrow">{group.heading}</p>}
-                {group.links.map((link) => (
-                  <NavLink
-                    key={link.to}
-                    to={link.to}
-                    onClick={() => setMenuOpen(false)}
-                    className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
-                  >
-                    {link.label}
-                  </NavLink>
-                ))}
-              </div>
-            );
-          })}
+          {MENU.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              onClick={() => setMenuOpen(false)}
+              className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+            >
+              {link.label}
+            </NavLink>
+          ))}
         </nav>
       </aside>
       <div className="sidebar-backdrop" onClick={() => setMenuOpen(false)}></div>
