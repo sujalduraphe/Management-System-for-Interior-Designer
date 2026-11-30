@@ -3,7 +3,7 @@ const Project = require("../models/project.model");
 const { pick, findAll, searchFilter } = require("../utils/queryHelpers");
 const { logActivity } = require("../services/activity.service");
 
-const CLIENT_FIELDS = ["name", "email", "phone", "address", "notes"];
+const CLIENT_FIELDS = ["name", "email", "phone", "address"];
 
 // GET /api/clients
 const getClients = async (req, res) => {

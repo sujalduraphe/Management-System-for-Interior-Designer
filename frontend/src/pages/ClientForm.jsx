@@ -5,7 +5,7 @@ import { api, toast } from "../api";
 export default function ClientForm() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: "", phone: "", email: "", street: "", pincode: "", city: "", state: "", notes: "" });
+  const [form, setForm] = useState({ name: "", phone: "", email: "", street: "", pincode: "", city: "", state: "" });
   const [loading, setLoading] = useState(Boolean(id));
   const [error, setError] = useState("");
   const [pincodeHint, setPincodeHint] = useState("");
@@ -24,7 +24,6 @@ export default function ClientForm() {
           pincode: a.pincode || "",
           city: a.city || "",
           state: a.state || "",
-          notes: c.notes || "",
         });
         setLoading(false);
       })
@@ -58,7 +57,6 @@ export default function ClientForm() {
       phone: form.phone,
       email: form.email,
       address: { street: form.street, pincode: form.pincode, city: form.city, state: form.state },
-      notes: form.notes,
     };
     try {
       const res = id ? await api("/clients/" + id, "PUT", payload) : await api("/clients", "POST", payload);
@@ -119,11 +117,6 @@ export default function ClientForm() {
               <label className="label">State</label>
               <input className="input" name="state" value={form.state} onChange={handleChange} />
             </div>
-          </div>
-
-          <div>
-            <label className="label">Notes</label>
-            <textarea className="input" name="notes" rows="3" value={form.notes} onChange={handleChange}></textarea>
           </div>
 
           <div className="row">

@@ -56,7 +56,6 @@ export default function ClientDetail() {
           <p>Phone: {client.phone}</p>
           <p>Email: {client.email || "-"}</p>
           <p>Address: {address || "-"}</p>
-          {client.notes && <p className="mt-2 muted">{client.notes}</p>}
         </div>
 
         <div className="card span-2">

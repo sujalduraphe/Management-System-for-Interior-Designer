@@ -3,11 +3,10 @@ const Project = require("../models/project.model");
 const { pick, findAll, searchFilter, ensureRefExists } = require("../utils/queryHelpers");
 const { logActivity } = require("../services/activity.service");
 
-const TASK_FIELDS = ["project", "title", "description", "assignedTo", "status", "priority", "dueDate"];
+const TASK_FIELDS = ["project", "title", "description", "status", "priority", "dueDate"];
 
 const TASK_POPULATE = [
   { path: "project", select: "title status" },
-  { path: "assignedTo", select: "name email" },
 ];
 
 // GET /api/tasks

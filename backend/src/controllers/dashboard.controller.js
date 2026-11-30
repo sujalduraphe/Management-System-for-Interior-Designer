@@ -70,7 +70,7 @@ const getDashboard = async (req, res) => {
       Task.find({ status: { $ne: "done" }, dueDate: { $lte: nextWeek } })
         .sort("dueDate")
         .limit(6)
-        .populate([{ path: "project", select: "title" }, { path: "assignedTo", select: "name" }]),
+        .populate({ path: "project", select: "title" }),
       ActivityLog.find().sort("-createdAt").limit(10).populate({ path: "user", select: "name" }),
     ]);
   const charts = await getChartData();

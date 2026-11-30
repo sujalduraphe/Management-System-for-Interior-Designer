@@ -33,7 +33,6 @@ const seed = async () => {
       email: "mehta@client.com",
       phone: "9867012345",
       address: { street: "Flat 1202, Lodha Splendora, Ghodbunder Road", city: "Thane", state: "Maharashtra", pincode: "400615" },
-      notes: "Family of four, wants warm wood tones and plenty of storage.",
       ...by,
     },
     {
@@ -41,7 +40,6 @@ const seed = async () => {
       email: "karan.shah@gmail.com",
       phone: "9820456712",
       address: { street: "12, Gulmohar Road, JVPD Scheme, Juhu", city: "Mumbai", state: "Maharashtra", pincode: "400049" },
-      notes: "Only the living and dining area for now.",
       ...by,
     },
     {
@@ -49,7 +47,6 @@ const seed = async () => {
       email: "lakshmi.iyer@gmail.com",
       phone: "9833218840",
       address: { street: "Shop 4, Glen Heights, Hiranandani Gardens, Powai", city: "Mumbai", state: "Maharashtra", pincode: "400076" },
-      notes: "Dental clinic. Needs to be ready before the clinic opening date.",
       ...by,
     },
   ]);
@@ -124,9 +121,9 @@ const seed = async () => {
   });
 
   await Task.create([
-    { project: mehtaHome._id, title: "Finalise kitchen laminate colour with client", assignedTo: rohan._id, status: "in_progress", priority: "high", dueDate: daysFromNow(2), ...by },
-    { project: shahHome._id, title: "Prepare 3D views of the TV wall", assignedTo: admin._id, status: "todo", priority: "medium", dueDate: daysFromNow(4), ...by },
-    { project: clinic._id, title: "Final site inspection", assignedTo: rohan._id, status: "done", priority: "medium", dueDate: daysFromNow(-26), ...by },
+    { project: mehtaHome._id, title: "Finalise kitchen laminate colour with client", status: "in_progress", priority: "high", dueDate: daysFromNow(2), ...by },
+    { project: shahHome._id, title: "Prepare 3D views of the TV wall", status: "todo", priority: "medium", dueDate: daysFromNow(4), ...by },
+    { project: clinic._id, title: "Final site inspection", status: "done", priority: "medium", dueDate: daysFromNow(-26), ...by },
   ]);
 
   await Expense.create([

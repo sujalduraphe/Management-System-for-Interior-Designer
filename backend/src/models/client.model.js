@@ -24,10 +24,6 @@ const clientSchema = new mongoose.Schema(
       state: { type: String, trim: true },
       pincode: { type: String, trim: true },
     },
-    notes: {
-      type: String,
-      trim: true,
-    },
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

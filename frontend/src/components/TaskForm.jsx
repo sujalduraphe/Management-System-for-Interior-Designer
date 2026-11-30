@@ -6,18 +6,15 @@ export default function TaskForm({ task, projectId, onClose, onSaved }) {
   const [form, setForm] = useState({
     title: task ? task.title : "",
     project: task && task.project ? task.project._id || task.project : "",
-    assignedTo: task && task.assignedTo ? task.assignedTo._id || task.assignedTo : "",
     status: task ? task.status : "todo",
     priority: task ? task.priority : "medium",
     dueDate: task ? toDateInput(task.dueDate) : "",
     description: task ? task.description || "" : "",
   });
-  const [team, setTeam] = useState([]);
   const [projects, setProjects] = useState([]);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api("/users/team").then((res) => setTeam(res.data)).catch((err) => setError(err.message));
     if (!projectId) {
       api("/projects" + query({ sort: "-createdAt" })).then((res) => setProjects(res.data)).catch((err) => setError(err.message));
     }
@@ -34,7 +31,6 @@ export default function TaskForm({ task, projectId, onClose, onSaved }) {
     const payload = {
       ...form,
       project: projectId || form.project,
-      assignedTo: form.assignedTo || empty,
       dueDate: form.dueDate || empty,
     };
     try {
@@ -66,13 +62,6 @@ export default function TaskForm({ task, projectId, onClose, onSaved }) {
           </div>
         )}
         <div className="grid-form">
-          <div>
-            <label className="label">Assigned to</label>
-            <select className="input" name="assignedTo" value={form.assignedTo} onChange={handleChange}>
-              <option value="">Unassigned</option>
-              {team.map((u) => <option key={u._id} value={u._id}>{u.name}</option>)}
-            </select>
-          </div>
           <div>
             <label className="label">Due date</label>
             <input className="input" type="date" name="dueDate" value={form.dueDate} onChange={handleChange} />

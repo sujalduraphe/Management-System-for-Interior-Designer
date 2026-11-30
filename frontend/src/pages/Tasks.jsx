@@ -57,7 +57,7 @@ export default function Tasks() {
         <div className="card flush">
           <table className="table">
             <thead>
-              <tr><th>Done</th><th>Task</th><th>Project</th><th>Assigned to</th><th>Priority</th><th>Status</th><th>Due</th><th></th></tr>
+              <tr><th>Done</th><th>Task</th><th>Project</th><th>Priority</th><th>Status</th><th>Due</th><th></th></tr>
             </thead>
             <tbody>
               {shown.map((task) => (
@@ -65,7 +65,6 @@ export default function Tasks() {
                   <td><input type="checkbox" checked={task.status === "done"} onChange={() => toggleDone(task)} /></td>
                   <td>{task.title}</td>
                   <td><Link to={"/projects/" + task.project?._id + "?tab=tasks"} className="link">{task.project?.title}</Link></td>
-                  <td>{task.assignedTo?.name || "-"}</td>
                   <td><Badge value={task.priority} /></td>
                   <td><Badge value={task.status} /></td>
                   <td className={isOverdue(task) ? "text-red" : ""}>{formatDate(task.dueDate)}</td>

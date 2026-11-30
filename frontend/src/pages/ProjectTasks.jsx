@@ -55,13 +55,12 @@ export default function ProjectTasks({ projectId, onChange }) {
         <div className="card flush">
           <table className="table">
             <thead>
-              <tr><th>Task</th><th>Assigned to</th><th>Priority</th><th>Due</th><th>Status</th><th></th></tr>
+              <tr><th>Task</th><th>Priority</th><th>Due</th><th>Status</th><th></th></tr>
             </thead>
             <tbody>
               {tasks.map((task) => (
                 <tr key={task._id}>
                   <td>{task.title}</td>
-                  <td>{task.assignedTo?.name || "-"}</td>
                   <td><Badge value={task.priority} /></td>
                   <td className={isOverdue(task) ? "text-red" : ""}>{formatDate(task.dueDate)}</td>
                   <td>

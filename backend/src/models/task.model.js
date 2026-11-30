@@ -16,10 +16,6 @@ const taskSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
-    assignedTo: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-    },
     status: {
       type: String,
       enum: ["todo", "in_progress", "done"],
