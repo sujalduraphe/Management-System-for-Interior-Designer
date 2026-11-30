@@ -36,12 +36,11 @@ export default function Quotations() {
         <div className="card flush">
           <table className="table">
             <thead>
-              <tr><th>Number</th><th>Title</th><th>Client</th><th>Date</th><th className="text-right">Total</th><th>Status</th></tr>
+              <tr><th>Title</th><th>Client</th><th>Date</th><th className="text-right">Total</th><th>Status</th></tr>
             </thead>
             <tbody>
               {quotes.map((q) => (
                 <tr key={q._id}>
-                  <td className="nowrap">{q.quoteNumber}</td>
                   <td><Link to={"/quotations/" + q._id} className="link">{q.title}</Link></td>
                   <td>{q.client?.name}</td>
                   <td>{formatDate(q.issueDate)}</td>

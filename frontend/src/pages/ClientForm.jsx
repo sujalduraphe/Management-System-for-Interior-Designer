@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { api, toast } from "../api";
 
 export default function ClientForm() {
@@ -71,9 +71,6 @@ export default function ClientForm() {
 
   return (
     <div className="narrow">
-      <nav className="breadcrumbs">
-        <Link to="/clients">Clients</Link><span className="sep">/</span><span className="current">{heading}</span>
-      </nav>
       <h1 className="mb-4">{heading}</h1>
 
       {loading && !error && <p className="loading">Loading...</p>}

@@ -8,8 +8,6 @@ const Task = require("../src/models/task.model");
 const Quotation = require("../src/models/quotation.model");
 const ActivityLog = require("../src/models/activityLog.model");
 const Expense = require("../src/models/expense.model");
-const Counter = require("../src/models/counter.model");
-const generateNumber = require("../src/utils/generateNumber");
 
 const daysFromNow = (days) => {
   const date = new Date();
@@ -21,7 +19,8 @@ const daysFromNow = (days) => {
 const seed = async () => {
   await mongoose.connect(process.env.MONGO_URI);
   console.log(`Connected to ${mongoose.connection.name}. Clearing old data...`);
-  await Promise.all([User, Client, Project, Task, Quotation, ActivityLog, Counter, Expense].map((Model) => Model.deleteMany({})));
+  await mongoose.connection.dropDatabase();
+  await Promise.all([User, Client, Project, Task, Quotation, ActivityLog, Expense].map((Model) => Model.syncIndexes()));
 
   const admin = await User.create({ name: "Ananya Kapoor", email: "admin@studio.com", password: "admin123", designation: "Principal Designer", phone: "9820012345" });
   const rohan = await User.create({ name: "Rohan Desai", email: "rohan@studio.com", password: "designer123", designation: "Interior Designer", phone: "9820067890" });
@@ -137,7 +136,6 @@ const seed = async () => {
 
   const createQuote = async (data) => {
     const quotation = new Quotation({ ...data, ...by });
-    quotation.quoteNumber = await generateNumber("QT");
     return quotation.save();
   };
   const item = (description, room, quantity, unit, rate) => ({ description, room, quantity, unit, rate });
@@ -184,7 +182,7 @@ const seed = async () => {
   });
 
   await ActivityLog.create([
-    { user: rohan._id, action: "created", entity: "Quotation", entityId: mehtaQuote._id, message: `Rohan Desai created quotation "${mehtaQuote.quoteNumber}"`, createdAt: daysFromNow(-25) },
+    { user: rohan._id, action: "created", entity: "Quotation", entityId: mehtaQuote._id, message: `Rohan Desai created quotation "${mehtaQuote.title}"`, createdAt: daysFromNow(-25) },
     { user: admin._id, action: "added", entity: "Client", entityId: shah._id, message: 'Ananya Kapoor added client "Karan Shah"', createdAt: daysFromNow(-12) },
     { user: admin._id, action: "created", entity: "Project", entityId: shahHome._id, message: 'Ananya Kapoor created project "Shah residence living room, Juhu"', createdAt: daysFromNow(-10) },
   ]);

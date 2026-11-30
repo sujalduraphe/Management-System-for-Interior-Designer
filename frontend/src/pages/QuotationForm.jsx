@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { api, formatMoney, labelize, query, QUOTATION_STATUSES, toast, toDateInput, UNITS } from "../api";
 
 const EMPTY_ITEM = { description: "", room: "", quantity: 1, unit: "piece", rate: 0 };
@@ -85,9 +85,6 @@ export default function QuotationForm() {
 
   return (
     <>
-      <nav className="breadcrumbs">
-        <Link to="/quotations">Quotations</Link><span className="sep">/</span><span className="current">{heading}</span>
-      </nav>
       <h1 className="mb-4">{heading}</h1>
 
       {loading && !error && <p className="loading">Loading...</p>}

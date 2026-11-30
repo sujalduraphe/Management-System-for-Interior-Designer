@@ -1,7 +1,6 @@
 const Quotation = require("../models/quotation.model");
 const Project = require("../models/project.model");
 const Client = require("../models/client.model");
-const generateNumber = require("../utils/generateNumber");
 const { pick, findAll, searchFilter, ensureRefExists } = require("../utils/queryHelpers");
 const { cleanItems, quotationPdf } = require("../utils/billingHelpers");
 const { sendPdf } = require("../services/pdf.service");
@@ -42,7 +41,7 @@ const readBody = (req) => {
 // GET /api/quotations
 const getQuotations = async (req, res) => {
   const filter = {
-    ...searchFilter(req.query.search, ["title", "quoteNumber"]),
+    ...searchFilter(req.query.search, ["title"]),
     ...(req.query.project && { project: req.query.project }),
   };
   const result = await findAll(Quotation, filter, req.query, QUOTATION_POPULATE);
@@ -73,10 +72,9 @@ const createQuotation = async (req, res) => {
 
   const quotation = new Quotation({ ...body, createdBy: req.user._id });
   await quotation.validate();
-  quotation.quoteNumber = await generateNumber("QT");
   await quotation.save();
   await quotation.populate(QUOTATION_POPULATE);
-  logActivity(req, "created", "Quotation", quotation, quotation.quoteNumber);
+  logActivity(req, "created", "Quotation", quotation, quotation.title);
   res.status(201).json({ message: "Quotation created successfully", data: quotation });
 };
 
@@ -97,7 +95,7 @@ const updateQuotation = async (req, res) => {
 const deleteQuotation = async (req, res) => {
   const quotation = await findQuotationOr404(req.params.id, res);
   await quotation.deleteOne();
-  logActivity(req, "deleted", "Quotation", quotation, quotation.quoteNumber);
+  logActivity(req, "deleted", "Quotation", quotation, quotation.title);
   res.json({ message: "Quotation deleted successfully" });
 };
 
@@ -105,7 +103,7 @@ const deleteQuotation = async (req, res) => {
 const downloadQuotationPdf = async (req, res) => {
   const quotation = await findQuotationOr404(req.params.id, res);
   await quotation.populate(QUOTATION_POPULATE);
-  sendPdf(res, await quotationPdf(quotation), `${quotation.quoteNumber}.pdf`);
+  sendPdf(res, await quotationPdf(quotation), `${quotation.title.replace(/[^\w\- ]+/g, "")}.pdf`);
 };
 
 // POST /api/quotations/:id/duplicate
@@ -123,9 +121,8 @@ const duplicateQuotation = async (req, res) => {
     })),
     createdBy: req.user._id,
   });
-  copy.quoteNumber = await generateNumber("QT");
   await copy.save();
-  res.status(201).json({ message: `Created ${copy.quoteNumber}`, data: copy });
+  res.status(201).json({ message: `Created "${copy.title}"`, data: copy });
 };
 
 module.exports = {

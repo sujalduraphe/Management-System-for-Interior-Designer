@@ -3,10 +3,6 @@ const { lineItemSchema, applyTotals, totalsFields } = require("./schemas/lineIte
 
 const quotationSchema = new mongoose.Schema(
   {
-    quoteNumber: {
-      type: String,
-      unique: true,
-    },
     title: {
       type: String,
       required: [true, "Quotation title is required"],

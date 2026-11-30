@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { api, DESIGN_STYLES, formatMoney, labelize, PROJECT_STATUSES, PROPERTY_TYPES, query, ROOM_SUGGESTIONS, toast, toDateInput } from "../api";
 
 const EMPTY_FORM = {
@@ -20,10 +20,9 @@ const EMPTY_FORM = {
 
 export default function ProjectForm() {
   const { id } = useParams();
-  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({ ...EMPTY_FORM, client: searchParams.get("client") || "" });
+  const [form, setForm] = useState(EMPTY_FORM);
   const [rooms, setRooms] = useState([]);
   const [roomInput, setRoomInput] = useState("");
   const [milestones, setMilestones] = useState([]);
@@ -139,9 +138,6 @@ export default function ProjectForm() {
 
   return (
     <div className="medium">
-      <nav className="breadcrumbs">
-        <Link to="/projects">Projects</Link><span className="sep">/</span><span className="current">{heading}</span>
-      </nav>
       <h1 className="mb-4">{heading}</h1>
 
       {loading && !error && <p className="loading">Loading...</p>}

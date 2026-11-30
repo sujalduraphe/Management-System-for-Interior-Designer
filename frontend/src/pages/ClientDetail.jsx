@@ -34,9 +34,6 @@ export default function ClientDetail() {
 
   return (
     <div className="stack-lg">
-      <nav className="breadcrumbs">
-        <Link to="/clients">Clients</Link><span className="sep">/</span><span className="current">{client.name}</span>
-      </nav>
 
       <div className="page-header">
         <div>
@@ -44,7 +41,6 @@ export default function ClientDetail() {
           <p className="subtitle">Client since {formatDate(client.createdAt)}</p>
         </div>
         <div className="actions">
-          <Link to={"/projects/new?client=" + id} className="btn btn-primary">+ New project</Link>
           <Link to={"/clients/" + id + "/edit"} className="btn btn-secondary">Edit</Link>
           <button type="button" className="btn btn-danger" onClick={handleDelete}>Delete</button>
         </div>

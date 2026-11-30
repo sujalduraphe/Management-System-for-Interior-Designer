@@ -26,7 +26,7 @@ const addressLines = (party) => {
 const quotationPdf = (quotation) =>
   buildDocumentPdf({
     title: "QUOTATION",
-    number: quotation.quoteNumber,
+    number: quotation.title,
     meta: [
       ["Date", formatDate(quotation.issueDate)],
       ["Project", quotation.project?.title || "-"],

@@ -68,7 +68,6 @@ const buildProjectSummary = async (project) => {
 // GET /api/projects
 const getProjects = async (req, res) => {
   const filter = searchFilter(req.query.search, ["title", "location", "description"]);
-  if (req.query.status) filter.status = req.query.status;
   const result = await findAll(Project, filter, req.query, PROJECT_POPULATE);
   res.json(result);
 };

@@ -28,8 +28,7 @@ export default function ProjectQuotations({ projectId }) {
             <tbody>
               {quotes.map((q) => (
                 <tr key={q._id}>
-                  <td><Link to={"/quotations/" + q._id} className="link">{q.quoteNumber}</Link></td>
-                  <td>{q.title}</td>
+                  <td><Link to={"/quotations/" + q._id} className="link">{q.title}</Link></td>
                   <td>{formatDate(q.issueDate)}</td>
                   <td className="text-right">{formatMoney(q.total)}</td>
                   <td><Badge value={q.status} /></td>

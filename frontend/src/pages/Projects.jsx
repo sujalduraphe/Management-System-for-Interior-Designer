@@ -1,22 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, formatDate, formatMoney, labelize, PROJECT_STATUSES, query } from "../api";
+import { api, formatDate, formatMoney, labelize, query } from "../api";
 import Badge from "../components/Badge";
 
 export default function Projects() {
   const [projects, setProjects] = useState(null);
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      api("/projects" + query({ search, status }))
+      api("/projects" + query({ search }))
         .then((res) => setProjects(res.data))
         .catch((err) => setError(err.message));
     }, 400);
     return () => clearTimeout(timer);
-  }, [search, status]);
+  }, [search]);
 
   return (
     <>
@@ -27,12 +26,8 @@ export default function Projects() {
         </div>
       </div>
 
-      <div className="row mb-4">
+      <div className="mb-4">
         <input type="search" className="input search-box" placeholder="Search title or location..." value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select className="input w-auto" value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="">All statuses</option>
-          {PROJECT_STATUSES.map((s) => <option key={s} value={s}>{labelize(s)}</option>)}
-        </select>
       </div>
 
       {error && <p className="alert-error">{error}</p>}

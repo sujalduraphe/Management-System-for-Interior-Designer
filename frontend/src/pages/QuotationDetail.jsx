@@ -74,18 +74,15 @@ export default function QuotationDetail() {
 
   return (
     <div className="stack-lg">
-      <nav className="breadcrumbs">
-        <Link to="/quotations">Quotations</Link><span className="sep">/</span><span className="current">{quote.quoteNumber}</span>
-      </nav>
 
       <div className="page-header">
         <div>
-          <h1>{quote.quoteNumber} - {quote.title}</h1>
+          <h1>{quote.title}</h1>
           <p className="subtitle">{quote.client?.name}, {quote.project?.title}</p>
         </div>
         <div className="actions">
           <Badge value={quote.status} />
-          <button type="button" className="btn btn-secondary" onClick={() => downloadFile("/quotations/" + id + "/pdf", quote.quoteNumber + ".pdf")}>Download PDF</button>
+          <button type="button" className="btn btn-secondary" onClick={() => downloadFile("/quotations/" + id + "/pdf", quote.title + ".pdf")}>Download PDF</button>
           <Link to={"/quotations/" + id + "/edit"} className="btn btn-secondary">Edit</Link>
           <button type="button" className="btn btn-secondary" onClick={handleDuplicate}>Duplicate</button>
         </div>
