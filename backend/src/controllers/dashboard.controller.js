@@ -91,8 +91,7 @@ const getDashboard = async (req, res) => {
 
 // GET /api/activity
 const getActivity = async (req, res) => {
-  const filter = req.query.entity ? { entity: req.query.entity } : {};
-  const data = await ActivityLog.find(filter).sort("-createdAt").limit(200).populate("user", "name");
+  const data = await ActivityLog.find().sort("-createdAt").limit(200).populate("user", "name");
   res.json({ data });
 };
 

@@ -1,21 +1,17 @@
 import { useEffect, useState } from "react";
-import { api, formatDateTime, query } from "../api";
+import { api, formatDateTime } from "../api";
 import Badge from "../components/Badge";
-
-const ENTITIES = ["Client", "Project", "Task", "Quotation", "Expense", "User"];
 
 export default function Activity() {
   const [logs, setLogs] = useState(null);
-  const [entity, setEntity] = useState("");
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setLogs(null);
-    api("/activity" + query({ entity }))
+    api("/activity")
       .then((res) => setLogs(res.data))
       .catch((err) => setError(err.message));
-  }, [entity]);
+  }, []);
 
   const shown = logs ? logs.filter((log) => (log.message || "").toLowerCase().includes(search.toLowerCase())) : [];
 
@@ -28,12 +24,8 @@ export default function Activity() {
         </div>
       </div>
 
-      <div className="row mb-3">
+      <div className="mb-3">
         <input type="search" className="input search-box" placeholder="Search activity..." value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select className="input w-auto" value={entity} onChange={(e) => setEntity(e.target.value)}>
-          <option value="">All records</option>
-          {ENTITIES.map((e) => <option key={e} value={e}>{e}</option>)}
-        </select>
       </div>
 
       {error && <p className="alert-error">{error}</p>}
