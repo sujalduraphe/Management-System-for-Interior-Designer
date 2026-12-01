@@ -96,12 +96,11 @@ a { color: inherit; text-decoration: none; }
 /* Login and register */
 .auth-page {
   min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
-  background: linear-gradient(135deg, var(--gray-900) 0%, #2b2623 55%, var(--brand-700) 100%);
+  background: #fff;
 }
-.auth-card { width: 100%; max-width: 400px; padding: 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .25); border: 0; }
+.auth-card { width: 100%; max-width: 400px; padding: 32px; box-shadow: 0 10px 30px rgba(0, 0, 0, .08); border: 1px solid var(--gray-200); }
 .auth-card .eyebrow { margin-bottom: 8px; color: var(--brand-600); text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
 .auth-card h1 { margin-bottom: 24px; font-size: 24px; }
-.auth-page > .text-center h1 { color: #fff; }
 
 /* Common */
 .card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
