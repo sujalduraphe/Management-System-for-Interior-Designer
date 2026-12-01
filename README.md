@@ -1,132 +1,36 @@
 # Interior Desk
 
-Management system for an interior design studio. The studio team manages clients, projects, tasks, expenses and quotations.
+Interior designer studio management system built with React, Express, MongoDB Atlas and Cloudinary.
 
-Web Technology project, MCA.
+## Minimum requirements and what is completed
 
-## Tech stack
+| # | Requirement | Status | Where it is done |
+|---|---|---|---|
+| 1 | Real database | Done | MongoDB Atlas with Mongoose. 7 collections: users, clients, projects, tasks, expenses, quotations, activity logs |
+| 2 | Full CRUD | Done | Create, read, update and delete for clients, projects, tasks, expenses, quotations and team members |
+| 3 | Menu navigation | Done | Sidebar menu: Dashboard, Clients, Projects, Tasks, Quotations, Activity log, Team |
+| 4 | Local JS file handling | Done | Image preview before upload with FileReader, PDF and document downloads with Blob |
+| 5 | Cloud file handling | Done | Project photos and documents are uploaded to Cloudinary, viewed, downloaded and deleted |
+| 6 | 20+ UI controls | Done | Text, email, phone, password, number, date, search, file, select, radio, checkbox and textarea inputs, room tag input, client search dropdown, item table, buttons, tabs, modals, toasts, status badges, charts |
+| 7 | 3+ navigation levels | Done | Projects > Project page > Tasks / Expenses / Gallery tabs, and Clients > Client > Project |
+| 8 | Functional project | Done | All pages and forms tested end to end through the UI |
+| 9 | External APIs | Done | Cloudinary (file storage API) and MongoDB Atlas (cloud database) |
+| 10 | Error handling | Done | Schema validation, central error middleware, duplicate and invalid id checks, upload size and type limits, 404 page, login expiry, error messages on every page |
 
-- Frontend: React (Vite), React Router
-- Backend: Node.js, Express
-- Database: MongoDB Atlas (Mongoose)
-- File storage: Cloudinary
-- Other: JWT authentication, pdfkit for quotation PDFs, Recharts for charts
+## Features completed
 
-## Features
-
-- Login and registration
-- Dashboard with counts, charts (quotation value by month, projects by status, budget vs spent) and tasks due this week
-- Clients: add, edit, delete, search
-- Projects: rooms, milestones, budget
-- Project page with tabs: overview, tasks, expenses, gallery and documents
-- Photo and document upload to Cloudinary, with download and delete
-- Tasks: add, edit, mark done, search
-- Project expenses: category, vendor, paid status, budget usage
-- Activity log of every add, edit and delete
-- Quotations: line items, discount, GST, PDF download
-- Team: add, edit and delete user logins
-
-## External APIs
-
-| API | Use |
-|---|---|
-| Cloudinary API | Stores project photos and documents |
-
-## Setup
-
-Requires Node.js 20.19 or newer.
-
-### Backend
-
-```
-cd backend
-npm install
-cp .env.example .env
-npm run dev
-```
-
-Fill in `backend/.env`:
-
-| Variable | Description |
-|---|---|
-| `PORT` | Server port (default 5050) |
-| `MONGO_URI` | MongoDB Atlas connection string |
-| `JWT_SECRET` | Secret used to sign login tokens |
-| `JWT_EXPIRES_IN` | Login expiry (default 7d) |
-| `CLIENT_URL` | Frontend URL allowed by CORS |
-| `COMPANY_*` | Studio details shown on quotation PDFs |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Cloudinary account. If empty, files are saved in `backend/uploads` |
-
-### Frontend
-
-```
-cd frontend
-npm install
-npm run dev
-```
-
-Open http://localhost:5173. The API address can be changed with `VITE_API_URL` in `frontend/.env`.
-
-### Sample data
-
-```
-cd backend
-npm run seed
-```
-
-This deletes all existing data and loads sample records.
-
-| Email | Password |
-|---|---|
-| admin@studio.com | admin123 |
-| rohan@studio.com | designer123 |
-
-## Folder structure
-
-```
-backend/
-  server.js
-  scripts/seed.js
-  src/
-    app.js
-    config/
-    controllers/
-    middleware/
-    models/
-    routes/
-    services/
-    utils/
-  uploads/
-
-frontend/
-  index.html
-  src/
-    main.jsx
-    App.jsx
-    api.js
-    fileUtils.js
-    style.css
-    components/
-    pages/
-```
-
-## API routes
-
-| Route | Description |
-|---|---|
-| `/api/auth` | Register, login, profile, change password |
-| `/api/clients` | Clients CRUD |
-| `/api/projects` | Projects CRUD, gallery, documents |
-| `/api/tasks` | Tasks CRUD |
-| `/api/expenses` | Expenses CRUD |
-| `/api/quotations` | Quotations CRUD, PDF |
-| `/api/users` | User accounts |
-| `/api/dashboard` | Dashboard counts and chart data |
-| `/api/activity` | Activity log |
-
-## Troubleshooting
-
-- MongoDB connection timeout: add your IP address in MongoDB Atlas under Network Access.
-- Port 5050 already in use: change `PORT` in `backend/.env` and `VITE_API_URL` in `frontend/.env`.
-- "Network error" on login: the backend is not running.
-- Uploads go to `backend/uploads` instead of Cloudinary: the Cloudinary keys are missing in `backend/.env`.
+- Login and register with passwords hashed using bcrypt and JWT tokens
+- Login rate limit of 20 attempts per 15 minutes
+- Dashboard with counts, projects by status chart and budget vs spent chart
+- Clients with address, search, and project list on the client page
+- Projects with rooms, milestones, budget, dates, priority and status
+- Project page with Overview, Tasks, Expenses and Gallery tabs
+- Budget usage showing amount spent, percentage and over-budget warning
+- Tasks with status, priority, due date and overdue highlight
+- Expenses by category with paid / unpaid status
+- Gallery photos and documents stored on Cloudinary
+- Quotations with line items, discount and GST, totals calculated on the server
+- Quotation status (draft, sent, accepted, rejected) and PDF download
+- Team management and profile with change password
+- Activity log of every create, update and delete
+- Sample data with 6 clients, 6 projects and 7 quotations (`npm run seed`)
