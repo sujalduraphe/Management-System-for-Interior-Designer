@@ -1,0 +1,76 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { api, formatDate, isOverdue, query, toast } from "../api";
+import Badge from "../components/Badge";
+import TaskForm from "../components/TaskForm";
+
+export default function Tasks() {
+  const [tasks, setTasks] = useState(null);
+  const [search, setSearch] = useState("");
+  const [error, setError] = useState("");
+  const [editing, setEditing] = useState(null);
+
+  function loadTasks() {
+    api("/tasks" + query({ search, sort: "dueDate" }))
+      .then((res) => setTasks(res.data))
+      .catch((err) => setError(err.message));
+  }
+
+  useEffect(() => {
+    const timer = setTimeout(loadTasks, 400);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  async function toggleDone(task) {
+    try {
+      await api("/tasks/" + task._id, "PUT", { status: task.status === "done" ? "not_started" : "done" });
+      loadTasks();
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  }
+
+  return (
+    <>
+      <div className="page-header">
+        <h1>All tasks</h1>
+        <div className="actions">
+          <button type="button" className="btn btn-primary" onClick={() => setEditing({})}>Add task</button>
+        </div>
+      </div>
+
+      <div className="mb-3">
+        <input type="search" className="input search-box" placeholder="Search tasks..." value={search} onChange={(e) => setSearch(e.target.value)} />
+      </div>
+
+      {error && <p className="alert-error">{error}</p>}
+      {!tasks && !error && <p className="loading">Loading...</p>}
+      {tasks && tasks.length === 0 && <div className="empty"><p>No tasks found.</p></div>}
+
+      {tasks && tasks.length > 0 && (
+        <div className="card flush">
+          <table className="table">
+            <thead>
+              <tr><th>Done</th><th>Task</th><th>Project</th><th>Priority</th><th>Status</th><th>Due</th><th></th></tr>
+            </thead>
+            <tbody>
+              {tasks.map((task) => (
+                <tr key={task._id}>
+                  <td><input type="checkbox" checked={task.status === "done"} onChange={() => toggleDone(task)} /></td>
+                  <td>{task.title}</td>
+                  <td><Link to={"/projects/" + task.project?._id + "?tab=tasks"} className="link">{task.project?.title}</Link></td>
+                  <td><Badge value={task.priority} /></td>
+                  <td><Badge value={task.status} /></td>
+                  <td className={isOverdue(task) ? "text-red" : ""}>{formatDate(task.dueDate)}</td>
+                  <td><button type="button" className="btn btn-secondary btn-sm" onClick={() => setEditing(task)}>Edit</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {editing && <TaskForm task={editing._id ? editing : null} onClose={() => setEditing(null)} onSaved={loadTasks} />}
+    </>
+  );
+}
