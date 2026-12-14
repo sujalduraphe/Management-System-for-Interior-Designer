@@ -9,15 +9,187 @@ const Quotation = require("../src/models/quotation.model");
 const ActivityLog = require("../src/models/activityLog.model");
 const Expense = require("../src/models/expense.model");
 
+const DAY = 24 * 60 * 60 * 1000;
+
 const daysFromNow = (days) => {
-  const date = new Date();
-  date.setDate(date.getDate() + days);
+  const date = new Date(Date.now() + days * DAY);
   date.setHours(11, 0, 0, 0);
   return date;
 };
 
+const between = (start, end, fraction) => new Date(start.getTime() + (end.getTime() - start.getTime()) * fraction);
+
+const roundTo = (value, step) => Math.round(value / step) * step;
+
 const PAYMENT_TERMS =
   "Payment: 50% advance, 40% on completion of carpentry, 10% on handover. Prices include material, labour and transport. Valid for 15 days.";
+
+const TEAM = [
+  { name: "Ananya Kapoor", email: "admin@studio.com", password: "admin123", designation: "Principal Designer", phone: "9820012345" },
+  { name: "Rohan Desai", email: "rohan@studio.com", password: "designer123", designation: "Senior Interior Designer", phone: "9820067890" },
+  { name: "Sneha Kulkarni", email: "sneha@studio.com", password: "designer123", designation: "Site Supervisor", phone: "9819045523" },
+  { name: "Imran Shaikh", email: "imran@studio.com", password: "designer123", designation: "3D Visualiser", phone: "9867234410" },
+  { name: "Pooja Menon", email: "pooja@studio.com", password: "designer123", designation: "Project Manager", phone: "9833561278" },
+  { name: "Vikram Patil", email: "vikram@studio.com", password: "designer123", designation: "Procurement and Accounts", phone: "9892340016" },
+];
+
+const CLIENTS = [
+  { key: "mehta", name: "Rajesh Mehta", email: "rajesh.mehta@gmail.com", phone: "9867012345", address: { street: "Flat 1202, Tower B, Lodha Splendora, Ghodbunder Road", city: "Thane", state: "Maharashtra", pincode: "400615" } },
+  { key: "shah", name: "Karan Shah", email: "karan.shah@shahexports.in", phone: "9820456712", address: { street: "12, Gulmohar Road, JVPD Scheme, Juhu", city: "Mumbai", state: "Maharashtra", pincode: "400049" } },
+  { key: "iyer", name: "Dr. Lakshmi Iyer", email: "dr.lakshmi@smileclinic.in", phone: "9833218840", address: { street: "Shop 4, Glen Heights, Hiranandani Gardens, Powai", city: "Mumbai", state: "Maharashtra", pincode: "400076" } },
+  { key: "bansal", name: "Nikhil Bansal (Brewbean Cafe)", email: "nikhil@brewbean.in", phone: "9930177264", address: { street: "Unit 3, Kamala Mills Compound, Senapati Bapat Marg, Lower Parel", city: "Mumbai", state: "Maharashtra", pincode: "400013" } },
+  { key: "nair", name: "Priya Nair (Finlytics Advisors)", email: "priya.nair@finlytics.co.in", phone: "9821563390", address: { street: "5th Floor, The Capital, G Block, Bandra Kurla Complex", city: "Mumbai", state: "Maharashtra", pincode: "400051" } },
+  { key: "joshi", name: "Amit Joshi", email: "amit.joshi@outlook.com", phone: "9822340871", address: { street: "Villa 7, Palm Grove, Varsoli Beach Road", city: "Alibaug", state: "Maharashtra", pincode: "402201" } },
+  { key: "kulkarni", name: "Meera Kulkarni", email: "meera.kulkarni@gmail.com", phone: "9890234567", address: { street: "B-604, Kumar Primavera, Baner Road", city: "Pune", state: "Maharashtra", pincode: "411045" } },
+  { key: "fernandes", name: "Clive Fernandes", email: "clive.fernandes@yahoo.com", phone: "9819923456", address: { street: "Fernandes Villa, 22 Chapel Road, Bandra West", city: "Mumbai", state: "Maharashtra", pincode: "400050" } },
+  { key: "sahyadri", name: "Suresh Pawar (Hotel Sahyadri Retreat)", email: "gm@sahyadriretreat.com", phone: "9822011223", address: { street: "Old Mumbai-Pune Highway, Tungarli", city: "Lonavala", state: "Maharashtra", pincode: "410403" } },
+  { key: "kapoor", name: "Aditya Kapoor", email: "aditya@kapoorholdings.com", phone: "9821100456", address: { street: "Penthouse 41, Three Sixty West, Annie Besant Road, Worli", city: "Mumbai", state: "Maharashtra", pincode: "400030" } },
+  { key: "ivory", name: "Tanya Malhotra (Ivory Boutique)", email: "tanya@ivoryboutique.in", phone: "9930456781", address: { street: "Shop 9, Linking Road, Bandra West", city: "Mumbai", state: "Maharashtra", pincode: "400050" } },
+  { key: "desai", name: "Kunal Desai", email: "kunal.desai@gmail.com", phone: "9769012233", address: { street: "Flat 304, Sai Krupa CHS, Four Bungalows, Andheri West", city: "Mumbai", state: "Maharashtra", pincode: "400053" } },
+  { key: "agarwal", name: "Rakesh Agarwal", email: "rakesh.agarwal@agarwalsteel.in", phone: "9820877654", address: { street: "Plot 18, Sector 20, Kharghar", city: "Navi Mumbai", state: "Maharashtra", pincode: "410210" } },
+  { key: "spice", name: "Farhan Qureshi (Spice Route)", email: "farhan@spiceroute.co.in", phone: "9867554321", address: { street: "Ground Floor, Satra Plaza, Sector 19D, Vashi", city: "Navi Mumbai", state: "Maharashtra", pincode: "400703" } },
+  { key: "rao", name: "Venkat Rao", email: "venkat.rao@rediffmail.com", phone: "9821345098", address: { street: "Flat 9B, Godrej Central, RC Marg, Chembur", city: "Mumbai", state: "Maharashtra", pincode: "400071" } },
+  { key: "gupta", name: "Neha Gupta", email: "neha.gupta@gmail.com", phone: "9004561230", address: { street: "Flat 1801, Runwal Greens, Mulund West", city: "Mumbai", state: "Maharashtra", pincode: "400080" } },
+];
+
+const CATALOG = {
+  residential: (p) => [
+    ["Modular kitchen, BWP ply with acrylic shutters and quartz top", "Kitchen", "rft", Math.round(14 + p.areaSqft / 250), 4200],
+    ["Sliding wardrobes with laminate finish and loft", "Bedrooms", "sqft", p.bedrooms * 60, 1650],
+    ["TV unit with fluted panel and back lighting", "Living room", "set", 1, roundTo(60000 + p.areaSqft * 25, 5000)],
+    ["Gypsum false ceiling with cove lighting", "All rooms", "sqft", roundTo(p.areaSqft * 0.7, 10), 145],
+    ["Electrical rewiring, switches and light fixtures", "All rooms", "lumpsum", 1, roundTo(p.areaSqft * 140, 5000)],
+    ["Wall painting, Asian Paints Royale Luxury Emulsion", "All rooms", "sqft", roundTo(p.areaSqft * 3, 50), 34],
+    ["Loose furniture: sofa set, dining set and beds", "All rooms", "lumpsum", 1, roundTo(p.areaSqft * 230, 5000)],
+    ["Curtains, sheers and roller blinds", "All rooms", "lumpsum", 1, roundTo(p.areaSqft * 50, 1000)],
+    ["Design fee and site supervision", "", "lumpsum", 1, roundTo(p.areaSqft * 160, 5000)],
+  ],
+  office: (p) => [
+    ["Linear workstations with storage pedestals", "Open office", "piece", Math.round(p.areaSqft / 65), 38000],
+    ["Toughened glass partitions for cabins", "Cabins", "sqft", roundTo(p.areaSqft * 0.15, 10), 1150],
+    ["Conference table with 12 ergonomic chairs", "Conference room", "set", 1, 245000],
+    ["Grid false ceiling with acoustic tiles", "All areas", "sqft", roundTo(p.areaSqft * 0.9, 10), 125],
+    ["Carpet tiles, Interface collection", "Open office", "sqft", roundTo(p.areaSqft * 0.75, 10), 95],
+    ["Electrical, data cabling and LED panels", "All areas", "lumpsum", 1, roundTo(p.areaSqft * 190, 5000)],
+    ["Pantry counter with tall storage", "Pantry", "set", 1, 185000],
+    ["Design fee and project management", "", "lumpsum", 1, roundTo(p.areaSqft * 130, 5000)],
+  ],
+  restaurant: (p) => [
+    ["Bar counter with stone top and back bar shelving", "Bar", "rft", 24, 9500],
+    ["Seating: booths, chairs and tables", "Dining area", "set", Math.round(p.areaSqft / 18), 9800],
+    ["Kitchen exhaust hood and ducting", "Kitchen", "lumpsum", 1, roundTo(p.areaSqft * 160, 5000)],
+    ["Feature wall cladding, exposed brick and wood", "Dining area", "sqft", roundTo(p.areaSqft * 0.3, 10), 650],
+    ["Decorative and track lighting", "All areas", "lumpsum", 1, roundTo(p.areaSqft * 260, 5000)],
+    ["Vitrified flooring, matte finish", "All areas", "sqft", roundTo(p.areaSqft, 10), 210],
+    ["Facade and signage", "Entrance", "lumpsum", 1, 95000],
+    ["Design fee and site supervision", "", "lumpsum", 1, roundTo(p.areaSqft * 140, 5000)],
+  ],
+  hotel: (p) => [
+    ["Guest room refurbishment package (bed, wardrobe, desk, lights)", "Guest rooms", "set", 12, 420000],
+    ["Lobby and reception refurbishment", "Lobby", "lumpsum", 1, 950000],
+    ["Corridor carpets with underlay", "Corridors", "sqft", roundTo(p.areaSqft * 0.2, 10), 185],
+    ["Bathroom vanity and sanitaryware upgrade", "Guest rooms", "set", 12, 95000],
+    ["Wall painting and texture finish", "All areas", "sqft", roundTo(p.areaSqft * 2.5, 50), 36],
+    ["Design fee and project management", "", "lumpsum", 1, roundTo(p.areaSqft * 90, 5000)],
+  ],
+  retail: (p) => [
+    ["Display shelving with brass trims", "Shop floor", "rft", Math.round(p.areaSqft / 14), 6500],
+    ["Cash counter with storage", "Shop floor", "set", 1, 115000],
+    ["Trial rooms with mirrors and lighting", "Trial rooms", "set", 2, 68000],
+    ["Track and accent lighting", "Shop floor", "lumpsum", 1, roundTo(p.areaSqft * 310, 5000)],
+    ["Engineered wood flooring", "Shop floor", "sqft", roundTo(p.areaSqft, 10), 240],
+    ["Facade and illuminated signage", "Entrance", "lumpsum", 1, 175000],
+    ["Design fee and site supervision", "", "lumpsum", 1, roundTo(p.areaSqft * 150, 5000)],
+  ],
+  clinic: (p) => [
+    ["Reception desk with Corian top", "Reception", "set", 1, 145000],
+    ["Treatment cabins with glass partitions", "Treatment rooms", "set", 3, 185000],
+    ["Waiting area seating", "Waiting area", "set", 1, 95000],
+    ["Anti-bacterial vinyl flooring", "All areas", "sqft", roundTo(p.areaSqft, 10), 260],
+    ["False ceiling and clinical lighting", "All areas", "sqft", roundTo(p.areaSqft * 0.9, 10), 210],
+    ["Plumbing for dental chairs and sterilisation room", "Treatment rooms", "lumpsum", 1, 160000],
+    ["Design fee and site supervision", "", "lumpsum", 1, roundTo(p.areaSqft * 170, 5000)],
+  ],
+};
+
+const RESIDENTIAL_TASKS = [
+  ["Site measurement and photographs", "Measure all rooms, note beams, windows and plumbing points."],
+  ["Requirement meeting with client", "Discuss family needs, storage, budget and preferred style."],
+  ["Space planning and furniture layout", "Prepare 2D layout options for all rooms."],
+  ["Mood board and material palette", "Shortlist laminates, fabrics, tiles and colour scheme."],
+  ["3D renders for client approval", "Render living, kitchen and master bedroom views."],
+  ["Final working drawings and BOQ", "Issue carpentry, electrical and ceiling drawings to site."],
+  ["Civil, plumbing and electrical changes", "Shift points as per approved layout."],
+  ["False ceiling and cove lighting", "Gypsum ceiling with profile lights in living and bedrooms."],
+  ["Modular kitchen installation", "Carcass, shutters, hardware and countertop fixing."],
+  ["Wardrobes and TV unit carpentry", "Check finish, edge banding and hardware alignment."],
+  ["Painting and wall finishes", "Two coats of emulsion after putty and primer."],
+  ["Curtains, rugs and decor styling", "Install curtain tracks and place decor items."],
+  ["Deep cleaning and snag list", "Walk through every room and close all snags."],
+  ["Handover walkthrough with client", "Hand over keys, warranty cards and maintenance guide."],
+];
+
+const COMMERCIAL_TASKS = [
+  ["Site survey and existing condition report", "Survey MEP services, ceiling height and structure."],
+  ["Brief and workflow study with client team", "Understand headcount, zones and brand guidelines."],
+  ["Zoning plan and furniture layout", "Plan circulation, seating and service areas."],
+  ["Brand-aligned concept and material board", "Present concept, finishes and lighting direction."],
+  ["3D walkthrough for approval", "Render key areas for management sign-off."],
+  ["Society and landlord approvals", "Submit drawings and get NOC before work starts."],
+  ["Working drawings and BOQ", "Issue tender drawings and finalise vendors."],
+  ["MEP, HVAC and data cabling", "Coordinate electrical, AC and network contractors."],
+  ["Ceiling, flooring and partitions", "Execute ceiling grid, flooring and glass partitions."],
+  ["Furniture and fixture installation", "Install counters, seating and custom joinery."],
+  ["Lighting, signage and branding", "Fix lighting, facade signage and graphics."],
+  ["Snag list and final cleaning", "Close snags with each contractor."],
+  ["Handover and as-built drawings", "Share as-built drawings and warranties."],
+];
+
+const EXPENSES = [
+  [0.3, "material", "Plywood and laminates", "Century Ply dealer, Kurla", 0.13],
+  [0.32, "labour", "Civil and tiling labour", "Ganesh Constructions", 0.06],
+  [0.35, "material", "Electrical wires, switches and conduits", "Shree Electricals, Lamington Road", 0.05],
+  [0.42, "services", "False ceiling work (Gyproc)", "Saint-Gobain Gyproc applicator", 0.05],
+  [0.45, "transport", "Material transport to site", "Tempo hire", 0.01],
+  [0.5, "labour", "Carpenter labour, first running bill", "Ramesh Suthar and team", 0.07],
+  [0.55, "material", "Hardware and fittings", "Hettich dealer, Andheri", 0.04],
+  [0.62, "material", "Countertops and stone", "Kishangarh Marble House", 0.04],
+  [0.7, "labour", "Carpenter labour, second running bill", "Ramesh Suthar and team", 0.06],
+  [0.75, "material", "Paint and putty", "Asian Paints dealer", 0.03],
+  [0.8, "furniture", "Loose furniture order", "Urban Ladder Business", 0.12],
+  [0.85, "labour", "Painting labour", "Shinde Painting Works", 0.03],
+  [0.9, "furniture", "Curtains and soft furnishings", "D'Decor studio", 0.04],
+  [0.95, "services", "Deep cleaning before handover", "Helpling cleaning services", 0.005],
+  [0.97, "other", "Site miscellaneous and petty cash", "Site petty cash", 0.006],
+];
+
+const PROJECTS = [
+  { key: "mehtaHome", client: "mehta", designer: 1, title: "Mehta 3BHK, Thane", catalog: "residential", bedrooms: 3, propertyType: "apartment", style: "contemporary", status: "in_progress", priority: "high", areaSqft: 1250, start: -45, end: 45, spendFactor: 1.35, location: "Lodha Splendora, Thane", rooms: ["Living room", "Dining", "Kitchen", "Master bedroom", "Kids bedroom", "Guest bedroom"], description: "Complete interiors for a new 3BHK: modular kitchen, wardrobes, false ceiling, TV unit and painting." },
+  { key: "shahHome", client: "shah", designer: 0, title: "Shah Residence, Juhu", catalog: "residential", bedrooms: 2, propertyType: "bungalow", style: "modern", status: "design", priority: "medium", areaSqft: 1800, start: -12, end: 80, spendFactor: 1.3, location: "JVPD Scheme, Juhu", rooms: ["Living room", "Dining", "Foyer", "Master bedroom", "Guest bedroom"], description: "Renovation of the ground floor: Italian marble flooring, feature TV wall, cove lighting and new dining unit." },
+  { key: "clinic", client: "iyer", designer: 4, title: "Smile Dental Clinic, Powai", catalog: "clinic", propertyType: "other", style: "minimalist", status: "completed", priority: "medium", areaSqft: 900, start: -150, end: -30, spendFactor: 1.4, location: "Hiranandani Gardens, Powai", rooms: ["Reception", "Waiting area", "Treatment rooms", "Sterilisation room", "Doctor cabin"], description: "Clean, calm dental clinic with three treatment cabins, sterilisation room and a bright waiting area." },
+  { key: "cafe", client: "bansal", designer: 0, title: "Brewbean Cafe, Lower Parel", catalog: "restaurant", propertyType: "restaurant", style: "industrial", status: "approved", priority: "high", areaSqft: 1400, start: -25, end: 60, spendFactor: 1.3, location: "Kamala Mills, Lower Parel", rooms: ["Dining area", "Bar", "Kitchen", "Washrooms"], description: "Industrial style specialty coffee cafe with exposed brick, bar counter and 50 covers." },
+  { key: "office", client: "nair", designer: 1, title: "Finlytics Office, BKC", catalog: "office", propertyType: "office", style: "minimalist", status: "in_progress", priority: "high", areaSqft: 4200, start: -60, end: 30, spendFactor: 1.38, location: "The Capital, Bandra Kurla Complex", rooms: ["Reception", "Open office", "Cabins", "Conference room", "Pantry"], description: "60-seat office fit-out for a financial advisory firm with 4 cabins, a boardroom and a pantry." },
+  { key: "villa", client: "joshi", designer: 0, title: "Joshi Villa, Alibaug", catalog: "residential", bedrooms: 5, propertyType: "villa", style: "luxury", status: "design", priority: "medium", areaSqft: 4800, start: -6, end: 150, spendFactor: 1.3, location: "Varsoli Beach Road, Alibaug", rooms: ["Living room", "Dining", "Kitchen", "Master bedroom", "Guest bedroom", "Kids bedroom", "Deck", "Home theatre"], description: "Weekend villa with a tropical luxury feel: teak ceilings, deck furniture and a home theatre." },
+  { key: "kulkarniHome", client: "kulkarni", designer: 1, title: "Kulkarni 2BHK, Baner", catalog: "residential", bedrooms: 2, propertyType: "apartment", style: "scandinavian", status: "completed", priority: "low", areaSqft: 980, start: -200, end: -110, spendFactor: 1.36, location: "Kumar Primavera, Baner, Pune", rooms: ["Living room", "Kitchen", "Master bedroom", "Study"], description: "Light Scandinavian interiors with oak finishes, white kitchen and a compact work-from-home study." },
+  { key: "fernandesHome", client: "fernandes", designer: 0, title: "Fernandes Bungalow, Bandra", catalog: "residential", bedrooms: 4, propertyType: "bungalow", style: "traditional", status: "on_hold", priority: "medium", areaSqft: 2600, start: -90, end: 60, spendFactor: 1.6, location: "Chapel Road, Bandra West", rooms: ["Living room", "Dining", "Kitchen", "Master bedroom", "Guest bedroom", "Pooja room", "Balcony"], description: "Restoration of a 1960s Bandra bungalow keeping the original teak doors and Goan tiles. On hold for BMC repair permission." },
+  { key: "hotel", client: "sahyadri", designer: 4, title: "Hotel Sahyadri Retreat, Lonavala", catalog: "hotel", propertyType: "hotel", style: "contemporary", status: "in_progress", priority: "high", areaSqft: 9500, start: -70, end: 75, spendFactor: 1.32, location: "Tungarli, Lonavala", rooms: ["Lobby", "Guest rooms", "Corridors", "Restaurant"], description: "Phase 1 refurbishment of 12 guest rooms and the lobby before the monsoon season." },
+  { key: "penthouse", client: "kapoor", designer: 0, title: "Kapoor Penthouse, Worli", catalog: "residential", bedrooms: 4, propertyType: "apartment", style: "luxury", status: "approved", priority: "high", areaSqft: 3600, start: -20, end: 120, spendFactor: 1.3, location: "Three Sixty West, Worli", rooms: ["Living room", "Dining", "Kitchen", "Master bedroom", "Guest bedroom", "Bar lounge", "Study"], description: "Sea-facing penthouse with a bar lounge, walk-in wardrobes and automated lighting." },
+  { key: "boutique", client: "ivory", designer: 1, title: "Ivory Boutique, Linking Road", catalog: "retail", propertyType: "retail", style: "bohemian", status: "completed", priority: "medium", areaSqft: 850, start: -120, end: -45, spendFactor: 1.35, location: "Linking Road, Bandra West", rooms: ["Shop floor", "Trial rooms", "Store room"], description: "Boho-style women's fashion boutique with cane shelving, arches and warm lighting." },
+  { key: "desaiFlat", client: "desai", designer: 3, title: "Desai 1BHK makeover, Andheri", catalog: "residential", bedrooms: 1, propertyType: "apartment", style: "minimalist", status: "enquiry", priority: "low", areaSqft: 520, start: 10, end: 50, spendFactor: 1.3, location: "Four Bungalows, Andheri West", rooms: ["Living room", "Kitchen", "Bedroom"], description: "Budget makeover of a rental 1BHK: storage, lighting and paint before the new tenant moves in." },
+  { key: "duplex", client: "agarwal", designer: 0, title: "Agarwal Duplex, Kharghar", catalog: "residential", bedrooms: 4, propertyType: "apartment", style: "modern", status: "enquiry", priority: "medium", areaSqft: 2400, start: 20, end: 140, spendFactor: 1.3, location: "Sector 20, Kharghar", rooms: ["Living room", "Dining", "Kitchen", "Master bedroom", "Kids bedroom", "Guest bedroom", "Terrace"], description: "Double-height duplex with a feature staircase, terrace garden and four bedrooms." },
+  { key: "restaurant", client: "spice", designer: 1, title: "Spice Route Restaurant, Vashi", catalog: "restaurant", propertyType: "restaurant", style: "traditional", status: "cancelled", priority: "low", areaSqft: 2000, start: -100, end: -10, spendFactor: 1.3, location: "Satra Plaza, Vashi", rooms: ["Dining area", "Bar", "Kitchen", "Private dining"], description: "Coastal cuisine restaurant. Cancelled by the client after the lease fell through." },
+  { key: "raoHome", client: "rao", designer: 1, title: "Rao Family Home, Chembur", catalog: "residential", bedrooms: 3, propertyType: "apartment", style: "contemporary", status: "in_progress", priority: "medium", areaSqft: 1450, start: -30, end: 60, spendFactor: 1.34, location: "Godrej Central, Chembur", rooms: ["Living room", "Dining", "Kitchen", "Master bedroom", "Kids bedroom", "Pooja room"], description: "3BHK for a family of five with a pooja unit, study corner and senior-friendly bathrooms." },
+];
+
+const STATUS_PROGRESS = { enquiry: 0.05, design: 0.25, approved: 0.3, on_hold: 0.48, completed: 1, cancelled: 0.2 };
+
+const progressOf = (p) => {
+  if (p.status !== "in_progress") return STATUS_PROGRESS[p.status];
+  const elapsed = -p.start / (p.end - p.start);
+  return Math.min(0.9, Math.max(0.45, elapsed));
+};
+
+const QUOTE_STATUS = { enquiry: "draft", design: "sent", approved: "accepted", in_progress: "accepted", on_hold: "accepted", completed: "accepted", cancelled: "rejected" };
 
 const seed = async () => {
   await mongoose.connect(process.env.MONGO_URI);
@@ -25,407 +197,179 @@ const seed = async () => {
   await mongoose.connection.dropDatabase();
   await Promise.all([User, Client, Project, Task, Quotation, ActivityLog, Expense].map((Model) => Model.syncIndexes()));
 
-  const admin = await User.create({ name: "Ananya Kapoor", email: "admin@studio.com", password: "admin123", designation: "Principal Designer", phone: "9820012345" });
-  const rohan = await User.create({ name: "Rohan Desai", email: "rohan@studio.com", password: "designer123", designation: "Interior Designer", phone: "9820067890" });
-  const sneha = await User.create({ name: "Sneha Kulkarni", email: "sneha@studio.com", password: "designer123", designation: "Site Supervisor", phone: "9819045523" });
+  const team = [];
+  for (const member of TEAM) team.push(await User.create(member));
+  const admin = team[0];
   const by = { createdBy: admin._id };
+  const logs = [];
+  const log = (user, action, entity, doc, label, date) =>
+    logs.push({ user: user._id, action, entity, entityId: doc._id, message: `${user.name} ${action} ${entity.toLowerCase()} "${label}"`, createdAt: date, updatedAt: date });
+  const backdate = (Model, doc, date) => Model.collection.updateOne({ _id: doc._id }, { $set: { createdAt: date, updatedAt: date } });
 
-  const [mehta, shah, iyer, bansal, nair, joshi] = await Client.create([
-    {
-      name: "Rajesh Mehta",
-      email: "rajesh.mehta@gmail.com",
-      phone: "9867012345",
-      address: { street: "Flat 1202, Tower B, Lodha Splendora, Ghodbunder Road", city: "Thane", state: "Maharashtra", pincode: "400615" },
+  const clients = {};
+  for (const data of CLIENTS) {
+    const { key, ...fields } = data;
+    clients[key] = await Client.create({ ...fields, ...by });
+  }
+
+  const counts = { projects: 0, tasks: 0, expenses: 0, quotations: 0 };
+
+  for (const p of PROJECTS) {
+    const client = clients[p.client];
+    const designer = team[p.designer];
+    const startDate = daysFromNow(p.start);
+    const endDate = daysFromNow(p.end);
+    const createdAt = daysFromNow(Math.min(p.start, 0) - 8);
+    const progress = progressOf(p);
+
+    const items = CATALOG[p.catalog](p).map(([description, room, unit, quantity, rate]) => ({ description, room, unit, quantity, rate }));
+    const quotation = new Quotation({
+      title: `${p.title.split(",")[0]} - ${p.catalog === "residential" ? "complete interiors" : "fit-out"}`,
+      client: client._id,
+      items,
+      discountPercent: p.areaSqft > 3000 ? 5 : p.status === "enquiry" ? 0 : 3,
+      taxRate: 18,
+      status: QUOTE_STATUS[p.status],
+      issueDate: daysFromNow(Math.min(p.start, 0) - 4),
+      notes: PAYMENT_TERMS,
       ...by,
-    },
-    {
-      name: "Karan Shah",
-      email: "karan.shah@shahexports.in",
-      phone: "9820456712",
-      address: { street: "12, Gulmohar Road, JVPD Scheme, Juhu", city: "Mumbai", state: "Maharashtra", pincode: "400049" },
+    });
+    const quoteTotal = items.reduce((sum, item) => sum + item.quantity * item.rate, 0) * 1.18;
+    const budget = roundTo(quoteTotal * 1.02, 50000);
+
+    const doneMilestones = (fraction) => progress >= fraction;
+    const project = await Project.create({
+      title: p.title,
+      description: p.description,
+      client: client._id,
+      designer: designer._id,
+      propertyType: p.propertyType,
+      style: p.style,
+      rooms: p.rooms,
+      location: p.location,
+      areaSqft: p.areaSqft,
+      budget,
+      status: p.status,
+      priority: p.priority,
+      startDate,
+      endDate,
+      milestones: [
+        { title: "Site measurement and brief", dueDate: between(startDate, endDate, 0.05), completed: doneMilestones(0.08) },
+        { title: "Design and 3D approval", dueDate: between(startDate, endDate, 0.25), completed: doneMilestones(0.3) },
+        { title: "Civil, electrical and ceiling work", dueDate: between(startDate, endDate, 0.55), completed: doneMilestones(0.6) },
+        { title: "Furniture and finishing", dueDate: between(startDate, endDate, 0.85), completed: doneMilestones(0.9) },
+        { title: "Handover", dueDate: endDate, completed: progress >= 1 },
+      ],
       ...by,
-    },
-    {
-      name: "Dr. Lakshmi Iyer",
-      email: "dr.lakshmi@smileclinic.in",
-      phone: "9833218840",
-      address: { street: "Shop 4, Glen Heights, Hiranandani Gardens, Powai", city: "Mumbai", state: "Maharashtra", pincode: "400076" },
-      ...by,
-    },
-    {
-      name: "Nikhil Bansal (Brewbean Cafe)",
-      email: "nikhil@brewbean.in",
-      phone: "9930177264",
-      address: { street: "Unit 3, Kamala Mills Compound, Senapati Bapat Marg, Lower Parel", city: "Mumbai", state: "Maharashtra", pincode: "400013" },
-      ...by,
-    },
-    {
-      name: "Priya Nair (Finlytics Advisors)",
-      email: "priya.nair@finlytics.co.in",
-      phone: "9821563390",
-      address: { street: "5th Floor, The Capital, G Block, Bandra Kurla Complex", city: "Mumbai", state: "Maharashtra", pincode: "400051" },
-      ...by,
-    },
-    {
-      name: "Amit Joshi",
-      email: "amit.joshi@outlook.com",
-      phone: "9822340871",
-      address: { street: "Villa 7, Palm Grove, Varsoli Beach Road", city: "Alibaug", state: "Maharashtra", pincode: "402201" },
-      ...by,
-    },
-  ]);
+    });
+    await backdate(Project, project, createdAt);
+    await backdate(Client, client, daysFromNow(Math.min(p.start, 0) - 15));
+    log(admin, "added", "Client", client, client.name, daysFromNow(Math.min(p.start, 0) - 15));
+    log(designer, "created", "Project", project, project.title, createdAt);
+    counts.projects++;
 
-  const mehtaHome = await Project.create({
-    title: "Mehta 3BHK, Thane",
-    description: "Complete interiors for a new 3BHK: modular kitchen, wardrobes, false ceiling, TV unit and painting.",
-    client: mehta._id,
-    designer: rohan._id,
-    propertyType: "apartment",
-    style: "contemporary",
-    rooms: ["Living room", "Dining", "Kitchen", "Master bedroom", "Kids bedroom", "Guest bedroom"],
-    location: "Lodha Splendora, Thane",
-    areaSqft: 1250,
-    budget: 1500000,
-    status: "in_progress",
-    priority: "high",
-    startDate: daysFromNow(-45),
-    endDate: daysFromNow(45),
-    milestones: [
-      { title: "Site measurement and layout", dueDate: daysFromNow(-40), completed: true },
-      { title: "Design and 3D approval", dueDate: daysFromNow(-28), completed: true },
-      { title: "Carpentry and false ceiling", dueDate: daysFromNow(15), completed: false },
-      { title: "Painting, cleaning and handover", dueDate: daysFromNow(45), completed: false },
-    ],
-    ...by,
+    if (p.status !== "enquiry" || p.key === "duplex") {
+      quotation.project = project._id;
+      await quotation.save();
+      await backdate(Quotation, quotation, quotation.issueDate);
+      log(designer, "created", "Quotation", quotation, quotation.title, quotation.issueDate);
+      if (quotation.status !== "draft") {
+        log(admin, "updated", "Quotation", quotation, quotation.title, new Date(quotation.issueDate.getTime() + 5 * DAY));
+      }
+      counts.quotations++;
+    }
+
+    if (p.key === "cafe") {
+      const firstDraft = new Quotation({
+        title: "Brewbean Cafe - fit-out (v1)",
+        project: project._id,
+        client: client._id,
+        items: items.map((item) => ({ ...item, rate: Math.round(item.rate * 1.12) })),
+        discountPercent: 0,
+        taxRate: 18,
+        status: "rejected",
+        issueDate: daysFromNow(p.start - 14),
+        notes: "First estimate. Client asked to reduce the bar counter and lighting budget.",
+        ...by,
+      });
+      await firstDraft.save();
+      await backdate(Quotation, firstDraft, firstDraft.issueDate);
+      counts.quotations++;
+    }
+
+    const templates = p.catalog === "residential" ? RESIDENTIAL_TASKS : COMMERCIAL_TASKS;
+    const visible = p.status === "enquiry" ? 3 : p.status === "cancelled" ? 2 : templates.length;
+    const tasks = templates.slice(0, visible).map(([title, description], index) => {
+      const point = (index + 1) / templates.length;
+      const dueDate = between(startDate, endDate, point);
+      let status = "not_started";
+      if (progress >= 1 || point <= progress - 0.04) status = "done";
+      else if (point <= progress + 0.12 && !["on_hold", "cancelled"].includes(p.status)) status = "in_progress";
+      const soon = status !== "done" && dueDate - Date.now() < 10 * DAY;
+      return {
+        project: project._id,
+        title,
+        description,
+        status,
+        priority: soon ? "high" : index % 3 === 0 ? "low" : "medium",
+        dueDate,
+        ...by,
+      };
+    });
+    if (p.key === "mehtaHome") {
+      tasks.push({ project: project._id, title: "Client visit to approve kitchen shutter sample", description: "Mr. Mehta to confirm acrylic shade before order.", status: "not_started", priority: "high", dueDate: daysFromNow(-2), ...by });
+    }
+    if (p.key === "office") {
+      tasks.push({ project: project._id, title: "Fire NOC inspection with building management", description: "Sprinkler drop positions to be checked after ceiling.", status: "not_started", priority: "high", dueDate: daysFromNow(-3), ...by });
+    }
+    const createdTasks = await Task.create(tasks);
+    for (const task of createdTasks) {
+      await backdate(Task, task, new Date(Math.min(task.dueDate.getTime() - 12 * DAY, Date.now())));
+      if (task.status === "done") log(team[2], "updated", "Task", task, task.title, new Date(Math.min(task.dueDate.getTime(), Date.now())));
+    }
+    counts.tasks += createdTasks.length;
+
+    const expenseRows = (p.status === "enquiry" ? [] : EXPENSES.filter(([phase]) => phase <= progress + 0.02)).map(([phase, category, title, vendor, share], index, list) => {
+        const date = new Date(Math.min(between(startDate, endDate, phase).getTime(), Date.now() - DAY));
+        return {
+          project: project._id,
+          title,
+          category,
+          vendor,
+          amount: roundTo(budget * share * p.spendFactor, 500),
+          date,
+          paid: p.status === "completed" || index < list.length - 2,
+          notes: index === list.length - 1 && p.status !== "completed" ? "Invoice received, payment due this week." : undefined,
+          ...by,
+        };
+      });
+    if (expenseRows.length) {
+      const createdExpenses = await Expense.create(expenseRows);
+      for (const expense of createdExpenses) {
+        await backdate(Expense, expense, expense.date);
+        log(team[5], "created", "Expense", expense, expense.title, expense.date);
+      }
+      counts.expenses += createdExpenses.length;
+    }
+  }
+
+  logs.push({
+    user: admin._id,
+    action: "added",
+    entity: "Client",
+    entityId: clients.gupta._id,
+    message: `${admin.name} added client "${clients.gupta.name}"`,
+    createdAt: daysFromNow(-1),
+    updatedAt: daysFromNow(-1),
   });
-
-  const shahHome = await Project.create({
-    title: "Shah Residence, Juhu",
-    description: "Renovation of living and dining: Italian marble flooring, feature TV wall, cove lighting and new dining unit.",
-    client: shah._id,
-    designer: admin._id,
-    propertyType: "bungalow",
-    style: "modern",
-    rooms: ["Living room", "Dining", "Foyer"],
-    location: "JVPD Scheme, Juhu",
-    areaSqft: 700,
-    budget: 1100000,
-    status: "design",
-    priority: "medium",
-    startDate: daysFromNow(-12),
-    endDate: daysFromNow(80),
-    milestones: [
-      { title: "Concept and mood board", dueDate: daysFromNow(-5), completed: true },
-      { title: "3D views and material selection", dueDate: daysFromNow(6), completed: false },
-      { title: "Final working drawings", dueDate: daysFromNow(18), completed: false },
-    ],
-    ...by,
-  });
-
-  const clinic = await Project.create({
-    title: "Smile Dental Clinic, Powai",
-    description: "Clinic fit-out: reception, two treatment rooms, consultation cabin and sterilisation area.",
-    client: iyer._id,
-    designer: rohan._id,
-    propertyType: "office",
-    style: "minimalist",
-    rooms: ["Reception", "Treatment room 1", "Treatment room 2", "Consultation", "Sterilisation"],
-    location: "Hiranandani Gardens, Powai",
-    areaSqft: 650,
-    budget: 750000,
-    status: "completed",
-    priority: "medium",
-    startDate: daysFromNow(-130),
-    endDate: daysFromNow(-30),
-    milestones: [
-      { title: "Civil, plumbing and electrical", dueDate: daysFromNow(-100), completed: true },
-      { title: "Flooring and false ceiling", dueDate: daysFromNow(-70), completed: true },
-      { title: "Furniture and fittings", dueDate: daysFromNow(-45), completed: true },
-      { title: "Handover", dueDate: daysFromNow(-30), completed: true },
-    ],
-    ...by,
-  });
-
-  const cafe = await Project.create({
-    title: "Brewbean Cafe, Lower Parel",
-    description: "40-seater cafe with an industrial look: bar counter, booth seating, exposed ceiling and feature lighting.",
-    client: bansal._id,
-    designer: admin._id,
-    propertyType: "restaurant",
-    style: "industrial",
-    rooms: ["Seating area", "Bar counter", "Kitchen", "Washroom"],
-    location: "Kamala Mills, Lower Parel",
-    areaSqft: 1100,
-    budget: 1800000,
-    status: "on_hold",
-    priority: "medium",
-    startDate: daysFromNow(-25),
-    endDate: daysFromNow(60),
-    milestones: [
-      { title: "Layout and kitchen planning", dueDate: daysFromNow(-15), completed: true },
-      { title: "Revised quotation approval", dueDate: daysFromNow(10), completed: false },
-    ],
-    ...by,
-  });
-
-  const office = await Project.create({
-    title: "Finlytics Office, BKC",
-    description: "Office for 24 people: open workstations, 2 cabins, conference room, pantry and reception.",
-    client: nair._id,
-    designer: rohan._id,
-    propertyType: "office",
-    style: "modern",
-    rooms: ["Reception", "Workstations", "Cabins", "Conference room", "Pantry"],
-    location: "The Capital, BKC",
-    areaSqft: 2400,
-    budget: 3000000,
-    status: "in_progress",
-    priority: "high",
-    startDate: daysFromNow(-30),
-    endDate: daysFromNow(30),
-    milestones: [
-      { title: "Layout approval", dueDate: daysFromNow(-24), completed: true },
-      { title: "Glass partitions and ceiling", dueDate: daysFromNow(-3), completed: true },
-      { title: "Workstations installation", dueDate: daysFromNow(12), completed: false },
-      { title: "Handover", dueDate: daysFromNow(30), completed: false },
-    ],
-    ...by,
-  });
-
-  const villa = await Project.create({
-    title: "Joshi Villa, Alibaug",
-    description: "Weekend villa: living, 3 bedrooms and a deck. Luxury finishes with teak and natural stone.",
-    client: joshi._id,
-    designer: admin._id,
-    propertyType: "villa",
-    style: "luxury",
-    rooms: ["Living room", "Dining", "Master bedroom", "Guest bedroom", "Kids bedroom", "Deck"],
-    location: "Varsoli, Alibaug",
-    areaSqft: 3200,
-    budget: 3200000,
-    status: "approved",
-    priority: "low",
-    startDate: daysFromNow(10),
-    endDate: daysFromNow(130),
-    milestones: [
-      { title: "Site visit and measurement", dueDate: daysFromNow(-8), completed: true },
-      { title: "Advance received", dueDate: daysFromNow(-2), completed: true },
-      { title: "Work start", dueDate: daysFromNow(10), completed: false },
-    ],
-    ...by,
-  });
-
-  await Task.create([
-    { project: mehtaHome._id, title: "Confirm kitchen shutter colour with client", description: "Show acrylic samples: white gloss and sage green.", status: "done", priority: "high", dueDate: daysFromNow(-20), ...by },
-    { project: mehtaHome._id, title: "Check wardrobe carcass at site", description: "Verify sizes before shutters are pressed.", status: "in_progress", priority: "high", dueDate: daysFromNow(2), ...by },
-    { project: mehtaHome._id, title: "Order quartz countertop", description: "22 rft, Kalinga Stone, colour Calacatta.", status: "not_started", priority: "medium", dueDate: daysFromNow(6), ...by },
-    { project: mehtaHome._id, title: "Electrical point marking for TV wall", status: "not_started", priority: "medium", dueDate: daysFromNow(-1), ...by },
-
-    { project: shahHome._id, title: "Prepare 3D views of the TV wall", description: "Two options: fluted panels and marble cladding.", status: "in_progress", priority: "high", dueDate: daysFromNow(4), ...by },
-    { project: shahHome._id, title: "Shortlist Italian marble slabs", description: "Visit Kishangarh dealer gallery with client.", status: "not_started", priority: "medium", dueDate: daysFromNow(9), ...by },
-
-    { project: clinic._id, title: "Final site inspection and snag list", status: "done", priority: "high", dueDate: daysFromNow(-32), ...by },
-    { project: clinic._id, title: "Collect final payment", status: "done", priority: "medium", dueDate: daysFromNow(-25), ...by },
-
-    { project: cafe._id, title: "Revise quotation within client budget", description: "Swap solid wood seating for engineered wood, reduce lighting count.", status: "done", priority: "high", dueDate: daysFromNow(-6), ...by },
-    { project: cafe._id, title: "Follow up on revised quotation", status: "not_started", priority: "medium", dueDate: daysFromNow(3), ...by },
-
-    { project: office._id, title: "Workstation delivery coordination", description: "Featherlite delivery after 8 pm as per building rules.", status: "in_progress", priority: "high", dueDate: daysFromNow(5), ...by },
-    { project: office._id, title: "Carpet tile installation", status: "not_started", priority: "medium", dueDate: daysFromNow(15), ...by },
-    { project: office._id, title: "Get fire NOC drawings approved", status: "done", priority: "high", dueDate: daysFromNow(-10), ...by },
-
-    { project: villa._id, title: "Prepare teak wood sample board", status: "not_started", priority: "low", dueDate: daysFromNow(8), ...by },
-  ]);
-
-  await Expense.create([
-    { project: mehtaHome._id, title: "BWP plywood 18mm and 6mm", category: "material", vendor: "Greenply Traders, Thane", amount: 168000, date: daysFromNow(-26), paid: true, ...by },
-    { project: mehtaHome._id, title: "Hettich hinges, channels and handles", category: "material", vendor: "Hettich Dealer, Andheri", amount: 54000, date: daysFromNow(-22), paid: true, ...by },
-    { project: mehtaHome._id, title: "Laminates and acrylic sheets", category: "material", vendor: "Merino Laminates, Bhiwandi", amount: 92000, date: daysFromNow(-20), paid: true, ...by },
-    { project: mehtaHome._id, title: "Gypsum board and channels", category: "material", vendor: "Saint-Gobain Gyproc Dealer", amount: 61000, date: daysFromNow(-12), paid: true, ...by },
-    { project: mehtaHome._id, title: "Carpenter team, weeks 1-4", category: "labour", vendor: "Ramesh Carpentry Works", amount: 185000, date: daysFromNow(-5), paid: false, ...by },
-    { project: mehtaHome._id, title: "Material transport", category: "transport", vendor: "City Tempo Services", amount: 9500, date: daysFromNow(-24), paid: true, ...by },
-
-    { project: shahHome._id, title: "3D rendering", category: "services", vendor: "Pixel Render Studio", amount: 18000, date: daysFromNow(-4), paid: true, ...by },
-
-    { project: clinic._id, title: "Corian reception counter top", category: "furniture", vendor: "Corian Studio, Kurla", amount: 72000, date: daysFromNow(-80), paid: true, ...by },
-    { project: clinic._id, title: "Vinyl flooring supply and laying", category: "material", vendor: "FloorPro India", amount: 70000, date: daysFromNow(-72), paid: true, ...by },
-    { project: clinic._id, title: "Storage cabinets and doors", category: "furniture", vendor: "Ramesh Carpentry Works", amount: 165000, date: daysFromNow(-55), paid: true, ...by },
-    { project: clinic._id, title: "Electrical and lighting", category: "labour", vendor: "Shree Electricals", amount: 88000, date: daysFromNow(-60), paid: true, ...by },
-    { project: clinic._id, title: "False ceiling and painting", category: "labour", vendor: "Om Sai Contractors", amount: 96000, date: daysFromNow(-50), paid: true, ...by },
-    { project: clinic._id, title: "Glass partitions", category: "material", vendor: "Saint-Gobain Glass Dealer", amount: 58000, date: daysFromNow(-48), paid: true, ...by },
-
-    { project: cafe._id, title: "Kitchen layout consultant", category: "services", vendor: "ChefWorks Kitchen Planning", amount: 25000, date: daysFromNow(-16), paid: true, ...by },
-
-    { project: office._id, title: "Glass partitions and doors", category: "material", vendor: "Saint-Gobain Glass Dealer", amount: 310000, date: daysFromNow(-12), paid: true, ...by },
-    { project: office._id, title: "Grid ceiling and lights", category: "material", vendor: "Armstrong Ceilings Dealer", amount: 168000, date: daysFromNow(-9), paid: true, ...by },
-    { project: office._id, title: "Workstations advance (24 seats)", category: "furniture", vendor: "Featherlite Office Furniture", amount: 340000, date: daysFromNow(-7), paid: true, ...by },
-    { project: office._id, title: "Electrical and data cabling", category: "labour", vendor: "Shree Electricals", amount: 145000, date: daysFromNow(-3), paid: false, ...by },
-    { project: office._id, title: "Night shift material transport", category: "transport", vendor: "City Tempo Services", amount: 14000, date: daysFromNow(-6), paid: true, ...by },
-
-    { project: villa._id, title: "Site visit travel and ferry", category: "transport", vendor: "PNP Ferry, Gateway", amount: 4800, date: daysFromNow(-8), paid: true, ...by },
-  ]);
-
-  const createQuote = (data) => new Quotation({ notes: PAYMENT_TERMS, taxRate: 18, ...data, ...by }).save();
-  const item = (description, room, quantity, unit, rate) => ({ description, room, quantity, unit, rate });
-
-  const mehtaQuote = await createQuote({
-    title: "Mehta 3BHK - complete interiors",
-    project: mehtaHome._id,
-    client: mehta._id,
-    status: "accepted",
-    issueDate: daysFromNow(-30),
-    discountPercent: 5,
-    items: [
-      item("Modular kitchen base and wall units (BWP ply, acrylic shutters, Hettich soft-close)", "Kitchen", 22, "rft", 16500),
-      item("Quartz countertop with backsplash", "Kitchen", 22, "rft", 3200),
-      item("Sliding wardrobe with loft (BWR ply, laminate finish)", "Master bedroom", 72, "sqft", 1650),
-      item("Hinged wardrobe with loft (BWR ply, laminate finish)", "Kids bedroom", 56, "sqft", 1450),
-      item("Hinged wardrobe with loft (BWR ply, laminate finish)", "Guest bedroom", 48, "sqft", 1450),
-      item("Queen bed with hydraulic storage", "Master bedroom", 1, "piece", 68000),
-      item("TV unit with fluted panel and back-lit shelves", "Living room", 1, "piece", 85000),
-      item("Crockery unit with glass shutters", "Dining", 1, "piece", 62000),
-      item("Shoe rack and foyer console", "Foyer", 1, "piece", 34000),
-      item("Gypsum false ceiling with cove", "All rooms", 900, "sqft", 145),
-      item("Wall painting, Asian Paints Royale (putty, primer, 2 coats)", "All rooms", 3200, "sqft", 32),
-      item("Design and site supervision", "", 1, "lumpsum", 125000),
-    ],
-  });
-
-  await createQuote({
-    title: "Shah Residence - living and dining renovation",
-    project: shahHome._id,
-    client: shah._id,
-    status: "sent",
-    issueDate: daysFromNow(-3),
-    items: [
-      item("Italian marble flooring, Statuario (supply and laying)", "Living room", 520, "sqft", 650),
-      item("Marble polishing and sealing", "Living room", 520, "sqft", 45),
-      item("Feature TV wall with fluted panels and storage", "Living room", 1, "piece", 145000),
-      item("Dining sideboard in veneer finish", "Dining", 1, "piece", 78000),
-      item("Gypsum false ceiling with cove", "Living room", 520, "sqft", 165),
-      item("Cove lighting, LED strip with driver", "Living room", 140, "rft", 280),
-      item("Foyer wall cladding, natural stone", "Foyer", 90, "sqft", 450),
-      item("Design fee", "", 1, "lumpsum", 85000),
-    ],
-  });
-
-  await createQuote({
-    title: "Smile Dental Clinic - fit-out",
-    project: clinic._id,
-    client: iyer._id,
-    status: "accepted",
-    issueDate: daysFromNow(-125),
-    discountPercent: 3,
-    items: [
-      item("Reception counter with Corian top", "Reception", 1, "piece", 95000),
-      item("Vinyl flooring, hospital grade (supply and laying)", "All areas", 650, "sqft", 115),
-      item("Storage cabinets with laminate finish", "Treatment rooms", 90, "sqft", 1350),
-      item("Glass partition with frosted film", "Consultation", 120, "sqft", 520),
-      item("Grid false ceiling with LED panels", "All areas", 650, "sqft", 135),
-      item("Electrical rewiring, per point", "All areas", 48, "piece", 1250),
-      item("Painting, washable emulsion", "All areas", 1800, "sqft", 28),
-      item("Design fee", "", 1, "lumpsum", 60000),
-    ],
-  });
-
-  await createQuote({
-    title: "Brewbean Cafe - fit-out (v1)",
-    project: cafe._id,
-    client: bansal._id,
-    status: "rejected",
-    issueDate: daysFromNow(-18),
-    items: [
-      item("Bar counter, solid wood with stone top", "Bar counter", 18, "rft", 22000),
-      item("Booth seating, solid wood with upholstery", "Seating area", 36, "rft", 9500),
-      item("Loose tables and chairs (40 covers)", "Seating area", 10, "set", 38000),
-      item("Exposed ceiling, black paint and ducting cover", "Seating area", 1100, "sqft", 95),
-      item("Feature pendant lights", "Seating area", 24, "piece", 6500),
-      item("Brick cladding wall", "Seating area", 380, "sqft", 320),
-      item("Washroom fit-out with CP fittings", "Washroom", 1, "lumpsum", 145000),
-      item("Design fee", "", 1, "lumpsum", 150000),
-    ],
-  });
-
-  await createQuote({
-    title: "Brewbean Cafe - fit-out (v2, revised)",
-    project: cafe._id,
-    client: bansal._id,
-    status: "sent",
-    issueDate: daysFromNow(-6),
-    items: [
-      item("Bar counter, engineered wood with stone top", "Bar counter", 18, "rft", 16000),
-      item("Booth seating, engineered wood with upholstery", "Seating area", 36, "rft", 7200),
-      item("Loose tables and chairs (40 covers)", "Seating area", 10, "set", 32000),
-      item("Exposed ceiling, black paint and ducting cover", "Seating area", 1100, "sqft", 95),
-      item("Feature pendant lights", "Seating area", 16, "piece", 5200),
-      item("Brick tile cladding wall", "Seating area", 380, "sqft", 240),
-      item("Washroom fit-out with CP fittings", "Washroom", 1, "lumpsum", 120000),
-      item("Design fee", "", 1, "lumpsum", 130000),
-    ],
-  });
-
-  await createQuote({
-    title: "Finlytics Office - turnkey interiors",
-    project: office._id,
-    client: nair._id,
-    status: "accepted",
-    issueDate: daysFromNow(-27),
-    discountPercent: 4,
-    items: [
-      item("Linear workstations with pedestals", "Workstations", 24, "piece", 28500),
-      item("Cabin desk with side storage", "Cabins", 2, "set", 85000),
-      item("Conference table for 10 with power box", "Conference room", 1, "piece", 120000),
-      item("Toughened glass partitions with doors", "Cabins", 420, "sqft", 650),
-      item("Grid ceiling with LED panels", "All areas", 2400, "sqft", 120),
-      item("Carpet tiles (supply and laying)", "Workstations", 1600, "sqft", 135),
-      item("Acoustic wall panels", "Conference room", 180, "sqft", 450),
-      item("Pantry counter with storage", "Pantry", 12, "rft", 14500),
-      item("Electrical and data points", "All areas", 110, "piece", 1400),
-      item("Reception desk with logo wall", "Reception", 1, "set", 165000),
-      item("Design and project management", "", 1, "lumpsum", 180000),
-    ],
-  });
-
-  await createQuote({
-    title: "Joshi Villa - complete interiors",
-    project: villa._id,
-    client: joshi._id,
-    status: "accepted",
-    issueDate: daysFromNow(-6),
-    discountPercent: 5,
-    items: [
-      item("Teak wood wardrobes with loft", "Bedrooms", 180, "sqft", 2800),
-      item("King beds in teak with upholstered headboard", "Bedrooms", 3, "piece", 125000),
-      item("Living room TV wall in natural stone", "Living room", 1, "piece", 220000),
-      item("Dining table for 8 with chairs, solid wood", "Dining", 1, "set", 260000),
-      item("Deck furniture, outdoor grade teak", "Deck", 1, "set", 340000),
-      item("Wooden ceiling rafters", "Living room", 600, "sqft", 380),
-      item("Curtains and blinds", "All rooms", 1, "lumpsum", 240000),
-      item("Wall painting, Asian Paints Royale Luxury", "All rooms", 7000, "sqft", 38),
-      item("Design fee and site visits", "", 1, "lumpsum", 350000),
-    ],
-  });
-
-  await ActivityLog.create([
-    { user: sneha._id, action: "completed", entity: "Project", entityId: clinic._id, message: 'Sneha Kulkarni completed project "Smile Dental Clinic, Powai"', createdAt: daysFromNow(-30) },
-    { user: rohan._id, action: "created", entity: "Quotation", entityId: mehtaQuote._id, message: `Rohan Desai created quotation "${mehtaQuote.title}"`, createdAt: daysFromNow(-30) },
-    { user: rohan._id, action: "created", entity: "Project", entityId: office._id, message: 'Rohan Desai created project "Finlytics Office, BKC"', createdAt: daysFromNow(-30) },
-    { user: admin._id, action: "created", entity: "Project", entityId: cafe._id, message: 'Ananya Kapoor created project "Brewbean Cafe, Lower Parel"', createdAt: daysFromNow(-25) },
-    { user: admin._id, action: "added", entity: "Client", entityId: shah._id, message: 'Ananya Kapoor added client "Karan Shah"', createdAt: daysFromNow(-13) },
-    { user: admin._id, action: "created", entity: "Project", entityId: shahHome._id, message: 'Ananya Kapoor created project "Shah Residence, Juhu"', createdAt: daysFromNow(-12) },
-    { user: admin._id, action: "added", entity: "Client", entityId: joshi._id, message: 'Ananya Kapoor added client "Amit Joshi"', createdAt: daysFromNow(-10) },
-    { user: sneha._id, action: "added", entity: "Expense", entityId: office._id, message: 'Sneha Kulkarni added expense "Workstations advance (24 seats)"', createdAt: daysFromNow(-7) },
-    { user: admin._id, action: "updated", entity: "Quotation", entityId: cafe._id, message: 'Ananya Kapoor updated quotation "Brewbean Cafe - fit-out (v2, revised)"', createdAt: daysFromNow(-6) },
-    { user: admin._id, action: "created", entity: "Quotation", entityId: villa._id, message: 'Ananya Kapoor created quotation "Joshi Villa - complete interiors"', createdAt: daysFromNow(-6) },
-    { user: rohan._id, action: "updated", entity: "Task", entityId: mehtaHome._id, message: 'Rohan Desai updated task "Check wardrobe carcass at site"', createdAt: daysFromNow(-1) },
-  ]);
+  await ActivityLog.collection.insertMany(logs.filter((entry) => entry.createdAt <= new Date()));
 
   console.log(`
-Sample data created: 3 users, 6 clients, 6 projects, 7 quotations.
+Sample data created: ${team.length} users, ${CLIENTS.length} clients, ${counts.projects} projects,
+${counts.tasks} tasks, ${counts.expenses} expenses, ${counts.quotations} quotations.
 
   admin@studio.com / admin123
   rohan@studio.com / designer123
-  sneha@studio.com / designer123
 `);
   await mongoose.disconnect();
 };
