@@ -27,7 +27,6 @@ const getChartData = async () => {
   return { projectsByStatus, budgetVsSpent };
 };
 
-// GET /api/dashboard
 const getDashboard = async (req, res) => {
   const now = new Date();
   const nextWeek = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
@@ -61,7 +60,6 @@ const getDashboard = async (req, res) => {
   });
 };
 
-// GET /api/activity
 const getActivity = async (req, res) => {
   const data = await ActivityLog.find().sort("-createdAt").limit(200).populate("user", "name");
   res.json({ data });

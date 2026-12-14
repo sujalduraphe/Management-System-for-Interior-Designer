@@ -9,7 +9,6 @@ const TASK_POPULATE = [
   { path: "project", select: "title status" },
 ];
 
-// GET /api/tasks
 const getTasks = async (req, res) => {
   const filter = {
     ...searchFilter(req.query.search, ["title", "description"]),
@@ -19,7 +18,6 @@ const getTasks = async (req, res) => {
   res.json(result);
 };
 
-// GET /api/tasks/:id
 const getTaskById = async (req, res) => {
   const task = await Task.findById(req.params.id).populate(TASK_POPULATE);
   if (!task) {
@@ -29,7 +27,6 @@ const getTaskById = async (req, res) => {
   res.json({ data: task });
 };
 
-// POST /api/tasks
 const createTask = async (req, res) => {
   const body = pick(req.body, TASK_FIELDS);
   if (!body.project) {
@@ -44,7 +41,6 @@ const createTask = async (req, res) => {
   res.status(201).json({ message: "Task created successfully", data: task });
 };
 
-// PUT /api/tasks/:id
 const updateTask = async (req, res) => {
   const body = pick(req.body, TASK_FIELDS);
   await ensureRefExists(Project, body.project, res, "project");
@@ -61,7 +57,6 @@ const updateTask = async (req, res) => {
   res.json({ message: "Task updated successfully", data: task });
 };
 
-// DELETE /api/tasks/:id
 const deleteTask = async (req, res) => {
   const task = await Task.findByIdAndDelete(req.params.id);
   if (!task) {

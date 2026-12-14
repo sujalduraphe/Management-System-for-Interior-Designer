@@ -39,10 +39,8 @@ const uploadToCloudinary = (file, folder) =>
     stream.end(file.buffer);
   });
 
-// Save to Cloudinary, or to backend/uploads if Cloudinary is not set
 const saveFile = async (folder, file) => {
   const info = { originalName: file.originalname, mimetype: file.mimetype, size: file.size };
-  console.log(`Upload: ${file.originalname} (${file.mimetype}, ${file.size} bytes) -> ${isCloudinaryReady() ? "cloudinary" : "local"}`);
 
   if (isCloudinaryReady()) {
     const result = await uploadToCloudinary(file, folder);
@@ -104,4 +102,4 @@ const sendDownload = async (res, folder, fileInfo) => {
   res.download(filePath, downloadName);
 };
 
-module.exports = { UPLOAD_ROOT, isCloudinaryReady, getFilePath, saveFile, removeFile, sendDownload };
+module.exports = { UPLOAD_ROOT, isCloudinaryReady, saveFile, removeFile, sendDownload };

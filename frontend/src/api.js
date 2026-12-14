@@ -1,8 +1,7 @@
 
-export const BACKEND_URL = import.meta.env.VITE_API_URL || "http://localhost:5050";
+const BACKEND_URL = import.meta.env.VITE_API_URL || "http://localhost:5050";
 const API_URL = BACKEND_URL + "/api";
 
-// Login session
 export function getToken() {
   return localStorage.getItem("token");
 }
@@ -29,7 +28,6 @@ export function logout() {
   localStorage.removeItem("user");
 }
 
-// API request
 export async function api(path, method = "GET", body) {
   const headers = {};
   const token = getToken();
@@ -95,7 +93,7 @@ export async function downloadFile(path, filename) {
   }
 }
 
-export function saveBlob(blob, filename) {
+function saveBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -111,11 +109,9 @@ export function imageUrl(image) {
   return BACKEND_URL + "/uploads/gallery/" + encodeURIComponent(image.filename);
 }
 
-// Constants
 export const PROJECT_STATUSES = ["enquiry", "design", "approved", "in_progress", "on_hold", "completed", "cancelled"];
 export const PROPERTY_TYPES = ["apartment", "villa", "bungalow", "office", "retail", "restaurant", "hotel", "other"];
 export const DESIGN_STYLES = ["modern", "contemporary", "minimalist", "traditional", "industrial", "scandinavian", "bohemian", "luxury", "other"];
-export const PRIORITIES = ["low", "medium", "high"];
 export const TASK_STATUSES = ["not_started", "in_progress", "done"];
 export const UNITS = ["piece", "set", "sqft", "sqm", "rft", "litre", "kg", "roll", "box", "lumpsum"];
 export const QUOTATION_STATUSES = ["draft", "sent", "accepted", "rejected"];
@@ -123,7 +119,6 @@ export const GALLERY_TAGS = ["site_photo", "design", "render", "before", "after"
 export const ROOM_SUGGESTIONS = ["Living room", "Dining", "Kitchen", "Master bedroom", "Kids bedroom", "Guest bedroom", "Bathroom", "Balcony", "Study", "Pooja room", "Foyer"];
 export const EXPENSE_CATEGORIES = ["material", "furniture", "labour", "transport", "services", "other"];
 
-// Formatting
 export function formatMoney(value) {
   const amount = Number(value || 0);
   const text = "₹" + Math.abs(amount).toLocaleString("en-IN", { maximumFractionDigits: 2 });
@@ -158,7 +153,6 @@ export function isOverdue(task) {
   return task.dueDate && new Date(task.dueDate) < new Date() && task.status !== "done";
 }
 
-// Toast message
 export function toast(message, type = "success") {
   let box = document.getElementById("toasts");
   if (!box) {

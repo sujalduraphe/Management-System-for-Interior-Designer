@@ -65,21 +65,18 @@ const buildProjectSummary = async (project) => {
   return { tasks, expenses };
 };
 
-// GET /api/projects
 const getProjects = async (req, res) => {
   const filter = searchFilter(req.query.search, ["title", "location", "description"]);
   const result = await findAll(Project, filter, req.query, PROJECT_POPULATE);
   res.json(result);
 };
 
-// GET /api/projects/:id
 const getProjectById = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
   await project.populate(PROJECT_POPULATE);
   res.json({ data: project, summary: await buildProjectSummary(project) });
 };
 
-// POST /api/projects
 const createProject = async (req, res) => {
   const body = pick(req.body, PROJECT_FIELDS);
   if (!body.client) {
@@ -98,7 +95,6 @@ const createProject = async (req, res) => {
   res.status(201).json({ message: "Project created successfully", data: project });
 };
 
-// PUT /api/projects/:id
 const updateProject = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
 
@@ -112,7 +108,6 @@ const updateProject = async (req, res) => {
   res.json({ message: "Project updated successfully", data: project });
 };
 
-// DELETE /api/projects/:id
 const deleteProject = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
 
@@ -132,7 +127,6 @@ const deleteProject = async (req, res) => {
   res.json({ message: "Project and its related records deleted successfully" });
 };
 
-// POST /api/projects/:id/gallery
 const addGalleryImages = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
   for (const file of req.files) {
@@ -143,7 +137,6 @@ const addGalleryImages = async (req, res) => {
   res.status(201).json({ message: `${req.files.length} image(s) uploaded`, data: project.gallery });
 };
 
-// DELETE /api/projects/:id/gallery/:imageId
 const deleteGalleryImage = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
   const image = project.gallery.id(req.params.imageId);
@@ -157,7 +150,6 @@ const deleteGalleryImage = async (req, res) => {
   res.json({ message: "Image deleted", data: project.gallery });
 };
 
-// POST /api/projects/:id/documents
 const addDocument = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
   const stored = await saveFile("documents", req.file);
@@ -166,7 +158,6 @@ const addDocument = async (req, res) => {
   res.status(201).json({ message: "Document uploaded", data: project.documents });
 };
 
-// GET /api/projects/:id/documents/:docId/download
 const downloadDocument = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
   const file = project.documents.id(req.params.docId);
@@ -177,7 +168,6 @@ const downloadDocument = async (req, res) => {
   await sendDownload(res, "documents", file);
 };
 
-// DELETE /api/projects/:id/documents/:docId
 const deleteDocument = async (req, res) => {
   const project = await findProjectOr404(req.params.id, res);
   const file = project.documents.id(req.params.docId);
@@ -202,5 +192,4 @@ module.exports = {
   addDocument,
   downloadDocument,
   deleteDocument,
-  buildProjectSummary,
 };

@@ -8,7 +8,6 @@ const {
 } = require("../controllers/expense.controller");
 const { protect } = require("../middleware/auth.middleware");
 
-// Expense routes
 const router = express.Router();
 
 router.use(protect);

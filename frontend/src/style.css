@@ -50,7 +50,6 @@ p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 [hidden] { display: none !important; }
 
-/* Layout */
 .shell { min-height: 100vh; display: flex; }
 .sidebar {
   position: sticky; top: 0; height: 100vh; width: 248px; flex-shrink: 0;
@@ -93,7 +92,6 @@ a { color: inherit; text-decoration: none; }
   .content { padding: 24px 16px; }
 }
 
-/* Login and register */
 .auth-page {
   min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
   background: #fff;
@@ -102,7 +100,6 @@ a { color: inherit; text-decoration: none; }
 .auth-card .eyebrow { margin-bottom: 8px; color: var(--brand-600); text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
 .auth-card h1 { margin-bottom: 24px; font-size: 24px; }
 
-/* Common */
 .card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
 .card.flush { padding: 0; overflow-x: auto; }
 .card h2 { margin-bottom: 10px; }
@@ -153,8 +150,6 @@ a { color: inherit; text-decoration: none; }
 .page-header .subtitle { margin-top: 4px; color: var(--gray-500); }
 .page-header .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-
-/* Forms */
 .label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: var(--gray-700); }
 .input {
   width: 100%; padding: 8px 10px; font: inherit; color: var(--gray-900);
@@ -194,7 +189,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--brand-600); }
 .title-link { font-weight: 500; color: var(--gray-900); }
 .title-link:hover { color: var(--brand-600); }
 
-/* Tables */
 .table { width: 100%; border-collapse: collapse; text-align: left; }
 .table th {
   padding: 10px 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
@@ -210,7 +204,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--brand-600); }
 .items-editor td { padding: 8px 6px; }
 .items-editor tbody tr:hover td { background: transparent; }
 
-/* Messages and states */
 .loading { padding: 64px 0; text-align: center; color: var(--gray-500); }
 .alert-error { padding: 10px 14px; border: 1px solid var(--red-200); background: var(--red-50); color: var(--red-700); border-radius: 6px; }
 .empty { padding: 48px 16px; text-align: center; color: var(--gray-500); background: #fff; border: 1px dashed var(--gray-300); border-radius: var(--radius); }
@@ -230,14 +223,12 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--brand-600); }
 .list > li + li { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--gray-100); }
 .list-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-/* Toasts */
 .toasts { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 320px; display: flex; flex-direction: column; gap: 8px; }
 .toast { display: flex; align-items: flex-start; gap: 8px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--green-300); background: var(--green-50); color: var(--green-800); box-shadow: 0 8px 20px rgba(28, 25, 23, .12); }
 .toast.error { border-color: var(--red-300); background: var(--red-50); color: var(--red-700); }
 .toast p { flex: 1; }
 .toast button { border: 0; background: none; cursor: pointer; color: var(--gray-400); font-size: 16px; line-height: 1; }
 
-/* Modal */
 .modal-overlay { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 64px 16px; overflow-y: auto; background: rgba(28, 25, 23, .5); }
 .modal-box { width: 100%; max-width: 540px; background: #fff; border-radius: 12px; box-shadow: 0 24px 48px rgba(0, 0, 0, .2); }
 .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid var(--gray-100); }
@@ -246,13 +237,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--brand-600); }
 .modal-body { padding: 24px; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-/* Tabs */
 .tabs { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 24px; border-bottom: 1px solid var(--gray-200); }
 .tab { margin-bottom: -1px; padding: 10px 14px; font-weight: 500; white-space: nowrap; color: var(--gray-500); border-bottom: 2px solid transparent; }
 .tab:hover { color: var(--gray-800); }
 .tab.active { color: var(--brand-600); border-color: var(--brand-600); }
 
-/* Project page */
 .project-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; padding: 24px; }
 .project-head .row { gap: 8px; }
 .project-meta { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--gray-500); }
@@ -304,8 +293,6 @@ details.accordion .accordion-body { padding: 16px 20px; border-top: 1px solid va
 .totals > p + p { margin-top: 4px; }
 .totals .grand { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--gray-200); font-size: 17px; font-weight: 600; color: var(--gray-900); }
 
-
-/* Expenses and charts */
 .category-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 4px 10px; font-size: 12px; background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 999px; color: var(--gray-700); }
 .chart { margin-top: 8px; }

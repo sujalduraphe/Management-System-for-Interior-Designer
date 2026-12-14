@@ -8,7 +8,6 @@ const {
 } = require("../controllers/task.controller");
 const { protect } = require("../middleware/auth.middleware");
 
-// Task routes
 const router = express.Router();
 
 router.use(protect);

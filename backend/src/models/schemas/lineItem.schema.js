@@ -58,4 +58,4 @@ const totalsFields = {
   total: { type: Number, default: 0 },
 };
 
-module.exports = { lineItemSchema, applyTotals, totalsFields, UNITS };
+module.exports = { lineItemSchema, applyTotals, totalsFields };

@@ -10,7 +10,6 @@ const toUserResponse = (user) => ({
   designation: user.designation,
 });
 
-// POST /api/auth/register
 const registerUser = async (req, res) => {
   const { name, email, password, phone } = req.body;
 
@@ -34,7 +33,6 @@ const registerUser = async (req, res) => {
   });
 };
 
-// POST /api/auth/login
 const loginUser = async (req, res) => {
   const { email, password } = req.body;
 
@@ -56,19 +54,16 @@ const loginUser = async (req, res) => {
   });
 };
 
-// GET /api/auth/me
 const getCurrentUser = async (req, res) => {
   res.json({ user: toUserResponse(req.user) });
 };
 
-// PUT /api/auth/profile
 const updateProfile = async (req, res) => {
   req.user.set(pick(req.body, ["name", "phone", "designation"]));
   await req.user.save();
   res.json({ message: "Profile updated successfully", user: toUserResponse(req.user) });
 };
 
-// PUT /api/auth/change-password
 const changePassword = async (req, res) => {
   const { currentPassword, newPassword } = req.body;
   if (!currentPassword || !newPassword) {
@@ -93,5 +88,4 @@ module.exports = {
   getCurrentUser,
   updateProfile,
   changePassword,
-  toUserResponse,
 };

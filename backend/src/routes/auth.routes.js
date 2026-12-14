@@ -9,7 +9,6 @@ const {
 } = require("../controllers/auth.controller");
 const { protect } = require("../middleware/auth.middleware");
 
-// Auth routes
 const router = express.Router();
 
 const authLimiter = rateLimit({

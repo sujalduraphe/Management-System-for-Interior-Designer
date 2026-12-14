@@ -2,7 +2,6 @@ const express = require("express");
 const { getTeam, getUsers, getUserById, createUser, updateUser, deleteUser } = require("../controllers/user.controller");
 const { protect } = require("../middleware/auth.middleware");
 
-// User routes
 const router = express.Router();
 
 router.use(protect);

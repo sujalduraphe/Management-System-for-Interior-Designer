@@ -5,7 +5,6 @@ const BRAND = "#0f766e";
 const MUTED = "#d6d3d1";
 const GRID = "#e7e5e4";
 
-// ₹4500000 -> ₹45L
 function shortMoney(value) {
   const round = (n) => String(Number(n.toFixed(1)));
   if (value >= 10000000) return "₹" + round(value / 10000000) + "Cr";

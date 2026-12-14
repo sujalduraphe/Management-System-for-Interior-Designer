@@ -38,7 +38,6 @@ const readBody = (req) => {
   return body;
 };
 
-// GET /api/quotations
 const getQuotations = async (req, res) => {
   const filter = {
     ...searchFilter(req.query.search, ["title"]),
@@ -48,14 +47,12 @@ const getQuotations = async (req, res) => {
   res.json(result);
 };
 
-// GET /api/quotations/:id
 const getQuotationById = async (req, res) => {
   const quotation = await findQuotationOr404(req.params.id, res);
   await quotation.populate(QUOTATION_POPULATE);
   res.json({ data: quotation });
 };
 
-// POST /api/quotations
 const createQuotation = async (req, res) => {
   const body = readBody(req);
   if (!body.project) {
@@ -71,14 +68,12 @@ const createQuotation = async (req, res) => {
   await ensureRefExists(Client, body.client, res, "client");
 
   const quotation = new Quotation({ ...body, createdBy: req.user._id });
-  await quotation.validate();
   await quotation.save();
   await quotation.populate(QUOTATION_POPULATE);
   logActivity(req, "created", "Quotation", quotation, quotation.title);
   res.status(201).json({ message: "Quotation created successfully", data: quotation });
 };
 
-// PUT /api/quotations/:id
 const updateQuotation = async (req, res) => {
   const quotation = await findQuotationOr404(req.params.id, res);
   const body = readBody(req);
@@ -91,7 +86,6 @@ const updateQuotation = async (req, res) => {
   res.json({ message: "Quotation updated successfully", data: quotation });
 };
 
-// DELETE /api/quotations/:id
 const deleteQuotation = async (req, res) => {
   const quotation = await findQuotationOr404(req.params.id, res);
   await quotation.deleteOne();
@@ -99,7 +93,6 @@ const deleteQuotation = async (req, res) => {
   res.json({ message: "Quotation deleted successfully" });
 };
 
-// GET /api/quotations/:id/pdf
 const downloadQuotationPdf = async (req, res) => {
   const quotation = await findQuotationOr404(req.params.id, res);
   await quotation.populate(QUOTATION_POPULATE);
@@ -113,5 +106,4 @@ module.exports = {
   updateQuotation,
   deleteQuotation,
   downloadQuotationPdf,
-  QUOTATION_POPULATE,
 };

@@ -84,7 +84,7 @@ const createCrudController = ({
     res.json({ message: `${entity} deleted successfully` });
   };
 
-  return { getAll, getById, create, update, remove, findOr404 };
+  return { getAll, getById, create, update, remove };
 };
 
 module.exports = createCrudController;

@@ -25,13 +25,11 @@ const seed = async () => {
   await mongoose.connection.dropDatabase();
   await Promise.all([User, Client, Project, Task, Quotation, ActivityLog, Expense].map((Model) => Model.syncIndexes()));
 
-  // Team
   const admin = await User.create({ name: "Ananya Kapoor", email: "admin@studio.com", password: "admin123", designation: "Principal Designer", phone: "9820012345" });
   const rohan = await User.create({ name: "Rohan Desai", email: "rohan@studio.com", password: "designer123", designation: "Interior Designer", phone: "9820067890" });
   const sneha = await User.create({ name: "Sneha Kulkarni", email: "sneha@studio.com", password: "designer123", designation: "Site Supervisor", phone: "9819045523" });
   const by = { createdBy: admin._id };
 
-  // Clients
   const [mehta, shah, iyer, bansal, nair, joshi] = await Client.create([
     {
       name: "Rajesh Mehta",
@@ -77,7 +75,6 @@ const seed = async () => {
     },
   ]);
 
-  // Projects
   const mehtaHome = await Project.create({
     title: "Mehta 3BHK, Thane",
     description: "Complete interiors for a new 3BHK: modular kitchen, wardrobes, false ceiling, TV unit and painting.",
@@ -218,7 +215,6 @@ const seed = async () => {
     ...by,
   });
 
-  // Tasks
   await Task.create([
     { project: mehtaHome._id, title: "Confirm kitchen shutter colour with client", description: "Show acrylic samples: white gloss and sage green.", status: "done", priority: "high", dueDate: daysFromNow(-20), ...by },
     { project: mehtaHome._id, title: "Check wardrobe carcass at site", description: "Verify sizes before shutters are pressed.", status: "in_progress", priority: "high", dueDate: daysFromNow(2), ...by },
@@ -241,7 +237,6 @@ const seed = async () => {
     { project: villa._id, title: "Prepare teak wood sample board", status: "not_started", priority: "low", dueDate: daysFromNow(8), ...by },
   ]);
 
-  // Expenses
   await Expense.create([
     { project: mehtaHome._id, title: "BWP plywood 18mm and 6mm", category: "material", vendor: "Greenply Traders, Thane", amount: 168000, date: daysFromNow(-26), paid: true, ...by },
     { project: mehtaHome._id, title: "Hettich hinges, channels and handles", category: "material", vendor: "Hettich Dealer, Andheri", amount: 54000, date: daysFromNow(-22), paid: true, ...by },
@@ -270,7 +265,6 @@ const seed = async () => {
     { project: villa._id, title: "Site visit travel and ferry", category: "transport", vendor: "PNP Ferry, Gateway", amount: 4800, date: daysFromNow(-8), paid: true, ...by },
   ]);
 
-  // Quotations
   const createQuote = (data) => new Quotation({ notes: PAYMENT_TERMS, taxRate: 18, ...data, ...by }).save();
   const item = (description, room, quantity, unit, rate) => ({ description, room, quantity, unit, rate });
 
@@ -412,7 +406,6 @@ const seed = async () => {
     ],
   });
 
-  // Activity log
   await ActivityLog.create([
     { user: sneha._id, action: "completed", entity: "Project", entityId: clinic._id, message: 'Sneha Kulkarni completed project "Smile Dental Clinic, Powai"', createdAt: daysFromNow(-30) },
     { user: rohan._id, action: "created", entity: "Quotation", entityId: mehtaQuote._id, message: `Rohan Desai created quotation "${mehtaQuote.title}"`, createdAt: daysFromNow(-30) },

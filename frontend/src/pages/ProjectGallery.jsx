@@ -16,7 +16,6 @@ export default function ProjectGallery({ project, onChange }) {
     api("/health").then((res) => setStorage(res.storage)).catch(() => setStorage(""));
   }, []);
 
-  // Photos
   async function handleChooseImages(e) {
     const files = Array.from(e.target.files);
     e.target.value = "";
@@ -63,7 +62,6 @@ export default function ProjectGallery({ project, onChange }) {
     }
   }
 
-  // Documents
   async function handleUploadDocument(e) {
     const file = e.target.files[0];
     e.target.value = "";

@@ -9,7 +9,7 @@
     "seed": "node scripts/seed.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Sujal Duraphe",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {

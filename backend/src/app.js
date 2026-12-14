@@ -44,7 +44,6 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", storage: isCloudinaryReady() ? "cloudinary" : "local" });
 });
 
-// Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/clients", clientRoutes);
 app.use("/api/projects", projectRoutes);
@@ -54,7 +53,6 @@ app.use("/api/quotations", quotationRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api", dashboardRoutes);
 
-// Error handling
 app.use(notFound);
 app.use(errorHandler);
 

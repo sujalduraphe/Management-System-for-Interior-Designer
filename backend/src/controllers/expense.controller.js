@@ -12,11 +12,6 @@ const expenses = createCrudController({
   refs: [{ field: "project", Model: Project, label: "project" }],
 });
 
-// GET /api/expenses
-// GET /api/expenses/:id
-// POST /api/expenses
-// PUT /api/expenses/:id
-// DELETE /api/expenses/:id
 module.exports = {
   getExpenses: expenses.getAll,
   getExpenseById: expenses.getById,

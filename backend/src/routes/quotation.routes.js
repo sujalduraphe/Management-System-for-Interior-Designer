@@ -9,7 +9,6 @@ const {
 } = require("../controllers/quotation.controller");
 const { protect } = require("../middleware/auth.middleware");
 
-// Quotation routes
 const router = express.Router();
 
 router.use(protect);

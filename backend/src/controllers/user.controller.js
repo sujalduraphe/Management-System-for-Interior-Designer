@@ -13,7 +13,6 @@ const findUserOr404 = async (id, res) => {
   return user;
 };
 
-// GET /api/users/team
 const getTeam = async (req, res) => {
   const team = await User.find()
     .select("name email designation")
@@ -21,20 +20,17 @@ const getTeam = async (req, res) => {
   res.json({ data: team });
 };
 
-// GET /api/users
 const getUsers = async (req, res) => {
   const filter = searchFilter(req.query.search, ["name", "email", "phone"]);
   const result = await findAll(User, filter, req.query);
   res.json(result);
 };
 
-// GET /api/users/:id
 const getUserById = async (req, res) => {
   const user = await findUserOr404(req.params.id, res);
   res.json({ data: user });
 };
 
-// POST /api/users
 const createUser = async (req, res) => {
   const body = pick(req.body, USER_FIELDS);
   if (!req.body.password) {
@@ -46,7 +42,6 @@ const createUser = async (req, res) => {
   res.status(201).json({ message: "User created successfully", data: user });
 };
 
-// PUT /api/users/:id
 const updateUser = async (req, res) => {
   const user = await findUserOr404(req.params.id, res);
   const body = pick(req.body, USER_FIELDS);
@@ -57,7 +52,6 @@ const updateUser = async (req, res) => {
   res.json({ message: "User updated successfully", data: user });
 };
 
-// DELETE /api/users/:id
 const deleteUser = async (req, res) => {
   const user = await findUserOr404(req.params.id, res);
   if (String(user._id) === String(req.user._id)) {

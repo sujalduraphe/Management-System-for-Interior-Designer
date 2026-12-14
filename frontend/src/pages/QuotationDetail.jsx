@@ -70,7 +70,6 @@ export default function QuotationDetail() {
         </div>
       </div>
 
-
       <ItemsTable quote={quote} />
 
       <div className="card">

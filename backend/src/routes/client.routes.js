@@ -8,7 +8,6 @@ const {
 } = require("../controllers/client.controller");
 const { protect } = require("../middleware/auth.middleware");
 
-// Client routes
 const router = express.Router();
 
 router.use(protect);
