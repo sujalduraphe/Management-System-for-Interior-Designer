@@ -33,4 +33,25 @@ Interior designer studio management system built with React, Express, MongoDB At
 - Quotation status (draft, sent, accepted, rejected) and PDF download
 - Team management and profile with change password
 - Activity log of every create, update and delete
-- Sample data with 6 clients, 6 projects and 7 quotations (`npm run seed`)
+- Sample data with 5 clients, 5 projects, quotations, tasks and expenses (`npm run seed`)
+
+## How to run
+
+Backend
+```
+cd backend
+cp .env.example .env
+npm install
+npm run seed
+npm run dev
+```
+
+Frontend
+```
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 and log in with admin@studio.com / admin123
